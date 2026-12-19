@@ -99,6 +99,9 @@
     },
   };
 
+  // Офлайн-оболочка и установка как приложения (sw.js)
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('No offline mode', e)));
+
   // sample (запросы к Claude) нет: приложение прячет камеру, а Ask переходит в режим копирования
   window.claude = { use: name => name === 'db' ? db : Promise.resolve(name === 'downloads' ? downloads : null) };
 })();
