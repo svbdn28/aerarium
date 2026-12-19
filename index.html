@@ -68,7 +68,8 @@ i.d{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
 
 .bk-b{display:flex;flex-wrap:wrap;gap:8px}
 #login{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;display:grid;place-items:center;padding-block:max(24px,env(safe-area-inset-top,0px)) 24px}
-#login .in{width:100%;max-width:380px;display:grid;gap:14px}#login .brand{margin-bottom:10px}#li-f{display:grid;gap:8px}#li-n:empty{display:none}#li-l{justify-self:start;margin-top:12px}
+#login .in{width:100%;max-width:380px;display:grid;gap:14px;text-align:center}#li-f{display:grid;gap:8px}#li-n:empty{display:none}#li-l{justify-self:center;margin-top:12px}
+#li-top{display:grid;justify-items:center;gap:16px;margin-bottom:14px}#login .logo{width:min(136px,38vw);height:auto;aspect-ratio:1}#li-top p{font-size:clamp(26px,7.4vw,34px);line-height:1.2;font-weight:600;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase}
 :root:has(#login:not([hidden])){overflow:hidden}
 .brand{display:inline-flex;align-items:center;gap:13px;font-size:20px;letter-spacing:.18em}.brand .logo{width:42px;height:42px;flex:none;margin-left:-2px}
 @media(max-width:560px){.brand{font-size:17px;letter-spacing:.15em;gap:11px}.brand .logo{width:36px;height:36px}}
@@ -156,7 +157,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 </div>
 </main>
 <section id="login" class="band" hidden><div class="in">
- <span class="brand"><span id="li-logo"></span><span>Aerarium</span></span>
+ <div id="li-top"><span id="li-logo"></span><p>Aerarium</p></div>
  <p class="note">Sign in to see your finances. Each account has its own data.</p>
  <button class="btn go" id="li-g" type="button">Sign in with Google</button>
  <form id="li-f"><input id="li-e" type="email" autocomplete="email" required placeholder="Email" aria-label="Email"><button class="btn" id="li-s">Get a sign-in link by email</button></form>
@@ -1262,10 +1263,10 @@ const AU = window.aerarium, liNote = (k, ...a) => { $('li-n').textContent = k ? 
 const liLang = () => { for (const b of $('li-l').children) b.setAttribute('aria-pressed', b.dataset.l === LANG); };
 $('li-logo').replaceWith($('hd').querySelector('.logo').cloneNode(true));
 $('li-l').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('lang').value = b.dataset.l; $('lang').dispatchEvent(new Event('change')); liLang(); liNote(''); };
-$('li-g').onclick = async () => { liNote(''); try { await AU.google(); } catch (e) { if (!/popup-closed|cancelled-popup/.test(e?.code)) liNote('Could not sign in. Try again.'); } };
+$('li-g').onclick = async () => { liNote(''); try { await AU.google(); } catch (e) { console.error(e); if (!/popup-closed|cancelled-popup/.test(e?.code)) liNote('Could not sign in. Try again.'); } };
 $('li-f').onsubmit = async e => {
   e.preventDefault(); const m = $('li-e').value.trim(); if (!m) return; $('li-s').disabled = true; liNote('');
-  try { const fin = await AU.needEmail(); await AU.emailLink(m); if (!fin) liNote('Check your email: the sign-in link went to {0}.', m); } catch { liNote('Could not sign in. Try again.'); }
+  try { const fin = await AU.needEmail(); await AU.emailLink(m); if (!fin) liNote('Check your email: the sign-in link went to {0}.', m); } catch (x) { console.error(x); liNote('Could not sign in. Try again.'); }
   $('li-s').disabled = false;
 };
 $('b-out').onclick = () => { $('b-out').disabled = true; AU.signOut(); };
