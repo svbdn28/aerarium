@@ -1,0 +1,189 @@
+// Разбор выписок и раскладка операций по категориям. Без доступа к странице и базе.
+globalThis.Core = (() => {
+  // Пастельные цвета; зелёный оставлен доходам, красный — тратам в целом
+  const CATS = {
+    Groceries: ['Groceries', '#dcc07e'], Restaurants: ['Eating out', '#dba27c'], Rent: ['Rent', '#8ba3c7'],
+    Health: ['Health', '#cf9dbd'], Transport: ['Transport', '#85b7d6'], 'E-Shop': ['Online shopping', '#c7b497'],
+    Clothes: ['Clothes', '#b3a0d8'], Furniture: ['Home', '#b39683'], Entertainment: ['Entertainment', '#959cdb'],
+    Communication: ['Phone & internet', '#8cc5d0'], Education: ['Education', '#7f9fdc'], Other: ['Other', '#8e959b'],
+  };
+  const GREENS = ['#9ccfa4', '#7dc0ac', '#b7cd8e', '#a8d8c3', '#76ad88', '#c9d9a4', '#8fb8a0'], REST = 'Other income';
+  const KINDS = { exp: 'Expense', inc: 'Income', debt: 'Debt', move: 'Transfer' };
+  // Категория банка нужна, только когда нет своего правила
+  const BANK = {
+    'potraviny': 'Groceries', 'restaurace': 'Restaurants', 'drogerie': 'Health', 'léky': 'Health', 'zdravotní pojištění': 'Health', 'sport': 'Health', 'sport a výbava': 'Health',
+    'mhd, veřejná doprava': 'Transport', 'doprava': 'Transport', 'telefon': 'Communication', 'tv, internet, telefon': 'Communication',
+    'zábava': 'Entertainment', 'volný čas a zábava': 'Entertainment', 'vybavení domácnosti a nábytek': 'Furniture', 'vybavení domácnosti': 'Furniture',
+    'knihy': 'Education', 'školka, škola, univerzita': 'Education', 'vzdělání': 'Education', 'on-line nákupy': 'E-Shop', 'nákupy a služby': 'E-Shop',
+    'oblečení': 'Clothes', 'oblečení a obuv': 'Clothes',
+  };
+  const low = s => String(s ?? '').toLowerCase();
+  const sp = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+
+  function hash(str) { // cyrb53
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  }
+  function num(v) {
+    if (typeof v === 'number') return v;
+    let s = String(v ?? '').replace(/[^\d,.\-−]/g, '').replace('−', '-');
+    const c = s.lastIndexOf(','), d = s.lastIndexOf('.');
+    if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    else s = s.replace(',', '.');
+    return s && isFinite(s) ? Number(s) : NaN;
+  }
+  function day(v) {
+    const s = String(v ?? '').trim(); let m;
+    if ((m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))) return `${m[1]}-${m[2].padStart(2, 0)}-${m[3].padStart(2, 0)}`;
+    if ((m = s.match(/^(\d{1,2})[.,/]\s?(\d{1,2})[.,/]\s?(\d{4})/))) return `${m[3]}-${m[2].padStart(2, 0)}-${m[1].padStart(2, 0)}`;
+    return '';
+  }
+  function decode(buf) {
+    const u = new Uint8Array(buf);
+    if (u[0] === 0xff && u[1] === 0xfe) return new TextDecoder('utf-16le').decode(u);
+    if (u[0] === 0xfe && u[1] === 0xff) return new TextDecoder('utf-16be').decode(u);
+    if (u.length > 3 && u[1] === 0 && u[3] === 0) return new TextDecoder('utf-16le').decode(u);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(u); } catch { return new TextDecoder('windows-1250').decode(u); }
+  }
+  function csv(text, sep) {
+    const out = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"' && !f) q = true;
+      else if (c === sep) { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f.replace(/\r$/, '')); out.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f.replace(/\r$/, '')); out.push(row); }
+    return out;
+  }
+  // Строки таблицы (первая с «částka» — заголовок) -> {bank, tx:{id:операция}}
+  function fromRows(rows) {
+    const h = rows.findIndex(r => r.some(c => low(c).trim() === 'částka'));
+    if (h < 0) return null;
+    const head = rows[h].map(c => low(c).trim()), at = n => head.indexOf(n);
+    const ob = at('označení operace') >= 0, cs = at('typ transakce') >= 0;
+    if (!ob && !cs) return null;
+    const D = at('datum zaúčtování'), A = at('částka'), tx = {}, seen = {};
+    for (const r of rows.slice(h + 1)) {
+      const g = n => { const i = at(n); return i < 0 ? '' : sp(r[i]); };
+      const d = day(r[D]), a = num(r[A]);
+      if (!d || !isFinite(a) || !a) continue;
+      let t, key;
+      if (ob) {
+        const msg = g('zpráva'), m = msg.match(/Místo:\s*(.+)$/i);
+        const place = m ? m[1].replace(/,\s*[^,]*$/, '') : '';
+        t = { d, a, n: place || g('jméno protistrany') || (/vklad/i.test(g('označení operace')) ? 'Cash deposit' : 'Bank transfer'), t: g('označení operace'), b: g('kategorie'), x: 'ČSOB' };
+        if (!m && msg) t.s = msg.slice(0, 120);
+        key = ['ob', d, a.toFixed(2), num(g('zůstatek')).toFixed(2)].join('|');
+      } else {
+        t = { d, a, n: g('název protiúčtu') || (/hotovost/i.test(g('typ transakce')) ? 'ATM withdrawal' : g('typ transakce') || 'Transaction'), t: g('typ transakce'), b: g('kategorie'), x: 'ČS' };
+        const vs = g('variabilní symbol').padStart(8, '0').match(/^(\d\d)(\d\d)(20\d\d)$/); if (vs && /kartou/i.test(t.t) && +vs[2] <= 12) t.p = `${vs[3]}-${vs[2]}-${vs[1]}`; // день покупки
+        if (g('poznámka')) t.s = g('poznámka').slice(0, 120);
+        key = ['cs', d, a.toFixed(2), low(g('název protiúčtu')), g('variabilní symbol').replace(/^0+/, ''), low(t.t)].join('|');
+      }
+      seen[key] = (seen[key] || 0) + 1;
+      tx[hash(key + '|' + seen[key])] = t;
+    }
+    // ČSOB пишет остаток после каждой операции: берём у самой новой
+    let bal = null; if (ob) { const L = rows.slice(h + 1).filter(r => day(r[D]) && isFinite(num(r[at('zůstatek')]))); if (L.length) { const r = day(L[0][D]) >= day(L.at(-1)[D]) ? L[0] : L.at(-1); bal = { d: day(r[D]), v: num(r[at('zůstatek')]) }; } }
+    return { bank: ob ? 'ČSOB' : 'Česká spořitelna', tx, bal };
+  }
+  function parse(buf) {
+    const text = decode(buf).replace(/^\uFEFF/, '');
+    for (const s of [';', ',', '\t']) { const r = fromRows(csv(text, s)); if (r && Object.keys(r.tx).length) return r; }
+    return null;
+  }
+  // Новое имя из банка: убрать приставки терминалов (TM *, NYX*, SumUp *), номера касс, «s.r.o.»
+  function tidy(n) {
+    let s = sp(n).replace(/^[A-Z][A-Za-z]{1,7}\s?\*\s*(?=\S{3})/, '').replace(/^QRK(?=[A-Z])/, '').replace(/\*[\w-]+$/, '')
+      .replace(/\s+(vam dekuje|vam dekuj|dekuje za nakup|dekuje za vas naku\w*|dekuj|gptom)$/i, '').replace(/,?\s+(s\.?\s?r\.?\s?o\.?|a\.\s?s\.?|k\.\s?s\.?)(,.*)?$/i, '').replace(/\s+[#\d][\d/]{2,}$/, '');
+    if (s.length > 4 && s === s.toUpperCase()) s = s.toLowerCase().replace(/(^|[\s.\-&])(\p{L})/gu, (_, p, c) => p + c.toUpperCase());
+    return s || sp(n);
+  }
+  const firm = /s\.?\s?r\.?\s?o|a\.\s?s|gmbh|ltd|group|\d/i;
+  // Порядок: своя правка операции -> правило продавца -> автоматика
+  function sort(id, t, R, e, shops, names) {
+    const own = t.x === 'cash', hay = low(`${t.n} ${t.s || ''}`), find = (L, f) => (L || []).find(r => r[f] && hay.includes(low(r.k)));
+    const me = (R.people || []).some(p => hay.includes(low(p)));
+    let k = t.k, c = t.c || '', by = own ? '' : 'auto';
+    if (!k) {
+      if (/vklad na kartu|výběr hotovosti/i.test(t.t)) k = 'move';
+      else if (t.a > 0) k = find(R.inc, 's') ? 'inc' : /kartou/i.test(t.t) ? 'exp' : me || (sp(t.n).split(' ').length === 2 && !firm.test(t.n)) ? 'debt' : find(R.rules, 'c') ? 'exp' : 'inc'; // деньги от продавца — это возврат
+      else k = me ? 'debt' : 'exp';
+    }
+    if (k === 'exp' && !c) c = find(R.rules, 'c')?.c || BANK[low(t.b)] || 'Other';
+    if (k === 'inc' && (!c || c === 'Прочее')) c = t.i || find(R.inc, 's')?.s || REST;
+    const rk = low(sp(t.n)), hit = !own && (R.rules || []).find(r => r.m && rk.includes(low(r.k)));
+    const bn = own ? (t.n || t.s || 'Untitled') : hit ? hit.m : tidy(t.n), one = names?.raw.get(rk), nm0 = one || names?.base.get(low(bn)) || bn;
+    // правило по сумме: один продавец, разные подписки (Apple 499 — Claude, Apple 99 — Apple Music)
+    const v = Math.abs(t.a), ar = t.a < 0 && (names?.amt || []).find(x => x?.n && (low(x.n) === low(nm0) || low(x.n) === low(bn)) && v >= x.lo - 0.005 && v <= x.hi + 0.005), name = ar?.t || nm0;
+    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu: t.cu || 'CZK', f: t.f, r: t.r, ex: t.ex, p: t.p, rl: t.rl };
+    const auto = { k, c }, put = (v, w) => { o.k = v.k; o.c = v.k === 'exp' ? v.c || 'Other' : v.k === 'inc' ? v.c || REST : ''; o.by = w; };
+    const r = !t.fix && shops?.get(side(t.a) + low(name)); if (r) put(r, 'shop');
+    o.base = r ? { k: o.k, c: o.c } : auto;
+    if (ar?.k && !t.fix) put({ k: ar.k, c: ar.c }, 'amt');
+    if (t.fix) o.by = 'one';
+    if (e) { for (const f of ['d', 'a', 's', 'hide', 'rl']) if (e[f] !== undefined) o[f] = e[f]; if (e.k || e.c) put({ k: e.k || o.k, c: e.c || (e.k && e.k !== o.k ? '' : o.c) }, 'one'); }
+    return o;
+  }
+  const side = a => a > 0 ? '+' : '-', shopKey = (n, a) => side(a) + low(n);
+
+  const WORDS = [
+    [/коф|латте|капуч|эспрессо|обед|ужин|завтрак|шаурм|пицц|бургер|кафе|ресторан|пиво|\bбар|столов|перекус|kebab|coffee|latte|lunch|dinner|breakfast|beer|\bbar\b|restaurant|burger|pizza|káv|kafe|oběd|večeř|snídan|pivo|hospod|restaurac|кав[аиу]|обід|вечер|снідан|піц|ресторан/i, 'Restaurants'],
+    [/продукт|альберт|кауфл|билл[аы]|лидл|теско|глобус|\bеда|хлеб|булоч|молок|кола|вода|магазин|овощ|фрукт|мясо|сыр|шокол|снек|grocer|\bfood\b|bread|milk|snack|potravin|nákup|chleb|mlék|rohlík|ovoc|zelenin|хліб|молок|овоч|фрукт/i, 'Groceries'],
+    [/аренд|квартир|коммун|залог|rent|nájem|nájm|оренд/i, 'Rent'], [/аптек|лекарств|врач|стомат|шампун|стрижк|барбер|презерв|витамин|pharmacy|doctor|haircut|vitamin|lékárn|léky|lékař|zubař|holič|kadeřn|ліки|лікар|перукар/i, 'Health'],
+    [/метро|автобус|поезд|трамвай|такси|uber|bolt|билет на|lítačk|проезд|самокат|литачк|проездн|metro|\bbus\b|train|tram|taxi|tramvaj|vlak|jízdenk|потяг|таксі|квиток|проїзд/i, 'Transport'],
+    [/одежд|футболк|кроссов|обув|куртк|джинс|ремень|носки|shoes|jacket|jeans|shirt|clothes|oblečen|bot[yu]|tričk|bund|одяг|взутт/i, 'Clothes'], [/кино|концерт|игра|steam|подписк|театр|музей|клуб|cinema|concert|game|museum|club|subscription|kino|koncert|divadl|předplat|кіно|підписк/i, 'Entertainment'],
+    [/связь|интернет|телефон|sim|симк|phone|internet|mobil|зв’яз|зв'яз/i, 'Communication'], [/книг|учеб|курс|печать|распечат|канцел|тетрад|book|course|print|knih|kurz|tisk|učebn|книж|друк|навчан/i, 'Education'],
+    [/посуд|мебел|ikea|икеа|лампа|полотенц|для дома|furniture|lamp|kitchen|nábyt|nádobí|меблі|посуд/i, 'Furniture'], [/alza|алза|заказ|посылк|parcel|order|objedn|balík|замовлен|посилк/i, 'E-Shop'],
+  ];
+  const MONEY = [['EUR', '€|eur|euros?|евро|євро'], ['USD', '\\$|usd|dollars?|dolar\\p{L}*|bucks|доллар\\p{L}*|долар\\p{L}*|бакс\\p{L}*'], ['GBP', '£|gbp|pounds?|liber|libr[ay]|фунт\\p{L}*'], ['UAH', '₴|uah|грн|гривн\\p{L}*|гривен\\p{L}*|hřiv\\p{L}*'], ['PLN', 'zł|pln|zlot\\p{L}*|злот\\p{L}*'], ['CHF', 'chf|frank\\p{L}*|франк\\p{L}*'], ['HUF', 'huf|форинт\\p{L}*']];
+  // «вчера кофе 89», «+2240 смена», «долг Маше 500»
+  function quick(text, today, R, past, shops) {
+    let s = ' ' + sp(text) + ' ', d = today, m;
+    const shift = n => { const [y, mo, dd] = today.split('-').map(Number), z = new Date(y, mo - 1, dd - n); return `${z.getFullYear()}-${String(z.getMonth() + 1).padStart(2, 0)}-${String(z.getDate()).padStart(2, 0)}`; };
+    if (/\s(позавчера|позавчора|předevčírem)\s/i.test(s)) { d = shift(2); s = s.replace(/\s(позавчера|позавчора|předevčírem)\s/i, ' '); }
+    else if (/\s(вчера|вчора|včera|yesterday)\s/i.test(s)) { d = shift(1); s = s.replace(/\s(вчера|вчора|včera|yesterday)\s/i, ' '); }
+    else s = s.replace(/\s(сегодня|сьогодні|dnes|today)\s/i, ' ');
+    if ((m = s.match(/\s(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\s(?=.*\d)/)) && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) {
+      const y = +today.slice(0, 4), md = `${m[2].padStart(2, 0)}-${m[1].padStart(2, 0)}`;
+      d = `${m[3] || (`${y}-${md}` > today ? y - 1 : y)}-${md}`; s = s.replace(m[0], ' ');
+    }
+    let cu = 'CZK';
+    for (const [c, w] of MONEY) {
+      const x = s.match(new RegExp(`(\\d)\\s?(?:${w})(?=\\s|$)`, 'iu')), y = !x && s.match(new RegExp(`(\\s[+\\-−]?)(?:${w})\\s?(?=[+\\-−]?\\d)`, 'iu')), z = x || y;
+      if (z) { cu = c; s = s.slice(0, z.index) + z[1] + (x ? ' ' : '') + s.slice(z.index + z[0].length); break; }
+    }
+    const all = [...s.matchAll(/([+\-−])?\s?(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,](\d{1,2}))?(?=\s|kč|kc|czk|крон|к\b|$)/gi)];
+    if (!all.length) return null;
+    m = all.find(x => x[1]) || all[all.length - 1];
+    const v = Number(m[2].replace(/\D/g, '') + '.' + (m[3] || '0'));
+    if (!v) return null;
+    let n = sp((s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).replace(/(^|\s)(kč|kc|czk|крон[а-я]*)(?=\s|$)/gi, ' '));
+    let k = 'exp', plus = m[1] === '+';
+    if (/долг|одолж|вернул|занял|борг|позич|повернув|dluh|půjč|vrátil|\b(lent|debt|borrow(ed)?|owe)\b|paid (me )?back/i.test(n)) { k = 'debt'; if (/мне|мені|занял|borrow|paid me back|vrátil mi|půjčil jsem si/i.test(n)) plus = true; }
+    else if (plus || /зарплат|\bзп\b|(^|\s)зп(\s|$)|смен[аыу]|чаев|аванс|получил|гонорар|зарплат|змін[аиу]|чайов|стипенд|отримав|výplat|mzd|směn|dýško|spropitné|stipend|\b(salary|wage|shift|tips?|payday|scholarship|income)\b/i.test(n)) { k = 'inc'; plus = true; }
+    let c = '';
+    if (k === 'exp') {
+      const l = low(n), p = n && (past || []).find(o => o.k === 'exp' && low(o.n) === l);
+      c = shops?.get('-' + l)?.c || p?.c || (R.rules || []).find(r => r.c && (l.includes(low(r.k)) || (r.m && l.includes(low(r.m)))))?.c || WORDS.find(w => w[0].test(n))?.[1] || 'Other';
+    }
+    return { d, a: plus ? v : -v, n: n ? n[0].toUpperCase() + n.slice(1) : (k === 'inc' ? 'Income' : 'Expense'), k, c, cu };
+  }
+  const median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  function month(list) {
+    const r = { exp: 0, inc: 0, dIn: 0, dOut: 0, cats: {}, shops: {}, src: {} };
+    for (const o of list) {
+      if (o.k === 'exp') { const v = -(o.e ?? o.a); r.exp += v; r.cats[o.c] = (r.cats[o.c] || 0) + v; const s = r.shops[o.n] ||= { v: 0, q: 0, c: o.c }; s.v += v; if (o.a < 0) s.q++; }
+      else if (o.k === 'inc') { r.inc += o.a; r.src[o.c] = (r.src[o.c] || 0) + o.a; }
+      else if (o.k === 'debt') o.a > 0 ? r.dIn += o.a : r.dOut -= o.a;
+    }
+    return r;
+  }
+  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, fromRows, sort, quick, median, month };
+})();

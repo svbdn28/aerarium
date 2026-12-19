@@ -1,0 +1,9 @@
+# Финансовые данные: только для разового импорта, никогда не коммитить
+aerarium-export.json
+*.export.json
+
+# Исходный архив переноса (может содержать aerarium-export.json)
+Aerarium-migration/
+
+.DS_Store
+node_modules/
