@@ -1,7 +1,9 @@
 // Остатки, валюты, возвраты, регулярные платежи. Чистые функции: без страницы и базы.
 globalThis.Money = (() => {
   const CUR = { CZK: ['Kč', 'Czech koruna'], EUR: ['€', 'Euro'], USD: ['$', 'US dollar'], GBP: ['£', 'British pound'], PLN: ['zł', 'Polish złoty'], UAH: ['₴', 'Ukrainian hryvnia'], CHF: ['Fr.', 'Swiss franc'], HUF: ['Ft', 'Hungarian forint'] };
-  const BANKS = { cs: ['ČS', 'Česká spořitelna'], ob: ['ČSOB', 'ČSOB'] };
+  // Счета в банках: [метка в операции (x), название, есть ли остаток в выписке]
+  const BANKS = { cs: ['ČS', 'Česká spořitelna', 0], ob: ['ČSOB', 'ČSOB', 1], uc: ['UniCredit', 'UniCredit Bank', 1], rv: ['Revolut', 'Revolut', 1] };
+  const bankOf = x => Object.keys(BANKS).find(k => BANKS[k][0] === x) || '';
   const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)), isoOf = t => new Date(t).toISOString().slice(0, 10);
   const shift = (d, n) => isoOf(ms(d) + n * 864e5), gapDays = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
   const inMonth = (ym, day) => { const [y, m] = ym.split('-').map(Number), l = new Date(Date.UTC(y, m, 0)).getUTCDate(); return `${ym}-${String(Math.min(day, l)).padStart(2, 0)}`; };
@@ -10,7 +12,7 @@ globalThis.Money = (() => {
 
   // Какие счета и на сколько меняет операция. Взнос и снятие в банке двигают и кошелёк
   function legs(o) {
-    const b = o.x === 'ČS' ? 'cs' : o.x === 'ČSOB' ? 'ob' : '';
+    const b = bankOf(o.x);
     if (b) return o.k === 'move' ? [[b, o.a], ['cash:CZK', -o.a]] : [[b, o.a]];
     if (o.ex) return [['cash:' + o.ex.fc, -o.ex.fa], ['cash:' + o.ex.tc, o.ex.ta]];
     return o.k === 'move' ? [] : [['cash:' + (o.cu || 'CZK'), o.cu && o.cu !== 'CZK' ? o.f : o.a]];
@@ -93,5 +95,5 @@ globalThis.Money = (() => {
     }
     return tot.map((v, i) => [shift(start, i), Math.round(v)]);
   }
-  return { history, bill, billDues, CUR, BANKS, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, dues };
+  return { history, bill, billDues, CUR, BANKS, bankOf, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, dues };
 })();
