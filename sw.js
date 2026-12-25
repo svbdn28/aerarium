@@ -1,9 +1,9 @@
 // Оболочка приложения офлайн. Свои файлы: сначала сеть, без неё — кэш, так обновления приходят сразу.
 // Firebase SDK: версия в адресе не меняется, поэтому сначала кэш. Запросы к Firestore и Auth не трогаем.
-const CACHE = 'aerarium-v1';
+const CACHE = 'aerarium-v2';
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/'; // та же версия, что в platform.js
 const SHELL = [
-  './', 'index.html', 'core.js', 'money.js', 'lang.js', 'platform.js', 'firebase-config.js', 'commissioner.woff2',
+  './', 'index.html', 'core.js', 'money.js', 'brands.js', 'lang.js', 'platform.js', 'firebase-config.js', 'commissioner.woff2',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   SDK + 'firebase-app.js', SDK + 'firebase-auth.js', SDK + 'firebase-firestore.js',
 ];
@@ -30,6 +30,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   // Страница открывается и по ссылке из письма (?apiKey=…&oobCode=…): копия из кэша — без параметров
   if (req.mode === 'navigate' && url.origin === location.origin) e.respondWith(network(req, new URL('./', location).href));
-  else if (url.origin === location.origin) e.respondWith(network(req, req));
+  // Логотипы не меняются (новая картинка — новая версия CACHE), поэтому сразу из кэша; попадают туда при первом показе
+  else if (url.origin === location.origin) e.respondWith(/\/logos\/[^/]+$/.test(url.pathname) ? cached(req) : network(req, req));
   else if (url.href.startsWith(SDK)) e.respondWith(cached(req));
 });
