@@ -1,6 +1,6 @@
 // Оболочка приложения офлайн. Свои файлы: сначала сеть, без неё — кэш, так обновления приходят сразу.
 // Firebase SDK: версия в адресе не меняется, поэтому сначала кэш. Запросы к Firestore и Auth не трогаем.
-const CACHE = 'aerarium-v3';
+const CACHE = 'aerarium-v4';
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/'; // та же версия, что в platform.js
 const SHELL = [
   './', 'index.html', 'core.js', 'money.js', 'brands.js', 'lang.js', 'platform.js', 'firebase-config.js', 'commissioner.woff2',
@@ -10,19 +10,23 @@ const SHELL = [
 // Сколько ждать сеть, прежде чем открыть копию из кэша: при плохой связи не висеть на белом экране
 const NET_WAIT = 3000;
 
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
+// GitHub Pages разрешает браузеру 10 минут не переспрашивать файлы. Тогда после обновления новая страница получала старые скрипты,
+// поэтому свои файлы всегда сверяем с сервером; если файл не менялся, он не скачивается заново (304)
+const fresh = url => fetch(url, { cache: 'no-cache' });
+
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => u.startsWith(SDK) ? u : new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()),
 ));
 
 async function network(req, key) {
-  const c = await caches.open(CACHE), net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
+  const c = await caches.open(CACHE), net = fresh(req.url).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
   const slow = new Promise(r => setTimeout(r, NET_WAIT)).then(() => c.match(key)).then(r => r || net);
   return Promise.race([net.catch(() => c.match(key)), slow]).then(r => r || net);
 }
-async function cached(req) {
+async function cached(req, load) {
   const c = await caches.open(CACHE), hit = await c.match(req);
-  return hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+  return hit || load(req.url).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
 }
 
 self.addEventListener('fetch', e => {
@@ -31,6 +35,6 @@ self.addEventListener('fetch', e => {
   // Страница открывается и по ссылке из письма (?apiKey=…&oobCode=…): копия из кэша — без параметров
   if (req.mode === 'navigate' && url.origin === location.origin) e.respondWith(network(req, new URL('./', location).href));
   // Логотипы не меняются (новая картинка — новая версия CACHE), поэтому сразу из кэша; попадают туда при первом показе
-  else if (url.origin === location.origin) e.respondWith(/\/logos\/[^/]+$/.test(url.pathname) ? cached(req) : network(req, req));
-  else if (url.href.startsWith(SDK)) e.respondWith(cached(req));
+  else if (url.origin === location.origin) e.respondWith(/\/logos\/[^/]+$/.test(url.pathname) ? cached(req, fresh) : network(req, req));
+  else if (url.href.startsWith(SDK)) e.respondWith(cached(req, () => fetch(req)));
 });
