@@ -1,6 +1,6 @@
 // Оболочка приложения офлайн. Свои файлы: сначала сеть, без неё — кэш, так обновления приходят сразу.
 // Firebase SDK: версия в адресе не меняется, поэтому сначала кэш. Запросы к Firestore и Auth не трогаем.
-const CACHE = 'aerarium-v2';
+const CACHE = 'aerarium-v3';
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/'; // та же версия, что в platform.js
 const SHELL = [
   './', 'index.html', 'core.js', 'money.js', 'brands.js', 'lang.js', 'platform.js', 'firebase-config.js', 'commissioner.woff2',
