@@ -1,8 +1,8 @@
 // Остатки, валюты, возвраты, регулярные платежи. Чистые функции: без страницы и базы.
 globalThis.Money = (() => {
-  const CUR = { CZK: ['Kč', 'Czech koruna'], EUR: ['€', 'Euro'], USD: ['$', 'US dollar'], GBP: ['£', 'British pound'], PLN: ['zł', 'Polish złoty'], UAH: ['₴', 'Ukrainian hryvnia'], CHF: ['Fr.', 'Swiss franc'], HUF: ['Ft', 'Hungarian forint'] };
+  const CUR = { CZK: ['Kč', 'Czech koruna', '#d19a3c'], EUR: ['€', 'Euro', '#7c74e0'], USD: ['$', 'US dollar', '#4fa36a'], GBP: ['£', 'British pound', '#b0609e'], PLN: ['zł', 'Polish złoty', '#d8556b'], UAH: ['₴', 'Ukrainian hryvnia', '#d9bb33'], CHF: ['Fr.', 'Swiss franc', '#de5a3f'], HUF: ['Ft', 'Hungarian forint', '#3fa79d'] };
   // Счета в банках: [метка в операции (x), название, есть ли остаток в выписке]
-  const BANKS = { cs: ['ČS', 'Česká spořitelna', 0], ob: ['ČSOB', 'ČSOB', 1], uc: ['UniCredit', 'UniCredit Bank', 1], rv: ['Revolut', 'Revolut', 1] };
+  const BANKS = { cs: ['ČS', 'Česká spořitelna', 0, 'csas'], ob: ['ČSOB', 'ČSOB', 1, 'csob'], uc: ['UniCredit', 'UniCredit Bank', 1, 'unicredit'], rv: ['Revolut', 'Revolut', 1, 'revolut'] };
   const bankOf = x => Object.keys(BANKS).find(k => BANKS[k][0] === x) || '';
   const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)), isoOf = t => new Date(t).toISOString().slice(0, 10);
   const shift = (d, n) => isoOf(ms(d) + n * 864e5), gapDays = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);

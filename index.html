@@ -44,14 +44,16 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 #safe{display:grid;gap:1px;align-content:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:none;padding:13px 16px 12px}#safe:hover{background:var(--up)}#safe b{font-size:27px;line-height:1.3;font-weight:300;font-variant-numeric:proportional-nums}
 #accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:26px}
 /* рамка — внутренняя тень, чтобы цветная полоска доходила до самого края скруглённого бокса */
-.ac{position:relative;overflow:hidden;display:grid;align-content:start;gap:1px;text-align:left;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);background:none;padding:12px 12px 12px 20px;min-height:44px}.ac::before{content:'';position:absolute;inset:0 auto 0 0;width:6px;background:var(--ac,var(--mid))}.ac:hover{background:var(--up)}
-.ac.add{place-content:center;justify-items:center;gap:4px;padding-left:12px;color:var(--soft);font-size:13px;box-shadow:none;border:1px dashed var(--rule)}.ac.add::before{display:none}.ac.add:hover{color:var(--ink)}
-.ac span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac b{font-size:19px;line-height:1.35;white-space:nowrap;font-variant-numeric:proportional-nums}.ac.no b{color:var(--soft);font-size:15px;line-height:1.71}.ac .u{white-space:normal;line-height:1.4;padding-top:1px}
+.ac{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:1px;text-align:left;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 11%,transparent),transparent 62%);padding:12px 12px 12px 20px;min-height:44px}.ac::before{content:'';position:absolute;inset:0 auto 0 0;width:6px;background:var(--ac,var(--mid))}.ac:hover{background-color:var(--up)}
+.ac.add{align-items:center;justify-content:center;gap:4px;min-height:96px;padding-left:12px;color:var(--soft);font-size:13px;box-shadow:none;border:1px dashed var(--rule)}.ac.add::before{display:none}.ac.add:hover{color:var(--ink)}
+.ac .hd{display:flex;align-items:center;gap:9px;min-height:32px;margin-bottom:7px}.ac .l{font-size:13px;line-height:1.25;color:var(--soft);min-width:0;overflow-wrap:anywhere}.ac b{font-size:21px;font-weight:300;line-height:1.35;white-space:nowrap;font-variant-numeric:proportional-nums}.ac.no b{color:var(--soft);font-size:15px;font-weight:400;line-height:1.9}.ac .u{font-size:13px;line-height:1.4;color:var(--soft);padding-top:1px}
+/* монета: знак валюты на плитке цвета кошелька */
+.pc.cu{background:linear-gradient(150deg,color-mix(in srgb,var(--pc) 90%,#000),color-mix(in srgb,var(--pc) 58%,#000));color:#fff}.pc.cu svg{width:100%;height:100%}.pc.cu text{font-weight:600;text-anchor:middle;fill:currentColor}
 .sws{display:flex;flex-wrap:wrap;gap:8px}.sws button{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--c,var(--mid));outline-offset:3px}.sws [aria-checked=true]{box-shadow:0 0 0 2px var(--dlg),0 0 0 4px var(--ink)}
-.nas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.nas button{display:grid;gap:1px;text-align:left;border:1px solid var(--line);border-radius:10px;background:none;padding:10px 14px;font-size:15px}.nas button:hover{background:var(--up)}.nas small{font-size:13px;color:var(--soft)}
+.nas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.nas button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 11px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:none;padding:10px 14px;font-size:15px}.nas button:hover{background:var(--up)}.nas .pc{grid-row:1/3}.nas small{font-size:13px;color:var(--soft)}
 @media(pointer:coarse){.sws{gap:10px}.sws button{width:36px;height:36px}}
 .gap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;margin-top:8px;border-left:1px solid var(--out);background:var(--up);font-size:14px}.gap span{flex:1 1 260px}
-@media(max-width:700px){#top .in{display:flex;flex-direction:column}#bal{display:contents}#bal>div{padding-top:20px}#safe{order:1;margin-top:10px}#sum,#ch{order:2}#accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.ac{padding:11px 10px 11px 18px}}
+@media(max-width:700px){#top .in{display:flex;flex-direction:column}#bal{display:contents}#bal>div{padding-top:20px}#safe{order:1;margin-top:10px}#sum,#ch{order:2}#accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.ac{padding:11px 10px 11px 17px}.ac b{font-size:19px}}
 #hd{padding-top:max(12px,env(safe-area-inset-top,0px))}
 .hbar{display:flex;align-items:center;gap:8px;min-height:44px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}.lang button{min-height:34px;min-width:36px;padding:0 8px;border:0;background:none;font-size:12px;letter-spacing:.08em;color:var(--soft)}.lang button:hover{color:var(--ink)}.lang [aria-pressed=true]{background:var(--hi);color:var(--ink)}
@@ -160,9 +162,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
  <div class="cf"><div><h2>Theme</h2><p class="note">Light, dark, or matching your device.</p></div><div class="seg" id="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div></div>
  <div class="cf"><div><h2>Accounts</h2><p class="note">Banks and wallets that make up the total. Click one to set its balance or colour, or to remove it.</p></div><button class="btn" id="b-na" type="button">Add account</button></div>
  <div class="pills" id="banks" role="group" aria-label="Accounts" style="margin-top:12px"></div>
- <div class="cf2" id="set"><div id="s-top"><h2 id="s-h">Names and categories</h2>
-  <div class="pills" id="s-tabs"><button type="button" data-t="-">Paid to</button><button type="button" data-t="+">Received from</button><button type="button" data-t="c">Categories</button></div>
-  <input id="s-q" type="search" placeholder="Search by name or bank text" aria-label="Search counterparties"><p class="note" id="s-note"></p></div><div id="s-body"></div></div>
+ <div class="cf cf2"><div><h2>Names and categories</h2><p class="note">Who you pay and who pays you: names, logos, categories.</p></div><button class="btn" id="b-set" type="button">Edit</button></div>
  <div class="cf cf2"><div><h2>Account</h2><p class="note" id="me"></p></div><button class="btn" id="b-out" type="button">Sign out</button></div>
  <div class="cf cf2"><div><h2>Data</h2><p class="note">All transactions as a CSV file for Excel or Google Sheets.</p></div><button class="btn" id="b-csv" type="button" hidden>Export all as CSV</button></div>
  <div class="cf"><div><h2>Backup</h2><p class="note">Everything in one JSON file: to keep a copy or to move to another account.</p></div><div class="bk-b"><button class="btn" id="b-bkx" type="button">Export backup (JSON)</button><button class="btn" id="b-bki" type="button">Import backup (JSON)</button><input id="bk-file" type="file" accept=".json,application/json" hidden></div></div>
@@ -198,7 +198,7 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 #drop{display:grid;place-items:center;text-align:center;gap:2px;border:1px dashed var(--b2);border-radius:9px;padding:26px 16px;margin-top:16px;cursor:pointer}#drop:hover,#drop.on{background:var(--up)}#drop input{position:absolute;opacity:0;width:1px;min-height:1px;height:1px}#drop:focus-within{outline:1.5px solid var(--fx)}
 #res p{margin-top:12px}
 #set{width:min(860px,calc(100vw - 20px));height:min(820px,calc(100dvh - 20px));padding:0}#set[open]{display:flex;flex-direction:column;overflow:hidden}
-#s-top{padding:16px 20px 12px;border-bottom:1px solid var(--line)}#s-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}#s-tabs{margin-top:10px}#s-q,#s-note{margin-top:10px}
+#s-top{padding:16px 20px 12px;border-bottom:1px solid var(--line)}#s-tabs{margin-top:10px}#s-q,#s-note{margin-top:10px}
 #s-body{overflow:auto;flex:1;padding:0 20px 20px;overscroll-behavior:contain}
 .cp{display:grid;grid-template-columns:36px minmax(0,1.5fr) minmax(0,190px) 104px 34px;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .cp .pb{grid-row:1/3;align-self:start;margin-top:3px}.cp input{border-color:transparent;background:none;padding-inline:8px;text-overflow:ellipsis}select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238e959b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
@@ -240,8 +240,8 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 .ans{margin-top:12px;padding:14px 16px;border-left:1px solid var(--mid);background:var(--up)}.ans p{white-space:pre-wrap;text-wrap:pretty;max-width:78ch}.ans .btn{margin-top:6px;padding-left:0}
 #dayf{margin-top:8px}#dayf .btn{font-size:13px}
 /* карточка категории и контрагента: шапка в его цвете */
-#cc-top{position:relative;margin:-20px -20px 0;padding:24px 20px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;background:linear-gradient(color-mix(in srgb,var(--pc) 26%,var(--dlg)),var(--dlg))}#cc-top .x{position:absolute;top:10px;right:10px;color:var(--ink)}
-#cc-top h2{display:block;font-size:23px;line-height:1.25;padding-right:34px;overflow-wrap:anywhere}#cc-top .note{margin-top:2px}#cc-v{display:block;margin-top:6px;font-size:21px;line-height:1.3;font-weight:300}
+:is(#cc-top,#c-top){position:relative;margin:-20px -20px 0;padding:24px 20px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;background:linear-gradient(color-mix(in srgb,var(--pc) 26%,var(--dlg)),var(--dlg))}:is(#cc-top,#c-top) .x{position:absolute;top:10px;right:10px;color:var(--ink)}
+:is(#cc-top,#c-top) h2{display:block;font-size:23px;line-height:1.25;padding-right:34px;overflow-wrap:anywhere}:is(#cc-top,#c-top) .note{margin-top:2px}#c-top{--pc:var(--ac)}#c-ch-w{position:relative;margin-bottom:12px;touch-action:pan-y}#c-ch-w svg{display:block;width:100%;overflow:visible}#c-gc{margin-top:4px;min-height:20px}#cc-v,#c-b{display:block;margin-top:6px;font-size:21px;line-height:1.3;font-weight:300}
 #lk{width:min(480px,calc(100vw - 20px))}#lk-top{display:flex;align-items:center;gap:16px;margin:10px 0 16px}#lk-bar{display:flex;gap:8px;align-items:center}#lk-bar input{flex:1}#lk-bar .seg button{padding-inline:14px}
 #lk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;height:236px;overflow:auto;overscroll-behavior:contain;margin:12px -6px 0;padding:6px;align-content:start}
 #lk-g button{display:grid;place-items:center;aspect-ratio:1;border:0;padding:0;background:none;border-radius:14px;color:var(--soft)}#lk-g button:hover{background:var(--hov);color:var(--ink)}#lk-g [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);color:var(--ink);background:var(--up)}#lk-g>button>svg{width:24px;height:24px}#lk-g .note{grid-column:1/-1;padding:8px}
@@ -258,8 +258,8 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 #cc-x{display:grid;gap:5px;margin-top:16px}#cc-x label{font-size:12px;color:var(--soft)}#cc-x select{max-width:320px}#cc-x .note{margin:0;font-size:12px}#cc-cat{color:var(--cc,inherit)}[data-th=light] #cc-cat{color:color-mix(in srgb,var(--cc) 52%,#1d1f21)}
 /* накопления */
 #sv{padding-bottom:30px}#sv-bal{margin-top:18px}#sv-tot{font-size:clamp(36px,6vw,60px);line-height:1.1;font-weight:200;letter-spacing:-.02em;font-variant-numeric:proportional-nums}
-#sv-ch{position:relative;margin-top:12px;touch-action:pan-y}#sv-ch .ax{position:relative;height:18px;font-size:12px;color:var(--soft)}#sv-ch .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-#sv-ch .yl{position:absolute;left:0;font-size:12px;line-height:1;color:var(--soft)}
+#sv-ch{position:relative;margin-top:12px;touch-action:pan-y}.ax{position:relative;height:18px;font-size:12px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.yl{position:absolute;left:0;font-size:12px;line-height:1;color:var(--soft)}
 #sv .sh{margin-top:38px}#alloc{margin-top:10px}.ab{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--hi);margin-top:8px}.ab i{display:block}
 .gl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:0;background:none;padding:0;text-align:left}.gr .gn{font-size:16px}.gr .gv{white-space:nowrap}.gr .gb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--hi);overflow:hidden}.gr .gb i{display:block;height:100%}.gr .note{grid-column:1/-1}
@@ -279,7 +279,6 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 </style>
 <style>
 #cfg{padding-bottom:30px}#cfg h1{padding-top:clamp(22px,3.4vw,40px)}.cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.cf2{margin-top:38px}#cfg .cf:first-of-type{margin-top:22px}.cf+.cf{margin-top:26px}#lang{width:auto;field-sizing:content;min-width:150px;max-width:100%;font-size:14px;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238e959b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-#set{width:auto;height:auto;padding:0}#s-top{padding:0;border:0}#s-top #s-tabs{margin-top:12px}#s-body{overflow:visible;padding:0;flex:none}
 #find{grid-template-columns:minmax(0,1fr)}
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#chips .sep{flex:none;width:1px;align-self:stretch;margin:4px 4px;background:var(--line)}#chips .note{align-self:center}
 #fbar{display:flex;align-items:flex-end;gap:10px;margin-top:12px}#fby{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;max-width:620px;border-bottom:1px solid var(--line)}
@@ -326,7 +325,8 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 
-<dialog id="cn" aria-labelledby="c-h"><form method="dialog" id="c-f"><div class="dh"><h2 id="c-h"></h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" id="c-n" style="margin-top:4px"></p>
+<dialog id="cn" aria-labelledby="c-h"><form method="dialog" id="c-f"><div id="c-top"><span id="c-p"></span><div><h2 id="c-h"></h2><p class="note" id="c-s"></p><span id="c-b"></span></div><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+ <div id="c-hw"><div id="c-ch-w" data-ax="1"></div><p class="note" id="c-gc"></p></div><p class="note" id="c-n" style="margin-top:8px"></p>
  <label><span id="c-l" style="color:var(--soft);font-size:13px"></span><input id="c-v" inputmode="decimal" autocomplete="off"></label><p class="note" id="c-d" style="margin-top:8px;min-height:20px" aria-live="polite"></p>
  <h3 id="c-ch">Colour</h3><div class="sws" id="c-c" role="radiogroup" aria-labelledby="c-ch"></div>
  <div class="acts"><button class="btn go" id="c-ok">Save</button><button class="btn txt" type="button" id="c-del">Remove account</button></div></form></dialog>
@@ -373,6 +373,10 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 <dialog id="cc" aria-labelledby="cc-h"><div id="cc-top"><span id="cc-p"></span><div><h2 id="cc-h"></h2><p class="note" id="cc-n"></p><span id="cc-v"></span></div><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <div id="cc-ch" role="group" aria-label="By month"></div><dl id="cc-st"></dl><div id="cc-x" hidden><label for="cc-cat">Category</label><select id="cc-cat"></select><p class="note">For all of its transactions, past and future.</p></div><h3 id="cc-th"></h3><div id="cc-sh"></div>
  <div class="acts" style="justify-content:flex-end"><button class="btn go" type="button" id="cc-go">Show transactions</button></div></dialog>
+
+<dialog id="set" aria-labelledby="s-h"><div id="s-top"><div class="dh"><h2 id="s-h">Names and categories</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+ <div class="pills" id="s-tabs"><button type="button" data-t="-">Paid to</button><button type="button" data-t="+">Received from</button><button type="button" data-t="c">Categories</button></div>
+  <input id="s-q" type="search" placeholder="Search by name or bank text" aria-label="Search counterparties"><p class="note" id="s-note"></p></div><div id="s-body"></div></dialog>
 
 <dialog id="lk" aria-labelledby="lk-h"><div class="dh"><h2 id="lk-h">Logo, icon and colour</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <div id="lk-top"><span id="lk-p"></span><div><b id="lk-n"></b><p class="note" id="lk-s"></p></div></div>
@@ -479,8 +483,8 @@ const RU = L10N.ru = {
   'Could not sign in. Try again.': 'Не удалось войти. Попробуй ещё раз.', 'Account': 'Аккаунт', 'Sign out': 'Выйти',
   'Accounts': 'Счета', 'Banks and wallets that make up the total. Click one to set its balance or colour, or to remove it.': 'Банки и кошельки, из которых складывается общий баланс. Нажми на счёт, чтобы указать остаток, выбрать цвет или убрать его.',
   'Add account': 'Добавить счёт', 'Remove account': 'Убрать счёт', 'Colour': 'Цвет', 'Pick one, then set its balance and colour.': 'Выбери счёт, потом укажи остаток и цвет.', 'Bank account': 'Счёт в банке', 'balance comes with the statement': 'остаток приходит с выпиской', 'you type the balance once': 'остаток вводишь один раз', 'Everything is already added.': 'Всё уже добавлено.',
-  'Logo, icon and colour': 'Логотип, иконка и цвет', 'Logo': 'Логотип', 'Icon': 'Иконка', 'Find a logo': 'Найти логотип', 'Choose automatically': 'Подобрать автоматически', 'Automatic': 'Автоматически', 'Own colour': 'Свой цвет', 'Logo of {0}': 'Логотип {0}', 'Icon of the category': 'Иконка категории', 'No such logo yet. Pick an icon instead.': 'Такого логотипа пока нет. Можно выбрать иконку.',
-  'Grey#c': 'Серый', 'Coral#c': 'Коралловый', 'Apricot#c': 'Абрикосовый', 'Sand#c': 'Песочный', 'Lime#c': 'Салатовый', 'Green#c': 'Зелёный', 'Teal#c': 'Бирюзовый', 'Sky#c': 'Голубой', 'Periwinkle#c': 'Сиреневый', 'Lavender#c': 'Лавандовый', 'Pink#c': 'Розовый',
+  'Who you pay and who pays you: names, logos, categories.': 'Кому платишь ты и кто платит тебе: имена, логотипы, категории.', 'Logo, icon and colour': 'Логотип, иконка и цвет', 'Logo': 'Логотип', 'Icon': 'Иконка', 'Find a logo': 'Найти логотип', 'Choose automatically': 'Подобрать автоматически', 'Automatic': 'Автоматически', 'Own colour': 'Свой цвет', 'Logo of {0}': 'Логотип {0}', 'Icon of the category': 'Иконка категории', 'No such logo yet. Pick an icon instead.': 'Такого логотипа пока нет. Можно выбрать иконку.',
+  'Coral#c': 'Коралловый', 'Apricot#c': 'Абрикосовый', 'Sand#c': 'Песочный', 'Lime#c': 'Салатовый', 'Green#c': 'Зелёный', 'Teal#c': 'Бирюзовый', 'Sky#c': 'Голубой', 'Periwinkle#c': 'Сиреневый', 'Lavender#c': 'Лавандовый', 'Pink#c': 'Розовый',
   ' Skipped {0}: not the main account in Kč.': ' Пропущено {0}: не основной счёт в кронах.',
   'Backup': 'Резервная копия', 'Everything in one JSON file: to keep a copy or to move to another account.': 'Всё одним файлом JSON: чтобы сохранить копию или перенести в другой аккаунт.',
   'Export backup (JSON)': 'Экспорт копии (JSON)', 'Import backup (JSON)': 'Импорт копии (JSON)', 'Import backup': 'Импорт резервной копии', 'Cancel': 'Отмена',
@@ -625,7 +629,7 @@ function draw() {
   else $('shops').innerHTML = sh.map(([n, s]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, { k: 'exp', c: s.c })}<b>${esc(n)}</b><strong>${kc(s.v)}<small>${s.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
   $('debt').textContent = T.dIn || T.dOut ? tr('Debts and settling up with friends: {0} in, {1} out. Not counted above.', kc(T.dIn), kc(T.dOut)) : '';
   $('mid').hidden = !L.length; $('ch').hidden = !all.length; $('ops').hidden = !all.length; $('calf').hidden = !all.length;
-  drawCal(m, L, vw); infos(); list(); if (st.tab === 'cfg') settings(); applyTab(); drawUp(); drawSave(); paint(); if ($('cc').open && ccK) card(ccK, ccM); if ($('ed').open && cur) $('e-p').innerHTML = pic(cur.n, cur, 'h'); if ($('rg').open && rg) $('g-p').innerHTML = pic(rg.n, { k: 'exp', c: rg.c }, 'h');
+  drawCal(m, L, vw); infos(); list(); if ($('set').open) settings(); applyTab(); drawUp(); drawSave(); paint(); if ($('cc').open && ccK) card(ccK, ccM); if ($('ed').open && cur) $('e-p').innerHTML = pic(cur.n, cur, 'h'); if ($('rg').open && rg) $('g-p').innerHTML = pic(rg.n, { k: 'exp', c: rg.c }, 'h');
 }
 const acct = x => x === 'cash' ? tr('Cash') : x;
 const extra = o => o.ex ? ` · ${cash(o.ex.fa, o.ex.fc)} → ${cash(o.ex.ta, o.ex.tc)}` : (o.cu !== 'CZK' ? tr(' · {0} at {1}', cash(Math.abs(o.f), o.cu), Number(o.r).toFixed(2)) : '') + (o.rf ? tr(o.e === 0 ? ' · refunded' : ' · partly refunded') : o.of ? tr(' · refund for {0}', o.of.length === 1 ? human(all.find(x => x.id === o.of[0])?.d || o.d) : pl(o.of.length, 'pay')) : '');
@@ -717,7 +721,7 @@ function filters() {
 }
 
 let tmr, undo;
-function toast(text, back) { clearTimeout(tmr); undo = back; $('toast').firstElementChild.textContent = text; $('toast').lastElementChild.hidden = !back; (document.querySelector('dialog[open]') || document.body).append($('toast')); $('toast').hidden = false; tmr = setTimeout(() => $('toast').hidden = true, 7000); }
+function toast(text, back) { clearTimeout(tmr); undo = back; $('toast').firstElementChild.textContent = text; $('toast').lastElementChild.hidden = !back; ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append($('toast')); $('toast').hidden = false; tmr = setTimeout(() => $('toast').hidden = true, 7000); }
 $('toast').lastElementChild.onclick = async () => { $('toast').hidden = true; if (undo) await save(undo); };
 const failed = e => { toast(tr(e?.code === 'quota_exceeded' ? 'The database is full, nothing was saved.' : 'Could not save. Try again.')); return false; };
 let queue = Promise.resolve();
@@ -754,11 +758,15 @@ const CUR0 = ['CZK', 'EUR', 'USD'], curs = () => plan.curs || CUR0, addCur = cu 
 async function remember(cu) { if (!curs().includes(cu)) await tweak('plan', d => ({ ...d, ...addCur(cu)(d) })); if (Fx.now && raw.settings.rates?.d !== Fx.now.d) await db.doc('settings/rates').set(Fx.now); }
 // счета в банках: добавленные вручную или импортом, а пока их не выбирали — те, по которым уже есть выписки или остаток
 const banks = () => plan.banks || Object.keys(Money.BANKS).filter(id => cardTo[Money.BANKS[id][0]] || counts.some(c => c.acc === id));
-// цвет счёта: готовая пастельная палитра, без выбора — серый
-const ACOL = [['', 'Grey'], ['#e3a6a1', 'Coral'], ['#dba27c', 'Apricot'], ['#dcc07e', 'Sand'], ['#b7cd8e', 'Lime'], ['#9ccfa4', 'Green'], ['#7dc0ac', 'Teal'], ['#85b7d6', 'Sky'], ['#959cdb', 'Periwinkle'], ['#b3a0d8', 'Lavender'], ['#cf9dbd', 'Pink']];
+// готовая пастельная палитра; первый кружок — автоматический цвет: у счёта от логотипа банка или валюты
+const ACOL = [[''], ['#e3a6a1', 'Coral'], ['#dba27c', 'Apricot'], ['#dcc07e', 'Sand'], ['#b7cd8e', 'Lime'], ['#9ccfa4', 'Green'], ['#7dc0ac', 'Teal'], ['#85b7d6', 'Sky'], ['#959cdb', 'Periwinkle'], ['#b3a0d8', 'Lavender'], ['#cf9dbd', 'Pink']];
 // colNow — только что выбранный цвет, пока он не записан: снимок базы с прежним цветом его не перебьёт
-const colNow = {}, accCol = id => hex(colNow[id] ?? plan.colors?.[id], '');
-const acSt = id => accCol(id) ? ` style="--ac:${accCol(id)}"` : '';
+const colNow = {}, accOwn = id => hex(colNow[id] ?? plan.colors?.[id], ''), accAuto = id => (id.startsWith('cash:') ? Money.CUR[id.slice(5)]?.[2] : Brands.LIST[Money.BANKS[id]?.[3]]?.[1]) || '#9aa0a6', accCol = id => accOwn(id) || accAuto(id);
+const acSt = id => ` style="--ac:${accCol(id)}"`;
+const coin = (c, cl = '') => { const y = (Money.CUR[c]?.[0] || c).replace('.', ''); return `<span class="pc cu ${cl}" style="--pc:var(--ac)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/><text x="12" y="12" dy=".355em" font-size="${y.length > 1 ? 8.2 : 11.5}">${esc(y)}</text></svg></span>`; };
+const accPic = (id, cl) => id.startsWith('cash:') ? coin(id.slice(5), cl) : tile({ b: Money.BANKS[id]?.[3], i: 'store', c: 'var(--ac)' }, cl);
+// кружки выбора цвета: автоматический, палитра, свой
+const swatch = (own, auto) => ACOL.map(([c, n]) => { const t = esc(tr(c ? n + '#c' : 'Automatic')); return `<button type="button" role="radio" data-c="${c}" aria-checked="${c === own}" aria-label="${t}" title="${t}" style="--c:${c || auto}">${c ? '' : svgI('sparkles')}</button>`; }).join('') + `<input type="color" value="${own || auto}" role="radio" aria-checked="${!!own && !ACOL.some(([c]) => c === own)}" aria-label="${esc(tr('Own colour'))}" title="${esc(tr('Own colour'))}">`;
 const accName = id => Money.BANKS[id]?.[1] || tr('Cash, {0}', Money.CUR[id.slice(5)]?.[0] || id.slice(5));
 
 function money() {
@@ -769,8 +777,8 @@ function money() {
   $('tot').textContent = on.length ? kc(total) : '—'; TOTAL = total;
   $('tnote').textContent = off.length ? `${tr(on.length ? 'Not counted yet' : 'Nothing counted yet')}: ${off.map(b => accName(b.acc)).join(' · ')}${tr('. Click an account and type what is there now.')}` : '';
   $('t-l').textContent = off.some(b => !b.acc.startsWith('cash:') || b.acc === 'cash:CZK') && on.length ? tr('Total balance, incomplete') : tr('Total balance');
-  $('banks').innerHTML = bals.map(b => `<button type="button" data-a="${esc(b.acc)}"${acSt(b.acc)}>${dot('var(--ac,var(--mid))')}${esc(accName(b.acc))}</button>`).join('');
-  $('accs').innerHTML = bals.map(b => { const c = cu(b.acc), fr = c !== 'CZK', r = rateOf(c); return `<button type="button" class="ac${b.set ? '' : ' no'}" data-a="${esc(b.acc)}"${acSt(b.acc)}><span class="l">${esc(accName(b.acc))}</span><b>${b.set ? (fr ? cash(b.v, c) : kc(b.v)) : tr('Set amount')}</b>${fr ? (b.set && r ? `<span class="u">= ${kc(b.v * r)}</span>` : '') + `<span class="u">${r ? `${cash(1, c)} = ${r.toFixed(2)} Kč` : tr('no rate yet')}</span>` : b.set ? `<span class="u">${tr(b.at.auto ? 'statement, {0}' : !b.acc.startsWith('cash') ? 'set {0}' : 'counted {0}', human(b.at.d))}</span>` : ''}</button>`; }).join('')
+  $('banks').innerHTML = bals.map(b => `<button type="button" data-a="${esc(b.acc)}"${acSt(b.acc)}>${accPic(b.acc, 's')}${esc(accName(b.acc))}</button>`).join('');
+  $('accs').innerHTML = bals.map(b => { const c = cu(b.acc), fr = c !== 'CZK', r = rateOf(c); return `<button type="button" class="ac${b.set ? '' : ' no'}" data-a="${esc(b.acc)}"${acSt(b.acc)}><span class="hd">${accPic(b.acc, 'm')}<span class="l">${esc(accName(b.acc))}</span></span><b>${b.set ? (fr ? cash(b.v, c) : kc(b.v)) : tr('Set amount')}</b>${fr ? (b.set && r ? `<span class="u">= ${kc(b.v * r)}</span>` : '') + `<span class="u">${r ? `${cash(1, c)} = ${r.toFixed(2)} Kč` : tr('no rate yet')}</span>` : b.set ? `<span class="u">${tr(b.at.auto ? 'statement, {0}' : !b.acc.startsWith('cash') ? 'set {0}' : 'counted {0}', human(b.at.d))}</span>` : ''}</button>`; }).join('')
     + `<button type="button" class="ac add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${tr('Add account')}</button>`;
   $('gaps').innerHTML = bals.filter(b => Math.abs(b.gap) >= 1).map(b => `<div class="gap" data-a="${esc(b.acc)}"><span>${esc(tr(b.gap < 0 ? '{0}: {1} went out without a record between {2}.' : '{0}: {1} came in without a record between {2}.', accName(b.acc), cash(Math.abs(b.gap), cu(b.acc)), b.from.d === b.at.d ? tr('your two counts on {0}', human(b.at.d)) : tr('{0} and {1}', human(b.from.d), human(b.at.d))) + tr(' Add what you remember below, or close the rest in one go.'))}</span><button type="button" class="btn">${tr(b.gap < 0 ? 'Record {0} as Other' : 'Record {0} as income', cash(Math.abs(b.gap), cu(b.acc)))}</button></div>`).join('');
   // регулярные платежи
@@ -802,14 +810,24 @@ for (const b of document.querySelectorAll('[data-x][type=button]')) if (b.closes
 // клик по затемнённому фону закрывает окно; нажатие внутри и отпускание снаружи — нет
 for (const d of document.querySelectorAll('dialog')) { let down = false; const out = e => { if (e.target !== d) return false; const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
   d.addEventListener('pointerdown', e => { down = out(e); }); d.addEventListener('click', e => { if (down && out(e)) d.close(); down = false; }); }
-// карточка счёта или кошелька: остаток, цвет, удаление
+// карточка счёта или кошелька: график, остаток, цвет, удаление
 let cnt = '';
+// остаток одного счёта по дням в его валюте: с первой записи, но не дальше года. Короткую или ровную историю не рисуем
+function accHist(b) {
+  if (!b.set) return []; const T = today(); let f = T;
+  for (const o of all) { const d = o.p || o.d; if (d < f && Money.legs(o).some(l => l[0] === b.acc)) f = d; }
+  for (const c of counts) if (c.acc === b.acc && c.d < f) f = c.d;
+  const H = Money.history(all, [b], () => 100, T, [f, Money.shift(T, -365)].sort()[1]).map(([d, v]) => [d, v / 100]);
+  return H.length > 6 && H.some(x => x[1] !== H[0][1]) ? H : [];
+}
 const paintCol = () => {
-  const col = accCol(cnt); for (const b of $('c-c').children) b.setAttribute('aria-checked', b.dataset.c === col);
-  for (const b of document.querySelectorAll('#accs [data-a], #banks [data-a]')) if (b.dataset.a === cnt) col ? b.style.setProperty('--ac', col) : b.style.removeProperty('--ac');
+  const own = accOwn(cnt), P = [...$('c-c').children], on = P.find(b => b.dataset.c === own) || P.at(-1); for (const b of P) b.setAttribute('aria-checked', b === on);
+  for (const b of [$('cn'), ...document.querySelectorAll('#accs [data-a], #banks [data-a]')]) if (b.id === 'cn' || b.dataset.a === cnt) b.style.setProperty('--ac', accCol(cnt));
 };
 function openAcc(id) {
-  cnt = id; $('c-c').innerHTML = ACOL.map(([v, n]) => `<button type="button" role="radio" data-c="${v}" aria-label="${esc(tr(n + '#c'))}" title="${esc(tr(n + '#c'))}"${v ? ` style="--c:${v}"` : ''}></button>`).join(''); paintCol(); const x = bals.find(y => y.acc === cnt) || Money.balance(cnt, all, counts), c = cnt.startsWith('cash:') ? cnt.slice(5) : '';
+  cnt = id; $('c-c').innerHTML = swatch(accOwn(id), accAuto(id)); paintCol(); const x = bals.find(y => y.acc === cnt) || Money.balance(cnt, all, counts), c = cnt.startsWith('cash:') ? cnt.slice(5) : '', H = accHist(x), fmt = v => c ? cash(v, c) : kc(v);
+  $('c-p').innerHTML = accPic(id, 'l'); $('c-b').textContent = x.set ? fmt(x.v) : ''; $('c-s').textContent = x.set ? tr(x.at.auto ? 'statement, {0}' : c ? 'counted {0}' : 'set {0}', human(x.at.d)) : '';
+  $('c-hw').hidden = !H.length; if (H.length) { const d = Math.round((H.at(-1)[1] - H[0][1]) * 100) / 100; line($('c-ch-w'), H, 120, $('c-gc'), tr('Since {0}: {1}', human(H[0][0]), (d < 0 ? '−' : '+') + fmt(Math.abs(d))), 'var(--ac)', fmt); }
   $('c-h').textContent = accName(cnt); $('c-l').textContent = c ? tr('In the wallet now, {0}', Money.CUR[c]?.[0]) : tr('Available balance now, Kč');
   $('c-n').textContent = tr(c ? 'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.' : Money.BANKS[cnt]?.[2] ? '{0} statements carry the balance, so each import updates this on its own.' : 'Česká spořitelna statements carry no balance. Type it once as your bank app shows it, and later imports move it along.', Money.BANKS[cnt]?.[1]);
   $('c-v').value = ''; $('c-v').placeholder = x.set ? String(x.v) : '0'; $('c-d').textContent = x.set ? tr('By the records: {0}', c ? cash(x.v, c) : kc(x.v)) : ''; $('cn').showModal();
@@ -819,11 +837,13 @@ function openAcc(id) {
 $('accs').onclick = e => { const b = e.target.closest('.ac'); if (b) b.dataset.a ? openAcc(b.dataset.a) : openNew(); };
 $('banks').onclick = e => { const b = e.target.closest('button'); if (b) openAcc(b.dataset.a); };
 // цвет меняется по нажатию, без «Сохранить»: сначала на экране, потом в базе. Пишется одно поле слиянием, поэтому не нужно ни читать документ, ни ждать очередь save
-$('c-c').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return; const id = cnt, col = b.dataset.c; if (col === accCol(id)) return; colNow[id] = col; paintCol(); let ok = 1;
+$('c-c').onclick = e => { const b = e.target.closest('button'); if (b) setCol(b.dataset.c); };
+$('c-c').onchange = e => { if (e.target.type === 'color') setCol(e.target.value); };
+async function setCol(col) {
+  const id = cnt; if (col === accOwn(id)) return; colNow[id] = col; paintCol(); let ok = 1;
   try { await db.doc('settings/plan').update({ colors: { [id]: col } }); } catch (x) { ok = failed(x); }
   if (colNow[id] === col) delete colNow[id]; if (!ok) { money(); paintCol(); }
-};
+}
 $('c-del').onclick = () => {
   const id = cnt; $('cn').close();
   setPlan(d => id.startsWith('cash:') ? { curs: (d.curs || CUR0).filter(c => 'cash:' + c !== id) } : { banks: banks().filter(x => x !== id) }, tr('Removed {0}', accName(id)));
@@ -831,7 +851,7 @@ $('c-del').onclick = () => {
 // новый счёт: банк или наличные в валюте; сразу после выбора открывается его карточка
 function openNew() {
   const bk = Object.entries(Money.BANKS).filter(([id]) => !banks().includes(id)), cs = Object.entries(Money.CUR).filter(([c]) => !curs().includes(c));
-  const btn = (id, n, sub) => `<button type="button" data-a="${id}">${esc(n)}<small>${esc(sub)}</small></button>`;
+  const btn = (id, n, sub) => `<button type="button" data-a="${id}"${acSt(id)}>${accPic(id)}<span>${esc(n)}</span><small>${esc(sub)}</small></button>`;
   $('na-l').innerHTML = (bk.length ? `<h3>${tr('Bank account')}</h3><div class="nas">${bk.map(([id, b]) => btn(id, b[1], tr(b[2] ? 'balance comes with the statement' : 'you type the balance once'))).join('')}</div>` : '')
     + (cs.length ? `<h3>${tr('Cash')}</h3><div class="nas">${cs.map(([c, y]) => btn('cash:' + c, tr(y[1]), c === 'CZK' ? y[0] : rateOf(c) ? `${cash(1, c)} = ${rateOf(c).toFixed(2)} Kč` : c)).join('')}</div>` : '')
     || `<p class="note" style="margin-top:14px">${tr('Everything is already added.')}</p>`;
@@ -1019,6 +1039,7 @@ function settings() {
   back();
 }
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => document.body.append($('toast')));
+$('b-set').onclick = () => { openCp = $('s-q').value = ''; settings(); $('set').showModal(); $('s-body').scrollTop = 0; };
 $('s-tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; b.focus(); $('s-q').value = ''; settings(); $('s-body').scrollTop = 0; } };
 $('s-q').oninput = () => { settings(); $('s-body').scrollTop = 0; };
 $('s-body').addEventListener('keydown', e => { if (e.target.matches('input:not([type=color])')) { if (e.key === 'Enter') e.target.blur(); if (e.key === 'Escape') { e.preventDefault(); e.target.value = e.target.defaultValue; e.target.blur(); } } });
@@ -1092,7 +1113,7 @@ relang();
 // ---------- вкладки
 const PANES = ['home', 'ops', 'reg', 'save', 'cfg'];
 function applyTab() { const p = PANES.includes(st.tab) ? st.tab : 'home'; for (const x of PANES) $('pn-' + x).hidden = x !== p; for (const b of $('nav').children) b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false'); return p; }
-function setTab(p) { const same = st.tab === p; st.tab = p; keep(); applyTab(); scrollTo(0, 0); if (!same) { paint(); if (p === 'cfg') { openCp = ''; settings(); } } }
+function setTab(p) { const same = st.tab === p; st.tab = p; keep(); applyTab(); scrollTo(0, 0); if (!same) paint(); }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.p); };
 // свайп влево — следующий месяц, вправо — предыдущий
 let sx = null;
@@ -1107,20 +1128,20 @@ let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout
 function paint() { if (!ready) return; if (st.tab === 'home' || !st.tab) drawFlow(); }
 
 // ---------- линия баланса: hover показывает день
-function line(el, S, h, cap, base, col = 'var(--sv)') {
+function line(el, S, h, cap, base, col = 'var(--sv)', fmt = kc) {
   if (!S.length) { el.innerHTML = ''; return; }
   const n = S.length, vs = S.map(x => x[1]), lo = Math.min(0, ...vs), hi = Math.max(...vs, 1), y = v => (h - 2 - (v - lo) / (hi - lo || 1) * (h - 4)).toFixed(1), X = i => (i / (n - 1) * 1000).toFixed(1);
   const pts = S.map((x, i) => `${X(i)},${y(x[1])}`).join(' ');
   const gid = 'g' + el.id; el.innerHTML = `<svg viewBox="0 0 1000 ${h}" height="${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity=".02"/></linearGradient></defs><path d="M0,${h} L${pts.replace(/ /g, ' L')} L1000,${h}Z" fill="url(#${gid})"/>${lo < 0 ? `<line x1="0" x2="1000" y1="${y(0)}" y2="${y(0)}" stroke="var(--rule)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ''}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="mk" hidden style="background:${col}"></span>` + (el.dataset.ax ? axis(S, h, lo, hi) : '');
   const mk = el.querySelector('.mk'), svg = el.querySelector('svg');
-  const show = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))); mk.hidden = false; mk.style.left = i / (n - 1) * 100 + '%'; mk.style.top = y(S[i][1]) + 'px'; cap.textContent = `${human(S[i][0])} ${S[i][0].slice(0, 4)}: ${kc(S[i][1])}`; };
+  const show = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))); mk.hidden = false; mk.style.left = i / (n - 1) * 100 + '%'; mk.style.top = y(S[i][1]) + 'px'; cap.textContent = `${human(S[i][0])} ${S[i][0].slice(0, 4)}: ${fmt(S[i][1])}`; };
   svg.onpointermove = show; svg.onpointerdown = show; svg.onpointerleave = () => { mk.hidden = true; cap.textContent = base; };
   cap.textContent = base;
 }
 function axis(S, h, lo, hi) {
   const n = S.length, ticks = []; for (let i = 0; i < n; i++) if (S[i][0].endsWith('-01')) ticks.push(i);
   const every = Math.ceil(ticks.length / (innerWidth < 560 ? 4 : 8));
-  return `<span class="yl" style="top:2px">${short(hi)}</span>${lo < 0 ? `<span class="yl" style="top:${h}px">−${short(-lo)}</span>` : ''}<div class="ax">${ticks.filter((_, k) => k % every === 0).map(i => `<span style="left:${i / (n - 1) * 100}%">${mon(+S[i][0].slice(5, 7) - 1).slice(0, 3)}</span>`).join('')}</div>`;
+  return `<span class="yl" style="top:2px">${short(hi)}</span>${lo < 0 ? `<span class="yl" style="top:${h}px">−${short(-lo)}</span>` : ''}<div class="ax">${ticks.filter((i, k) => k % every === 0 && (lo >= 0 || i / n > .13)).map(i => `<span style="left:${i / (n - 1) * 100}%">${mon(+S[i][0].slice(5, 7) - 1).slice(0, 3)}</span>`).join('')}</div>`;
 }
 function drawHist() {
   const first = all.reduce((a, o) => o.d < a ? o.d : a, today()), from = [first, Money.shift(today(), -365)].sort()[1];
@@ -1225,8 +1246,7 @@ function drawLook() {
     $('lk-g').innerHTML = logo ? Object.entries(Brands.LIST).filter(([, b]) => !q || Brands.norm(b[0]).includes(q) || b[2].includes(q)).sort((a, b) => a[1][0].localeCompare(b[1][0], 'cs')).map(([id, b]) => `<button type="button" data-v="b:${id}" title="${esc(b[0])}" aria-label="${esc(b[0])}"><img class="pc h" src="logos/${id}.webp" alt="" loading="lazy" style="--pc:${b[1]}"></button>`).join('') || `<p class="note">${tr('No such logo yet. Pick an icon instead.')}</p>`
       : Object.keys(Brands.ICONS).map(i => `<button type="button" data-v="i:${i}" aria-label="${i.replace(/-/g, ' ')}">${svgI(i)}</button>`).join(''); }
   const v = x.b ? 'b:' + x.b : 'i:' + x.i; for (const b of $('lk-g').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === v);
-  const mine = w.c && !ACOL.some(([c]) => c === w.c);
-  $('lk-c').innerHTML = ACOL.map(([c, n]) => { const t = esc(tr(c ? n + '#c' : 'Automatic')); return `<button type="button" role="radio" data-c="${c}" aria-checked="${c === (w.c || '')}" aria-label="${t}" title="${t}" style="--c:${c || x.base}">${c ? '' : svgI('sparkles')}</button>`; }).join('') + `<input type="color" value="${hex(x.c, '#8e959b')}" role="radio" aria-checked="${!!mine}" aria-label="${esc(tr('Own colour'))}" title="${esc(tr('Own colour'))}">`;
+  $('lk-c').innerHTML = swatch(hex(w.c, ''), hex(x.base, '#8e959b'));
 }
 async function setLook(ch) {
   const n = lkN, k = lc(n), next = { ...looks(n), ...ch }; lookNow[k] = next; drawLook(); let ok = 1;
