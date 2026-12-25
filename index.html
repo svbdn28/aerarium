@@ -149,8 +149,8 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 <div class="pane" id="pn-save" hidden>
 <section id="sv" class="band"><div class="in">
  <h1>Savings and financial health</h1>
- <div id="sv-bal"><p class="cap">Total balance</p><p id="sv-tot">—</p><p class="note" id="sv-chg"></p><div id="sv-ch"></div></div>
- <div class="sh"><h2>Goals</h2><button class="btn" type="button" id="g-add">New goal</button></div><div id="alloc"></div><div id="goals"></div>
+ <div id="sv-bal"><button type="button" class="bc big" data-mt="tot" style="--ac:var(--sv)"><span class="cap">Total balance</span><b id="sv-tot">—</b><span class="note" id="sv-f"></span><span class="ch" id="sv-ch" hidden></span><span class="note" id="sv-chg"></span></button><button type="button" class="bc big" data-mt="sav" style="--ac:var(--in)"><span class="cap">Savings</span><b id="sv-sv">—</b><span class="note" id="sv-sf"></span><span class="ch" id="sv-sc" hidden></span><span class="note" id="sv-sg"></span></button></div>
+ <div class="sh"><h2>Goals</h2></div><div id="goals"></div>
  <div class="sh"><h2>Financial health</h2><span class="note">Rules of thumb, not advice.</span></div><div id="health"></div>
  <div id="rv" hidden><button class="btn" type="button" id="rv-go">Ask AI for a review</button><div id="rv-a" class="ans" hidden aria-live="polite"><p id="rv-t"></p><button type="button" class="btn txt" id="rv-stop">Stop</button></div></div>
 </div></section>
@@ -218,9 +218,9 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 #nav button:hover{color:var(--ink)}#nav [aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .pt,#sv h1{padding-top:clamp(22px,3.4vw,40px)}
 /* история баланса */
-#hist{position:relative;margin-top:10px;max-width:520px;touch-action:pan-y}#hist svg,#sv-ch svg{display:block;width:100%;overflow:visible}
+#hist{position:relative;margin-top:10px;max-width:520px;touch-action:pan-y}#hist svg{display:block;width:100%;overflow:visible}
 .mk{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink);pointer-events:none}
-#hist .note,#sv-chg{margin-top:4px;min-height:20px}
+#hist .note{margin-top:4px;min-height:20px}
 /* календарь и поток */
 #calf{padding-top:30px}#calf .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px 56px;align-items:start}
 #cal{container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}#cal .wd{font-size:12px;color:var(--soft);text-align:center}
@@ -240,8 +240,8 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 .ans{margin-top:12px;padding:14px 16px;border-left:1px solid var(--mid);background:var(--up)}.ans p{white-space:pre-wrap;text-wrap:pretty;max-width:78ch}.ans .btn{margin-top:6px;padding-left:0}
 #dayf{margin-top:8px}#dayf .btn{font-size:13px}
 /* карточка категории и контрагента: шапка в его цвете */
-:is(#cc-top,#c-top){position:relative;margin:-20px -20px 0;padding:24px 20px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;background:linear-gradient(color-mix(in srgb,var(--pc) 26%,var(--dlg)),var(--dlg))}:is(#cc-top,#c-top) .x{position:absolute;top:10px;right:10px;color:var(--ink)}
-:is(#cc-top,#c-top) h2{display:block;font-size:23px;line-height:1.25;padding-right:34px;overflow-wrap:anywhere}:is(#cc-top,#c-top) .note{margin-top:2px}#c-top{--pc:var(--ac)}#c-ch-w{position:relative;margin-bottom:12px;touch-action:pan-y}#c-ch-w svg{display:block;width:100%;overflow:visible}#c-gc{margin-top:4px;min-height:20px}#cc-v,#c-b{display:block;margin-top:6px;font-size:21px;line-height:1.3;font-weight:300}
+:is(#cc-top,#c-top,#mt-top){position:relative;margin:-20px -20px 0;padding:24px 20px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;background:linear-gradient(color-mix(in srgb,var(--pc) 26%,var(--dlg)),var(--dlg))}:is(#cc-top,#c-top,#mt-top) .x{position:absolute;top:10px;right:10px;color:var(--ink)}
+:is(#cc-top,#c-top,#mt-top) h2{display:block;font-size:23px;line-height:1.25;padding-right:34px;overflow-wrap:anywhere}:is(#cc-top,#c-top,#mt-top) .note{margin-top:2px}#c-top{--pc:var(--ac)}#c-ch-w{position:relative;margin-bottom:12px;touch-action:pan-y}#c-ch-w svg{display:block;width:100%;overflow:visible}#c-gc{margin-top:4px;min-height:20px}#cc-v,#c-b,#mt-v{display:block;margin-top:6px;font-size:21px;line-height:1.3;font-weight:300}
 #lk{width:min(480px,calc(100vw - 20px))}#lk-top{display:flex;align-items:center;gap:16px;margin:10px 0 16px}#lk-bar{display:flex;gap:8px;align-items:center}#lk-bar input{flex:1}#lk-bar .seg button{padding-inline:14px}
 #lk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;height:236px;overflow:auto;overscroll-behavior:contain;margin:12px -6px 0;padding:6px;align-content:start}
 #lk-g button{display:grid;place-items:center;aspect-ratio:1;border:0;padding:0;background:none;border-radius:14px;color:var(--soft)}#lk-g button:hover{background:var(--hov);color:var(--ink)}#lk-g [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);color:var(--ink);background:var(--up)}#lk-g>button>svg{width:24px;height:24px}#lk-g .note{grid-column:1/-1;padding:8px}
@@ -257,16 +257,21 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 #cc-sh .row{grid-template-columns:minmax(0,1fr) auto}#cc-sh .row.lg{grid-template-columns:36px minmax(0,1fr) auto}#cc-sh .row small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cc-sh .row strong.inc{color:var(--in)}
 #cc-x{display:grid;gap:5px;margin-top:16px}#cc-x label{font-size:12px;color:var(--soft)}#cc-x select{max-width:320px}#cc-x .note{margin:0;font-size:12px}#cc-cat{color:var(--cc,inherit)}[data-th=light] #cc-cat{color:color-mix(in srgb,var(--cc) 52%,#1d1f21)}
 /* накопления */
-#sv{padding-bottom:30px}#sv-bal{margin-top:18px}#sv-tot{font-size:clamp(36px,6vw,60px);line-height:1.1;font-weight:200;letter-spacing:-.02em;font-variant-numeric:proportional-nums}
-#sv-ch{position:relative;margin-top:12px;touch-action:pan-y}.ax{position:relative;height:18px;font-size:12px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#sv{padding-bottom:30px}#sv .sh{margin-top:34px}.ax{position:relative;height:18px;font-size:12px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .yl{position:absolute;left:0;font-size:12px;line-height:1;color:var(--soft)}
-#sv .sh{margin-top:38px}#alloc{margin-top:10px}.ab{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--hi);margin-top:8px}.ab i{display:block}
-.gl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}
-.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:0;background:none;padding:0;text-align:left}.gr .gn{font-size:16px}.gr .gv{white-space:nowrap}.gr .gb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--hi);overflow:hidden}.gr .gb i{display:block;height:100%}.gr .note{grid-column:1/-1}
-#health{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
-.hc{border:1px solid var(--line);border-radius:10px;padding:14px 16px 15px}.hc .cap{font-size:12px}.hc>b{display:block;font-size:28px;line-height:1.25;font-weight:300;margin-top:4px;font-variant-numeric:proportional-nums}
-.vd{display:flex;align-items:center;gap:7px;font-size:14px;margin-top:2px}.vd i{width:7px;height:7px;border-radius:50%;flex:none}.hc .note{margin-top:6px;text-wrap:pretty}
-.mb{display:block;width:100%;height:44px;margin-top:10px}
+#sv-bal,#goals,#health{display:grid;gap:12px;margin-top:18px}#sv-bal{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#goals,#health{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:12px}#health>.note{grid-column:1/-1}
+@media(max-width:560px){#goals,#health{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#goals .bc,#health .bc{padding:12px}.bc.hm b{font-size:21px}.bc .hd{gap:9px}.bc.gl .hd{flex-direction:column;align-items:flex-start}.bc.gl .gn{min-height:2.6em}}
+.bc{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:0;border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 11%,transparent),transparent 62%)}.bc:hover{background-color:var(--up)}
+.bc.big{padding:18px 20px 14px}.bc.big b{font-size:clamp(32px,4.4vw,46px);line-height:1.2;font-weight:200;letter-spacing:-.02em;font-variant-numeric:proportional-nums}.bc .ch{display:block;position:relative;margin-top:14px;touch-action:pan-y}.bc .ch[hidden]{display:none}.bc .ch svg{display:block;width:100%;overflow:visible}.bc .ch+.note{margin-top:6px;min-height:20px}
+.bc .hd{display:flex;align-items:center;gap:11px}.bc .gn{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.gb{display:block;height:6px;border-radius:3px;background:var(--hi);overflow:hidden;margin:14px 0 9px}.gb i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.bc.add{flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:64px;box-shadow:none;border:1px dashed var(--rule);color:var(--soft)}.bc.add:hover{color:var(--ink)}.bc.add svg{width:20px;height:20px;flex:none}
+.bc.hm .l{font-size:14px;line-height:1.3;color:var(--soft)}.bc.hm b{font-size:25px;line-height:1.25;font-weight:300;margin-top:10px;font-variant-numeric:proportional-nums}.vd{display:flex;align-items:center;gap:7px;font-size:13px;margin-top:2px}.vd i{width:7px;height:7px;border-radius:50%;flex:none}
+/* окно показателя или цели */
+#mt-top{--pc:var(--ac)}#mt-b{margin-top:4px}#mt-b h3{margin:22px 0 4px}#mt-b>.note{margin-top:14px;text-wrap:pretty}#mt-b .mc+.note{margin:4px 0 8px;min-height:20px}.mc{position:relative;margin-top:14px;touch-action:pan-y}.mc svg{display:block;width:100%;overflow:visible}
+.mr{display:flex;align-items:center;gap:12px;padding:9px 0;min-height:42px;border-bottom:1px solid var(--hair)}.mr>span{flex:1}.mr small{display:block;font-size:12px;color:var(--soft)}.mr b{flex:none;max-width:58%;text-align:right}.mr .ic{margin:-6px -8px -6px -4px}
+#mt-b .row:not(.lg){grid-template-columns:minmax(0,1fr) auto}#mt-b .row b{white-space:normal;overflow-wrap:anywhere}#mt-b .row small{display:block;font-size:12px;color:var(--soft);margin:0}.gv .note{white-space:nowrap}#mt-b .row strong{text-align:right}
+.sb{display:grid;gap:3px;margin-top:14px}.sb button{border:0;background:none;padding:0;color:var(--soft);font-size:11px;border-radius:4px}.sb button>span{position:relative;display:block;height:110px;margin-bottom:3px}.sb button>span::after{content:'';position:absolute;inset:var(--z) -2px auto;border-top:1px solid var(--rule)}.sb i{position:absolute;left:50%;width:min(60%,16px);transform:translateX(-50%);border-radius:2px;background:var(--inf);opacity:.55}.sb i.n{background:var(--outf)}.sb [aria-pressed=true]{color:var(--ink);background:var(--sheen)}.sb [aria-pressed=true] i,.sb button:hover i{opacity:1}#mt-b .sb+.note{margin:6px 0 8px;min-height:20px}
+dialog .sl{gap:8px;margin:16px 0 6px}.sl input{min-height:30px;padding:0;border:0;background:none;accent-color:var(--ac)}
 #rv{margin-top:22px}
 .cam{width:40px;padding:0;display:grid;place-items:center;border:0;color:var(--soft)}.cam:hover{color:var(--ink);background:none}
 @media(max-width:860px){#calf .in{grid-template-columns:minmax(0,1fr)}}
@@ -329,6 +334,7 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
  <div id="c-hw"><div id="c-ch-w" data-ax="1"></div><p class="note" id="c-gc"></p></div><p class="note" id="c-n" style="margin-top:8px"></p>
  <label><span id="c-l" style="color:var(--soft);font-size:13px"></span><input id="c-v" inputmode="decimal" autocomplete="off"></label><p class="note" id="c-d" style="margin-top:8px;min-height:20px" aria-live="polite"></p>
  <h3 id="c-ch">Colour</h3><div class="sws" id="c-c" role="radiogroup" aria-labelledby="c-ch"></div>
+ <label class="ck" style="margin-top:14px"><input type="checkbox" id="c-sv"><span>Counts as savings</span></label>
  <div class="acts"><button class="btn go" id="c-ok">Save</button><button class="btn txt" type="button" id="c-del">Remove account</button></div></form></dialog>
 
 <dialog id="na" aria-labelledby="na-h"><div class="dh"><h2 id="na-h">Add account</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" style="margin-top:4px">Pick one, then set its balance and colour.</p>
@@ -384,14 +390,16 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
  <div id="lk-g"></div>
  <h3 id="lk-ch">Colour</h3><div class="sws" id="lk-c" role="radiogroup" aria-labelledby="lk-ch"></div>
  <div class="acts"><button class="btn go" type="button" data-x>Done</button><button class="btn txt" type="button" id="lk-r">Choose automatically</button></div></dialog>
+<dialog id="mt" aria-labelledby="mt-h"><div id="mt-top"><span id="mt-p"></span><div><h2 id="mt-h"></h2><p class="note" id="mt-n"></p><span id="mt-v"></span></div><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div id="mt-b"></div></dialog>
 <dialog id="gd" aria-labelledby="gd-h"><form method="dialog" id="gd-f"><div class="dh"><h2 id="gd-h">New goal</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <label>Name<input id="gd-n" maxlength="40" autocomplete="off" placeholder="Safety cushion"></label>
  <div class="two"><label>Target, Kč<input id="gd-t" inputmode="decimal" autocomplete="off"></label><label>Saved so far, Kč<input id="gd-s" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
  <label>By, if there is a date<input id="gd-by" type="date"></label>
+ <label id="gd-al">Where the money is<select id="gd-a"></select></label>
  <div class="acts"><button class="btn go" id="gd-ok">Save</button><button class="btn txt" type="button" id="gd-del">Delete</button></div></form></dialog>
 
 <dialog id="ga" aria-labelledby="ga-h"><form method="dialog" id="ga-f"><div class="dh"><h2 id="ga-h"></h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" id="ga-n" style="margin-top:4px"></p>
- <label>Amount, Kč<input id="ga-v" inputmode="decimal" autocomplete="off"></label><p class="note" style="margin-top:6px">A minus takes money out of the goal.</p>
+ <label>Amount, Kč<input id="ga-v" inputmode="decimal" autocomplete="off"></label>
  <div class="acts"><button class="btn go" id="ga-ok">Save</button></div></form></dialog>
 <dialog id="bk" aria-labelledby="bk-h"><form method="dialog" id="bk-f"><div class="dh"><h2 id="bk-h">Import backup</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" id="bk-n" style="margin-top:4px"></p><p class="note" style="margin-top:8px" id="bk-w"></p>
  <div class="acts"><button class="btn go" id="bk-ok">Import</button><button class="btn txt" type="button" data-x>Cancel</button></div></form></dialog>
@@ -497,10 +505,28 @@ const RU = L10N.ru = {
   'Too many questions for now. Try again later.': 'Слишком много вопросов подряд. Попробуй позже.', 'Something went wrong. Try again.': 'Что-то пошло не так. Попробуй ещё раз.', 'Photo of a receipt': 'Фото чека', 'Reading the receipt…': 'Читаю чек…', 'Check it and press Add.': 'Проверь и нажми «Добавить».',
   'Could not read the receipt. Type it instead.': 'Не получилось прочитать чек. Впиши вручную.', 'Receipt': 'Чек', 'By month': 'По месяцам', 'Show transactions': 'Показать операции', 'This month': 'Этот месяц', 'Average month': 'Средний месяц', 'This year': 'С начала года',
   'Purchases': 'Покупок', 'Average payment': 'Средний чек', 'Who paid, last 12 months': 'Кто платил, за 12 месяцев', 'Where, last 12 months': 'Где, за 12 месяцев', '{0}% above your average month': 'на {0}% больше среднего месяца', '{0}% below your average month': 'на {0}% меньше среднего месяца',
+  'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
+  'A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.': 'Обычная покупка за последние 90 дней против полугода до них. Причина может быть и в больших корзинах, не только в ценах.',
+  'Add a goal, or mark an account as savings.': 'Добавь цель или отметь счёт как накопительный.', 'All money lasts': 'Всех денег хватит на', 'All your money by the dates of the goals': 'Сколько всего денег будет к датам целей', 'Almost enough': 'Почти хватает', 'As now': 'Как сейчас',
+  'At the usual pace': 'В обычном темпе', 'At your pace': 'В твоём темпе', 'Best month': 'Лучший месяц', 'By account': 'По счетам', 'Can I manage all goals': 'Потяну ли все цели', 'Counted from your records of lent and borrowed money.': 'По твоим записям о том, кто кому сколько дал.',
+  'Counts as savings': 'Считать накоплениями', 'Earned': 'Заработано', 'Enough for all': 'Хватает на все', 'Everything on accounts and in cash': 'Всё на счетах и наличными', 'Free': 'Свободно', 'Free: {0}': 'Свободно: {0}',
+  'Give a goal a date, and it will show how much to put aside each month.': 'Поставь цели дату, и здесь будет видно, сколько откладывать в месяц.', 'Goal': 'Цель', 'Goals have no dates yet': 'У целей пока нет дат', 'Goals need': 'Нужно целям',
+  'Goals with a date need {0} a month, and on average you keep {1}.': 'Целям с датой нужно {0} в месяц, а в среднем остаётся {1}.', 'Got pricier': 'Подорожало', 'Growing': 'Растёт', 'Highest': 'Максимум', 'If I spend {0}% less': 'Если тратить на {0}% меньше',
+  'If every date moves by {0}': 'Если сдвинуть все даты на {0}', 'In a year': 'Через год', 'Just set aside, on any account': 'Просто отложены, на любом счету', 'Kept': 'Осталось', 'Kept in': 'Лежит на счёте', 'Kept on average': 'Остаётся в среднем', 'Last 3 months': 'Последние 3 месяца',
+  'Last 90 days': 'Последние 90 дней', 'Last 90 days: {0}': 'За 90 дней: {0}', 'Lasts without income': 'Хватит без дохода', 'Lowest': 'Минимум', 'Mark the accounts where you keep savings. They count in full.': 'Отметь счета, где лежат накопления. Они считаются целиком.',
+  'Money for goals plus savings accounts': 'Деньги на цели и накопительные счета', 'Not enough': 'Не хватает', 'Nothing noticeable': 'Ничего заметного',
+  'On average you keep {0} a month. Months differ a lot, from {1} to {2}, so this is a rough guess.': 'В среднем остаётся {0} в месяц. Месяцы сильно разные, от {1} до {2}, поэтому это грубая прикидка.', 'Over {0}': 'За {0}', 'Savings accounts': 'Накопительные счета',
+  'Savings alone last': 'Одних накоплений хватит на', 'Set aside': 'Отложено', 'Set aside {0} more than there is': 'Отложено на {0} больше, чем есть', 'Share of all money': 'Доля от всех денег', 'Short by': 'Не хватает', 'Shrinking': 'Уменьшается', 'Spending 10% less': 'Тратить на 10% меньше',
+  'Spending 10% more': 'Тратить на 10% больше', 'Spending a month': 'Траты в месяц', 'Spent': 'Потрачено', 'Still need': 'Осталось собрать', 'Take out': 'Забрать', 'The chart starts with your next top-up.': 'График начнётся со следующего пополнения.', 'This month: {0}': 'В этом месяце: {0}',
+  'To make it by {0}': 'Чтобы успеть к {0}', 'Top-ups': 'Пополнения', 'Top-ups will be listed here.': 'Здесь появится история пополнений.', 'Typical income': 'Обычный доход', 'Up to half of income is comfortable, over 70% is tight.': 'До половины дохода — комфортно, больше 70% — тяжело.',
+  'Usual purchases cost about the same as half a year ago.': 'Обычные покупки стоят примерно как полгода назад.', 'What it is made of': 'Из чего состоит', 'Where it comes from': 'Откуда приходит', 'Where the money is': 'Где лежат деньги', 'With the dates you set': 'С датами, которые стоят сейчас',
+  'Without a date': 'Без даты', 'Worst month': 'Худший месяц', 'for goals: {0}': 'на цели: {0}', 'goals here add up to {0}, more than there is': 'целей здесь на {0}, это больше, чем есть', 'over 10 years': 'больше 10 лет', 'set aside for a goal': 'отложено на цель', 'still need {0}': 'осталось {0}',
+  'subscription, since {0}': 'подписка, с {0}', 'today': 'сегодня', 'was there already': 'уже было', 'was {0}': 'было {0}', '{0} a month on average': 'в среднем {0} в месяц', '{0} a year': '{0} в год', '{0} no longer counts as savings': '{0}: больше не в накоплениях',
+  '{0} now counts as savings': '{0}: теперь в накоплениях', '{0}/mo': '{0}/мес.', '{0}: earned {1}, spent {2}, kept {3}': '{0}: доход {1}, траты {2}, осталось {3}', '{0}× a month': '{0}× в месяц',
   'Savings and financial health': 'Накопления и финансовое здоровье', 'Goals': 'Цели', 'New goal': 'Новая цель', 'Edit goal': 'Изменить цель', 'Financial health': 'Финансовое здоровье', 'Rules of thumb, not advice.': 'Это ориентиры, а не советы.', 'Ask AI for a review': 'Попросить ИИ сделать разбор',
-  'Safety cushion': 'Подушка безопасности', 'Target, Kč': 'Цель, Kč', 'Saved so far, Kč': 'Уже отложено, Kč', 'By, if there is a date': 'К дате, если есть', 'A minus takes money out of the goal.': 'Минус забирает деньги из цели.', 'Add money': 'Пополнить',
-  '{0} of your {1} is set aside for goals. Free: {2}.': 'Из твоих {1} на цели отложено {0}. Свободно: {2}.', 'by {0}': 'к {0}', '{0} a month to get there': '{0} в месяц, чтобы успеть', 'reached': 'достигнута', 'of {0}': 'из {0}', 'No goals yet.': 'Целей пока нет.',
-  'Add a safety cushion: 3 months, {0}': 'Добавить подушку на 3 месяца: {0}', '{0} of {1} saved.': 'Отложено {0} из {1}.', 'Saved {0}': 'Сохранено: {0}', 'bank from statements, cash from your records': 'банк по выпискам, наличные по записям', 'last 90 days: {0}': 'за 90 дней: {0}',
+  'Safety cushion': 'Подушка безопасности', 'Target, Kč': 'Цель, Kč', 'Saved so far, Kč': 'Уже отложено, Kč', 'By, if there is a date': 'К дате, если есть', 'Add money': 'Пополнить',
+  'by {0}': 'к {0}', 'reached': 'достигнута', 'of {0}': 'из {0}',
+  'Add a safety cushion: 3 months, {0}': 'Добавить подушку на 3 месяца: {0}', '{0} of {1} saved.': 'Отложено {0} из {1}.', 'Saved {0}': 'Сохранено: {0}',
   'Good': 'Хорошо', 'Worth watching': 'Стоит последить', 'Weak spot': 'Слабое место', 'Savings rate': 'Норма сбережений', 'Of {0} earned in {1} you kept {2}. Last 3 months: {3}%.': 'Из {0}, заработанных за {1}, осталось {2}. За последние 3 месяца: {3}%.',
   '{0} mo': '{0} мес.', '{0} months': '{0} мес.', 'Your {0} would last {1} at your usual pace: {2} of spending plus {3} of bills a month.': 'Твоих {0} хватит на {1} при обычной жизни: {2} трат плюс {3} обязательных платежей в месяц.', 'Common advice is 3 to 6 months.': 'Обычно советуют запас на 3–6 месяцев.',
   'Fixed costs': 'Постоянные расходы', '{0} a month in regular payments against a typical income of {1}: {2}.': '{0} в месяц на регулярные платежи при обычном доходе {1}: {2}.',
@@ -515,6 +541,7 @@ const PL = { op: { en: ['transaction', 'transactions'], cs: ['transakce', 'trans
   day: { en: ['day', 'days'], cs: ['den', 'dny', 'dní'], uk: ['день', 'дні', 'днів'], ru: ['день', 'дня', 'дней'] },
   pay: { en: ['payments', 'payments'], cs: ['platbu', 'platby', 'plateb'], uk: ['платіж', 'платежі', 'платежів'], ru: ['платёж', 'платежа', 'платежей'] },
   mon: { en: ['month', 'months'], cs: ['měsíc', 'měsíce', 'měsíců'], uk: ['місяць', 'місяці', 'місяців'], ru: ['месяц', 'месяца', 'месяцев'] },
+  place: { en: ['place', 'places'], cs: ['místo', 'místa', 'míst'], uk: ['місце', 'місця', 'місць'], ru: ['место', 'места', 'мест'] },
   monG: { en: ['month', 'months'], cs: ['měsíce', 'měsíců', 'měsíců'], uk: ['місяць', 'місяців', 'місяців'], ru: ['месяц', 'месяцев', 'месяцев'] } };
 const pl = (n, k) => { const f = PL[k][LANG]; if (LANG === 'en') return `${n} ${n === 1 ? f[0] : f[1]}`; const a = n % 10, b = n % 100;
   return `${n} ${LANG === 'cs' ? f[n === 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2] : f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]}`; };
@@ -571,8 +598,8 @@ const svgI = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function look(n, o) {
   const w = looks(n), own = (p, S) => w.v?.startsWith?.(p) && Object.hasOwn(S, w.v.slice(2)) ? w.v.slice(2) : '', i = own('i:', Brands.ICONS);
   // долги — это люди: логотип по совпадению имени («Альберт») им не ставим
-  const b = own('b:', Brands.LIST) || (i || o.k === 'debt' ? '' : Brands.find(n) || Brands.find(o.bn)), base = b ? Brands.LIST[b][1] : catOf(o).c;
-  return { b, i: i || (o.k === 'debt' ? 'user' : o.k === 'move' ? 'arrow-left-right' : o.k === 'inc' ? 'banknote' : CICON[o.c] || 'tag'), c: hex(w.c, base), base };
+  const b = own('b:', Brands.LIST) || (i || o.k === 'debt' || o.k === 'goal' ? '' : Brands.find(n) || Brands.find(o.bn)), base = b ? Brands.LIST[b][1] : o.k === 'goal' ? o.c : catOf(o).c;
+  return { b, i: i || (o.k === 'debt' ? 'user' : o.k === 'move' ? 'arrow-left-right' : o.k === 'inc' ? 'banknote' : o.k === 'goal' ? o.i : CICON[o.c] || 'tag'), c: hex(w.c, base), base };
 }
 const tile = (x, cl = '') => x.b ? `<img class="pc ${cl}" src="logos/${x.b}.webp" alt="" style="--pc:${x.c}">` : `<i class="pc ${cl}" style="--pc:${x.c}">${svgI(x.i)}</i>`, pic = (n, o, cl) => tile(look(n, o), cl);
 // логотип не загрузился (нет сети) — вместо битой картинки иконка
@@ -813,11 +840,14 @@ for (const d of document.querySelectorAll('dialog')) { let down = false; const o
 // карточка счёта или кошелька: график, остаток, цвет, удаление
 let cnt = '';
 // остаток одного счёта по дням в его валюте: с первой записи, но не дальше года. Короткую или ровную историю не рисуем
-function accHist(b) {
-  if (!b.set) return []; const T = today(); let f = T;
-  for (const o of all) { const d = o.p || o.d; if (d < f && Money.legs(o).some(l => l[0] === b.acc)) f = d; }
+function accFrom(b) {
+  let f = today(); for (const o of all) { const d = o.p || o.d; if (d < f && Money.legs(o).some(l => l[0] === b.acc)) f = d; }
   for (const c of counts) if (c.acc === b.acc && c.d < f) f = c.d;
-  const H = Money.history(all, [b], () => 100, T, [f, Money.shift(T, -365)].sort()[1]).map(([d, v]) => [d, v / 100]);
+  return f;
+}
+function accHist(b) {
+  if (!b.set) return []; const T = today();
+  const H = Money.history(all, [b], () => 100, T, [accFrom(b), Money.shift(T, -365)].sort()[1]).map(([d, v]) => [d, v / 100]);
   return H.length > 6 && H.some(x => x[1] !== H[0][1]) ? H : [];
 }
 const paintCol = () => {
@@ -828,7 +858,7 @@ function openAcc(id) {
   cnt = id; $('c-c').innerHTML = swatch(accOwn(id), accAuto(id)); paintCol(); const x = bals.find(y => y.acc === cnt) || Money.balance(cnt, all, counts), c = cnt.startsWith('cash:') ? cnt.slice(5) : '', H = accHist(x), fmt = v => c ? cash(v, c) : kc(v);
   $('c-p').innerHTML = accPic(id, 'l'); $('c-b').textContent = x.set ? fmt(x.v) : ''; $('c-s').textContent = x.set ? tr(x.at.auto ? 'statement, {0}' : c ? 'counted {0}' : 'set {0}', human(x.at.d)) : '';
   $('c-hw').hidden = !H.length; if (H.length) { const d = Math.round((H.at(-1)[1] - H[0][1]) * 100) / 100; line($('c-ch-w'), H, 120, $('c-gc'), tr('Since {0}: {1}', human(H[0][0]), (d < 0 ? '−' : '+') + fmt(Math.abs(d))), 'var(--ac)', fmt); }
-  $('c-h').textContent = accName(cnt); $('c-l').textContent = c ? tr('In the wallet now, {0}', Money.CUR[c]?.[0]) : tr('Available balance now, Kč');
+  $('c-h').textContent = accName(cnt); $('c-sv').checked = savs().includes(id); $('c-l').textContent = c ? tr('In the wallet now, {0}', Money.CUR[c]?.[0]) : tr('Available balance now, Kč');
   $('c-n').textContent = tr(c ? 'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.' : Money.BANKS[cnt]?.[2] ? '{0} statements carry the balance, so each import updates this on its own.' : 'Česká spořitelna statements carry no balance. Type it once as your bank app shows it, and later imports move it along.', Money.BANKS[cnt]?.[1]);
   $('c-v').value = ''; $('c-v').placeholder = x.set ? String(x.v) : '0'; $('c-d').textContent = x.set ? tr('By the records: {0}', c ? cash(x.v, c) : kc(x.v)) : ''; $('cn').showModal();
   // на телефоне клавиатура закрыла бы палитру: там поле открываем сразу, только если остатка ещё нет
@@ -1228,19 +1258,19 @@ function card(k, mm = st.m) {
 $('cc-ch').onclick = e => { const b = e.target.closest('button'); if (!b) return; card(ccK, b.dataset.m); };
 $('cc-sh').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) openOp(b.dataset.id); else { card((ccK[0] === 'i' ? 'p:' : 'm:') + b.dataset.s, ccM); $('cc').scrollTop = 0; } };
 $('cc-cat').onchange = async e => { const n = ccK.slice(2), i = e.target.value.indexOf(':'), v = { k: e.target.value.slice(0, i), c: e.target.value.slice(i + 1) }; let b; if (await save(async () => { b = await setShop(n, ccK[0] === 'p' ? 1 : -1, v); })) toast(tr('“{0}” is now always {1}', n, cat(v).n), b); };
-$('cc-go').onclick = () => { $('cc').close(); st.m = ccM || st.m; const by = 'mp'.includes(ccK[0]); st.t = 'ip'.includes(ccK[0]) ? 'inc' : 'exp'; st.f = by ? '' : ccK; st.mf = by ? ccK.slice(2) : ''; st.fk = by ? 'm' : 'c'; st.s = $('search').value = ''; st.day = ''; keep(); draw(); setTab('ops'); };
+$('cc-go').onclick = () => { $('cc').close(); $('mt').close(); st.m = ccM || st.m; const by = 'mp'.includes(ccK[0]); st.t = 'ip'.includes(ccK[0]) ? 'inc' : 'exp'; st.f = by ? '' : ccK; st.mf = by ? ccK.slice(2) : ''; st.fk = by ? 'm' : 'c'; st.s = $('search').value = ''; st.day = ''; keep(); draw(); setTab('ops'); };
 
 // ---------- выбор логотипа, иконки и цвета. Меняется по нажатию: сначала на экране, потом в базе (слиянием, без чтения), как цвет счёта
 let lkN = '', lkO = null, lkT = 'b';
 $('cc-p').onclick = e => { if (e.target.closest('button')) openLook(ccK.slice(2), all.find(o => o.n === ccK.slice(2) && o.k === (ccK[0] === 'p' ? 'inc' : 'exp'))); };
 $('e-p').onclick = () => openLook(cur.n, cur);
 $('g-p').onclick = () => openLook(rg.n, { k: 'exp', c: rg.c });
-function openLook(n, o) { lkN = n; lkO = o || { k: 'exp', c: 'Other' }; lkT = look(n, lkO).b ? 'b' : 'i'; $('lk-q').value = ''; $('lk-n').textContent = n; drawLook(); $('lk').showModal(); lookTo(); }
+function openLook(n, o) { lkN = n; lkO = o || { k: 'exp', c: 'Other' }; lkT = look(n, lkO).b ? 'b' : 'i'; $('lk-q').value = ''; $('lk-n').textContent = lkO.t || n; drawLook(); $('lk').showModal(); lookTo(); }
 // показать в сетке выбранное
 const lookTo = () => { const g = $('lk-g'), b = g.querySelector('[aria-pressed=true]'); g.scrollTop = b ? b.offsetTop - g.offsetTop - (g.clientHeight - b.offsetHeight) / 2 : 0; };
 function drawLook() {
   const x = look(lkN, lkO), w = looks(lkN), q = Brands.norm($('lk-q').value), logo = lkT === 'b', auto = !w.v && !w.c;
-  $('lk-p').innerHTML = tile(x, 'l'); $('lk-s').textContent = x.b ? tr('Logo of {0}', Brands.LIST[x.b][0]) : auto ? tr('Icon of the category') : ''; $('lk-r').hidden = auto;
+  $('lk-p').innerHTML = tile(x, 'l'); $('lk-s').textContent = x.b ? tr('Logo of {0}', Brands.LIST[x.b][0]) : auto && lkO.k !== 'goal' ? tr('Icon of the category') : ''; $('lk-r').hidden = auto;
   for (const b of $('lk-t').children) b.setAttribute('aria-pressed', b.dataset.t === lkT); $('lk-q').style.visibility = logo ? '' : 'hidden';
   const key = lkT + q; if ($('lk-g').dataset.key !== key) { $('lk-g').dataset.key = key; // сетка перерисовывается, только когда меняется её состав
     $('lk-g').innerHTML = logo ? Object.entries(Brands.LIST).filter(([, b]) => !q || Brands.norm(b[0]).includes(q) || b[2].includes(q)).sort((a, b) => a[1][0].localeCompare(b[1][0], 'cs')).map(([id, b]) => `<button type="button" data-v="b:${id}" title="${esc(b[0])}" aria-label="${esc(b[0])}"><img class="pc h" src="logos/${id}.webp" alt="" loading="lazy" style="--pc:${b[1]}"></button>`).join('') || `<p class="note">${tr('No such logo yet. Pick an icon instead.')}</p>`
@@ -1267,55 +1297,173 @@ function drawUp() {
   $('up-s').textContent = it.length ? kc(it.reduce((a, x) => a + x.v, 0)) : '';
 }
 
-// ---------- накопления и финансовое здоровье
+// ---------- накопления и финансовое здоровье. Каждый квадратик открывает своё окно #mt
 const GC = ['#9fb8d9', '#c9a7d8', '#e0c48a', '#8fc5c0', '#d9a39f', '#b5c98f'];
-const ST = { good: ['#9ccfa4', 'Good'], ok: ['#e0c48a', 'Worth watching'], bad: ['#e39b97', 'Weak spot'] };
+const ST = { good: ['#9ccfa4', 'Good'], ok: ['#e0c48a', 'Worth watching'], bad: ['#e39b97', 'Weak spot'], none: ['#9aa0a6', ''] };
+const GI = [[/cushion|подуш|rezerv|polšt|резерв|запас/i, 'umbrella'], [/trip|travel|holiday|поезд|отпуск|путеш|dovolen|cest|подорож|відпуст/i, 'plane'], [/laptop|notebook|macbook|ноут|комп|počítač/i, 'laptop'], [/phone|телефон|mobil|смартф/i, 'smartphone'], [/\bcar\b|\bauto|машин|авто/i, 'car'], [/house|\bhome|flat|квартир|\bbyt|(^|\s)дом|житл|будин/i, 'house'], [/stud|учёб|учеб|обуч|навч|škol|курс/i, 'graduation-cap'], [/bike|велос|\bkolo/i, 'bike'], [/camera|камер|фото|foto/i, 'camera'], [/gift|подар|dár|подарун/i, 'gift']];
+const hy = d => `${human(d)} ${d.slice(0, 4)}`, r2 = v => Math.round(v * 100) / 100, dec = v => v.toFixed(1).replace('.', LANG === 'en' ? '.' : ',');
+const savs = () => plan.sav || [], czk = b => b.v * rateOf(b.acc.startsWith('cash:') ? b.acc.slice(5) : 'CZK');
+// деньги цели лежат на накопительном счёте: он уже посчитан целиком, второй раз не прибавляем
+const held = g => !!g.acc && savs().includes(g.acc) && bals.some(b => b.acc === g.acc && b.set);
+// пополнения цели; o — сумма, которая была до начала истории, дата её неизвестна
+const goalH = g => g.h || (g.s ? [{ d: today(), v: g.s, o: 1 }] : []);
+const goalLook = g => look('goal:' + g.id, goalO(g)), goalO = g => ({ k: 'goal', t: g.n, i: GI.find(([r]) => r.test(g.n))?.[1] || 'target', c: GC[Math.max(0, goals.findIndex(x => x.id === g.id)) % GC.length] });
+const goalMo = (g, more = 0) => Math.max(1, (+g.by.slice(0, 4) - +today().slice(0, 4)) * 12 + +g.by.slice(5, 7) - +today().slice(5, 7) + more), goalLeft = g => Math.max(0, g.t - (g.s || 0));
+const goalFrom = g => [Money.shift(g.h[0].d, -1), Money.shift(today(), -6)].sort()[0];
 function needM(M) { const own = LIVE.filter(x => x.own), cov = new Set(own.map(x => x.c)); return (Core.median(M.map(x => x.exp - [...cov].reduce((a, c) => a + (x.cats[c] || 0), 0))) || 0) + own.reduce((a, x) => a + x.v, 0); }
+// накопления по дням: отмеченные счета плюс отложенное на цели, которые лежат не на них
+function savHist() {
+  const T = today(), A = bals.filter(b => b.set && savs().includes(b.acc)), F = goals.filter(g => !held(g) && g.h?.length), D = {}, from = [...A.map(accFrom), ...F.map(goalFrom)].sort()[0]; if (!from) return [];
+  const H = Money.history(all, A, a => rateOf(a.startsWith('cash:') ? a.slice(5) : 'CZK'), T, [from, Money.shift(T, -365)].sort()[1]); let v = goals.reduce((a, g) => a + (held(g) ? 0 : g.s || 0), 0);
+  for (const g of F) for (const x of g.h) if (!x.o) D[x.d] = (D[x.d] || 0) + x.v;
+  for (let i = H.length - 1; i >= 0; i--) { H[i][1] += v; v -= D[H[i][0]] || 0; }
+  return H;
+}
+const back = (H, d) => H.length ? H.at(-1)[1] - (H.filter(x => x[0] < d).at(-1) || H[0])[1] : 0;
+let HEALTH = [], SV = {}, gid = '';
 function drawSave() {
   goals = raw.settings.goals?.list || [];
-  const M = FULL.slice(-12).map(x => ({ m: x, ...Core.month(byM[x]) })), tot = TOTAL, need = needM(M);
-  $('sv-tot').textContent = bals.some(b => b.set) ? kc(tot) : '—';
-  if (hist.length > 20) { $('sv-ch').dataset.ax = 1; const d = hist.at(-1)[1] - hist[0][1], d90 = hist.length > 90 ? hist.at(-1)[1] - hist.at(-91)[1] : null; line($('sv-ch'), hist, 170, $('sv-chg'), tr('Since {0}: {1}', human(hist[0][0]), sign(d)) + (d90 !== null ? ' · ' + tr('last 90 days: {0}', sign(d90)) : '') + ' · ' + tr('bank from statements, cash from your records')); } else $('sv-ch').innerHTML = '';
+  const T = today(), M = FULL.slice(-12).map(x => ({ m: x, ...Core.month(byM[x]) })), tot = TOTAL, need = needM(M), known = bals.some(b => b.set), I = M.reduce((a, x) => a + x.inc, 0), E = M.reduce((a, x) => a + x.exp, 0), keepM = M.length ? (I - E) / M.length : 0;
+  const sav = bals.filter(b => b.set && savs().includes(b.acc)).reduce((a, b) => a + czk(b), 0) + goals.reduce((a, g) => a + (held(g) ? 0 : g.s || 0), 0), H = savHist();
+  SV = { M, need, sav, H, keepM, I, E, free: tot - sav };
+  // верх: все деньги и отдельно накопления
+  $('sv-tot').textContent = known ? kc(tot) : '—'; $('sv-f').textContent = !known ? '' : SV.free < 0 ? tr('Set aside {0} more than there is', kc(-SV.free)) : sav ? tr('Free: {0}', kc(SV.free)) : '';
+  const L = hist.length > 20; $('sv-ch').hidden = !L; if (L) line($('sv-ch'), hist, 54, $('sv-chg'), tr('Since {0}: {1}', human(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1]))); else $('sv-chg').textContent = '';
+  $('sv-sv').textContent = kc(sav); const S = H.length > 1 && H.some(x => x[1] !== H[0][1]); $('sv-sc').hidden = !S;
+  $('sv-sf').textContent = !sav && !goals.length ? tr('Add a goal, or mark an account as savings.') : tr('This month: {0}', sign(back(H, T.slice(0, 7) + '-01')));
+  if (S) line($('sv-sc'), H, 54, $('sv-sg'), tr('Since {0}: {1}', human(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)'); else $('sv-sg').textContent = sav ? tr('The chart starts with your next top-up.') : '';
   // цели
-  const set = goals.reduce((a, g) => a + (g.s || 0), 0);
-  $('alloc').innerHTML = goals.length ? `<p class="note">${tr('{0} of your {1} is set aside for goals. Free: {2}.', kc(set), kc(tot), kc(tot - set))}</p><div class="ab">${goals.map((g, i) => `<i style="width:${tot > 0 ? Math.min(100, (g.s || 0) / tot * 100) : 0}%;background:${GC[i % GC.length]}"></i>`).join('')}</div>` : '';
-  $('goals').innerHTML = goals.map((g, i) => {
-    const p = g.t ? Math.min(100, Math.round((g.s || 0) / g.t * 100)) : 0, left = Math.max(0, g.t - (g.s || 0)), mo = g.by ? Math.max(1, (+g.by.slice(0, 4) - +today().slice(0, 4)) * 12 + +g.by.slice(5, 7) - +today().slice(5, 7)) : 0;
-    const bits = [`${p}%`]; if (g.by) bits.push(tr('by {0}', `${human(g.by)} ${g.by.slice(0, 4)}`)); if (left && mo) bits.push(tr('{0} a month to get there', kc(left / mo))); if (!left) bits.push(tr('reached'));
-    return `<div class="gl"><button type="button" class="gr" data-g="${esc(g.id)}"><span class="gn">${esc(g.n)}</span><span class="gv">${kc(g.s || 0)} <span class="note">${tr('of {0}', kc(g.t))}</span></span><span class="gb"><i style="width:${p}%;background:${GC[i % GC.length]}"></i></span><span class="note">${bits.join(' · ')}</span></button><button type="button" class="btn" data-ga="${esc(g.id)}">${tr('Add money')}</button></div>`;
-  }).join('') || (need ? `<p class="note" style="margin-top:8px">${tr('No goals yet.')}</p><button type="button" class="btn" id="g-cush" style="margin-top:10px">${tr('Add a safety cushion: 3 months, {0}', kc(Math.round(need * 3 / 1000) * 1000))}</button>` : `<p class="note" style="margin-top:8px">${tr('No goals yet.')}</p>`);
-  // здоровье
-  const C = [];
+  $('goals').innerHTML = goals.map(g => { const p = goalP(g), x = goalLook(g), left = goalLeft(g);
+    return `<button type="button" class="bc gl" data-g="${esc(g.id)}" style="--ac:${x.c}"><span class="hd">${tile(x)}<span class="gn">${esc(g.n)}</span></span><span class="gb"><i style="width:${p}%"></i></span><span class="gv">${kc(g.s || 0)} <span class="note">${tr('of {0}', kc(g.t))}</span></span><span class="note">${[`${p}%`, !left ? tr('reached') : g.by ? tr('by {0}', hy(g.by)) : ''].filter(Boolean).join(' · ')}</span></button>`; }).join('')
+    + (!goals.length && need ? `<button type="button" class="bc add" id="g-cush">${svgI('umbrella')}${tr('Add a safety cushion: 3 months, {0}', kc(Math.round(need * 3 / 1000) * 1000))}</button>` : '')
+    + `<button type="button" class="bc add" id="g-add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${tr('New goal')}</button>`;
+  // показатели: n — пояснение, оно же уходит в разбор ИИ
+  const C = [], bills = LIVE.filter(x => x.own).reduce((a, x) => a + x.v, 0), lo = Math.min(...M.map(x => x.inc - x.exp)), hi = Math.max(...M.map(x => x.inc - x.exp));
   if (M.length >= 2) {
-    const I = M.reduce((a, x) => a + x.inc, 0), E = M.reduce((a, x) => a + x.exp, 0), r = I ? (I - E) / I : 0, M3 = M.slice(-3), I3 = M3.reduce((a, x) => a + x.inc, 0), r3 = I3 ? (I3 - M3.reduce((a, x) => a + x.exp, 0)) / I3 : 0, mxs = Math.max(...M.map(x => Math.abs(x.inc - x.exp)), 1);
-    C.push({ t: tr('Savings rate'), v: Math.round(r * 100) + '%', s: r >= .2 ? 'good' : r >= .1 ? 'ok' : 'bad', n: tr('Of {0} earned in {1} you kept {2}. Last 3 months: {3}%.', kc(I), pl(M.length, 'mon'), kc(I - E), Math.round(r3 * 100)),
-      x: `<svg class="mb" viewBox="0 0 ${M.length * 10} 44" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${M.length * 10}" y1="22" y2="22" stroke="var(--rule)" vector-effect="non-scaling-stroke"/>${M.map((x, i) => { const d = x.inc - x.exp, h = Math.max(Math.abs(d) / mxs * 20, 1); return `<rect x="${i * 10 + 2}" width="6" y="${d >= 0 ? 22 - h : 22}" height="${h}" fill="${d >= 0 ? '#9ccfa4' : '#e39b97'}" opacity=".75"/>`; }).join('')}</svg>` });
+    const r = I ? (I - E) / I : 0, M3 = M.slice(-3), I3 = M3.reduce((a, x) => a + x.inc, 0), r3 = I3 ? (I3 - M3.reduce((a, x) => a + x.exp, 0)) / I3 : 0; SV.r3 = r3;
+    C.push({ id: 'rate', ic: 'piggy-bank', t: tr('Savings rate'), v: Math.round(r * 100) + '%', s: r >= .2 ? 'good' : r >= .1 ? 'ok' : 'bad', n: tr('Of {0} earned in {1} you kept {2}. Last 3 months: {3}%.', kc(I), pl(M.length, 'mon'), kc(I - E), Math.round(r3 * 100)) });
   }
-  if (need && bals.some(b => b.set)) { const mo = tot / need; C.push({ t: tr('Safety cushion'), v: tr('{0} mo', mo.toFixed(1)), s: mo >= 3 ? 'good' : mo >= 1 ? 'ok' : 'bad', n: tr('Your {0} would last {1} at your usual pace: {2} of spending plus {3} of bills a month.', kc(tot), tr('{0} months', mo.toFixed(1)), kc(need - LIVE.filter(x => x.own).reduce((a, x) => a + x.v, 0)), kc(LIVE.filter(x => x.own).reduce((a, x) => a + x.v, 0))) + ' ' + tr('Common advice is 3 to 6 months.') }); }
-  const fixed = LIVE.reduce((a, x) => a + x.v, 0), incT = Core.median(M.map(x => x.inc));
-  if (fixed && incT) { const f = fixed / incT; C.push({ t: tr('Fixed costs'), v: Math.round(f * 100) + '%', s: f <= .5 ? 'good' : f <= .7 ? 'ok' : 'bad', n: tr('{0} a month in regular payments against a typical income of {1}: {2}.', kc(fixed), kc(incT), LIVE.map(x => x.n).join(', ')) }); }
-  if (M.length >= 3) { const lo = Math.min(...M.map(x => x.inc)), hi = Math.max(...M.map(x => x.inc)), over = M.filter(x => x.exp > x.inc).length; C.push({ t: tr('Income'), v: kc(incT), s: over <= 1 ? 'good' : over <= 3 ? 'ok' : 'bad', n: tr('Typical month. It ranged from {0} to {1}. Spending beat income in {2} of {3}.', kc(lo), kc(hi), String(over), pl(M.length, 'monG')) }); }
-  if (hist.length > 90) { const d90 = hist.at(-1)[1] - hist.at(-91)[1], low = hist.reduce((a, x) => x[1] < a[1] ? x : a); C.push({ t: tr('Balance trend'), v: sign(d90), s: d90 >= 0 ? 'good' : d90 > -0.1 * Math.max(tot, 1) ? 'ok' : 'bad', n: tr('Change over the last 90 days. Lowest point: {0} on {1}.', kc(low[1]), `${human(low[0])} ${low[0].slice(0, 4)}`) }); }
+  if (need && known) { const mo = tot / need; C.push({ id: 'run', ic: 'umbrella', t: tr('Lasts without income'), v: tr('{0} mo', dec(mo)), s: mo >= 3 ? 'good' : mo >= 1 ? 'ok' : 'bad', n: tr('Your {0} would last {1} at your usual pace: {2} of spending plus {3} of bills a month.', kc(tot), tr('{0} months', dec(mo)), kc(need - bills), kc(bills)) + ' ' + tr('Common advice is 3 to 6 months.') }); }
+  if (M.length >= 3 && known) C.push({ id: 'fc', ic: 'trending-up', t: tr('In a year'), v: '≈ ' + kc(Math.round((tot + keepM * 12) / 1000) * 1000), s: keepM >= 0 ? 'good' : 'bad', vd: tr(keepM >= 0 ? 'Growing' : 'Shrinking'), n: tr('On average you keep {0} a month. Months differ a lot, from {1} to {2}, so this is a rough guess.', sign(keepM), sign(lo), sign(hi)) });
+  const open = goals.filter(goalLeft), dated = open.filter(g => g.by), ask = dated.reduce((a, g) => a + goalLeft(g) / goalMo(g), 0);
+  if (open.length && M.length >= 3) { const d = keepM - ask; C.push({ id: 'fit', ic: 'target', t: tr('Can I manage all goals'), v: dated.length ? tr('{0}/mo', sign(d)) : '—', s: !dated.length ? 'none' : d >= 0 ? 'good' : d >= -.2 * ask ? 'ok' : 'bad', vd: !dated.length ? tr('Goals have no dates yet') : tr(d >= 0 ? 'Enough for all' : d >= -.2 * ask ? 'Almost enough' : 'Not enough'), n: dated.length ? tr('Goals with a date need {0} a month, and on average you keep {1}.', kc(ask), sign(keepM)) : tr('Give a goal a date, and it will show how much to put aside each month.') }); }
+  if (M.length >= 3) { const U = SV.up = Money.pricier(all, LIVE, T), x = U.reduce((a, y) => a + y.extra, 0); C.push({ id: 'up', ic: 'receipt', t: tr('Got pricier'), v: U.length ? tr('{0}/mo', '+' + kc(x)) : '0 Kč', s: x <= .03 * need ? 'good' : x < .1 * need ? 'ok' : 'bad', vd: U.length ? pl(U.length, 'place') : tr('Nothing noticeable'), n: U.length ? tr('A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.') + ' ' + U.slice(0, 5).map(y => `${y.n} ${kc(y.from)} → ${kc(y.to)}`).join(', ') : tr('Usual purchases cost about the same as half a year ago.') }); }
+  const fixed = LIVE.reduce((a, x) => a + x.v, 0), incT = Core.median(M.map(x => x.inc)); SV.fixed = fixed; SV.incT = incT;
+  if (fixed && incT) { const f = fixed / incT; C.push({ id: 'fixed', ic: 'credit-card', t: tr('Fixed costs'), v: Math.round(f * 100) + '%', s: f <= .5 ? 'good' : f <= .7 ? 'ok' : 'bad', n: tr('{0} a month in regular payments against a typical income of {1}: {2}.', kc(fixed), kc(incT), LIVE.map(x => x.n).join(', ')) }); }
+  if (M.length >= 3) { const a = Math.min(...M.map(x => x.inc)), b = Math.max(...M.map(x => x.inc)), over = M.filter(x => x.exp > x.inc).length; C.push({ id: 'inc', ic: 'banknote', t: tr('Income'), v: kc(incT), s: over <= 1 ? 'good' : over <= 3 ? 'ok' : 'bad', n: tr('Typical month. It ranged from {0} to {1}. Spending beat income in {2} of {3}.', kc(a), kc(b), String(over), pl(M.length, 'monG')) }); }
+  if (hist.length > 90) { const d90 = hist.at(-1)[1] - hist.at(-91)[1], low = hist.reduce((a, x) => x[1] < a[1] ? x : a); C.push({ id: 'trend', ic: 'chart-line', t: tr('Balance trend'), v: sign(d90), s: d90 >= 0 ? 'good' : d90 > -0.1 * Math.max(tot, 1) ? 'ok' : 'bad', n: tr('Change over the last 90 days. Lowest point: {0} on {1}.', kc(low[1]), hy(low[0])) }); }
   const P = {}; for (const o of all) if (o.k === 'debt') P[o.n] = (P[o.n] || 0) + o.a;
-  const ppl = Object.entries(P).filter(x => Math.abs(x[1]) >= 1).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-  if (ppl.length) { const net = ppl.reduce((a, x) => a + x[1], 0), first = all.filter(o => o.k === 'debt').reduce((a, o) => o.d < a ? o.d : a, today());
-    C.push({ t: tr('Debts with people'), v: Math.abs(net) < 1 ? '0 Kč' : kc(Math.abs(net)), s: Math.abs(net) < 500 ? 'good' : 'ok', vd: Math.abs(net) < 500 ? tr('Settled') : tr(net > 0 ? 'You got more than you gave' : 'You gave more than you got'),
-      n: ppl.slice(0, 3).map(([n, v]) => `${n}: ${tr(v > 0 ? 'got {0} more' : 'gave {0} more', kc(Math.abs(v)))}`).join(' · ') + '. ' + tr('Since {0}, by your records.', `${human(first)} ${first.slice(0, 4)}`) }); }
-  $('health').innerHTML = C.map(x => `<div class="hc"><p class="cap">${esc(x.t)}</p><b>${esc(x.v)}</b><p class="vd"><i style="background:${ST[x.s][0]}"></i>${esc(x.vd || tr(ST[x.s][1]))}</p>${x.x || ''}<p class="note">${esc(x.n)}</p></div>`).join('') || `<p class="note">${tr('Needs a few full months of data.')}</p>`;
-  HEALTH = C;
+  const ppl = SV.ppl = Object.entries(P).filter(x => Math.abs(x[1]) >= 1).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  if (ppl.length) { const net = ppl.reduce((a, x) => a + x[1], 0), first = all.filter(o => o.k === 'debt').reduce((a, o) => o.d < a ? o.d : a, T);
+    C.push({ id: 'debt', ic: 'users', t: tr('Debts with people'), v: Math.abs(net) < 1 ? '0 Kč' : kc(Math.abs(net)), s: Math.abs(net) < 500 ? 'good' : 'ok', vd: Math.abs(net) < 500 ? tr('Settled') : tr(net > 0 ? 'You got more than you gave' : 'You gave more than you got'),
+      n: ppl.slice(0, 3).map(([n, v]) => `${n}: ${tr(v > 0 ? 'got {0} more' : 'gave {0} more', kc(Math.abs(v)))}`).join(' · ') + '. ' + tr('Since {0}, by your records.', hy(first)) }); }
+  $('health').innerHTML = C.map(x => `<button type="button" class="bc hm" data-mt="${x.id}"><span class="hd">${tile({ i: x.ic, c: ST[x.s][0] }, 'm')}<span class="l">${esc(x.t)}</span></span><b>${esc(x.v)}</b><span class="vd"><i style="background:${ST[x.s][0]}"></i>${esc(x.vd || tr(ST[x.s][1]))}</span></button>`).join('') || `<p class="note">${tr('Needs a few full months of data.')}</p>`;
+  HEALTH = C; if ($('mt').open) drawMt();
 }
-let HEALTH = [], gid = '';
-$('g-add').onclick = () => openGoal('');
-$('goals').onclick = e => { const a = e.target.closest('[data-ga]'), b = e.target.closest('[data-g]'), c = e.target.closest('#g-cush');
-  if (c) { const M = FULL.slice(-12).map(x => Core.month(byM[x])), t = Math.round(needM(M) * 3 / 1000) * 1000; saveGoal({ id: Date.now().toString(36), n: tr('Safety cushion'), t, s: 0 }); return; }
-  if (a) { gid = a.dataset.ga; const g = goals.find(x => x.id === gid); $('ga-h').textContent = g.n; $('ga-n').textContent = tr('{0} of {1} saved.', kc(g.s || 0), kc(g.t)); $('ga-v').value = ''; $('ga').showModal(); $('ga-v').focus(); return; }
-  if (b) openGoal(b.dataset.g); };
-function openGoal(id) { gid = id; const g = goals.find(x => x.id === id) || {}; $('gd-h').textContent = tr(id ? 'Edit goal' : 'New goal'); $('gd-n').value = g.n || ''; $('gd-t').value = g.t || ''; $('gd-s').value = g.s || ''; $('gd-by').value = g.by || ''; $('gd-del').hidden = !id; $('gd').showModal(); $('gd-n').focus(); }
+const goalP = g => g.t ? Math.min(100, Math.round((g.s || 0) / g.t * 100)) : 0;
+
+// ---------- окно показателя, баланса, накоплений или цели. SL — положение ползунков, barCap — подпись под столбиками
+let mtK = '', SL = {}, barCap = null;
+const mrow = (a, b, sub = '', cl = '') => `<div class="mr"><span>${a}${sub ? `<small>${sub}</small>` : ''}</span><b class="${cl}">${b}</b></div>`;
+const trow = (p, n, sub, v, at = '', cl = '') => `<${at ? `button type="button" ${at}` : 'div'} class="row lg">${p}<b>${esc(n)}<small>${esc(sub)}</small></b><strong class="${cl}">${v}</strong></${at ? 'button' : 'div'}>`;
+const chartBox = (H, h, cap, col, fmt) => ({ html: '<div class="mc" id="mt-c" data-ax="1"></div><p class="note" id="mt-cc"></p>', on: () => line($('mt-c'), H, h, $('mt-cc'), cap, col, fmt) });
+const slider = (k, max, step, t) => `<label class="sl"><span id="sl-t">${t(SL[k] || 0)}</span><input type="range" min="0" max="${max}" step="${step}" value="${SL[k] || 0}" data-sl="${k}"></label>`;
+function bars(M, val, cap) {
+  const V = M.map(val), hi = Math.max(...V, 0), h = hi - Math.min(...V, 0) || 1; barCap = i => cap(M[i]);
+  return `<div class="sb" style="grid-template-columns:repeat(${M.length},minmax(0,1fr));--z:${hi / h * 100}%">${M.map((x, i) => `<button type="button" data-bi="${i}" aria-pressed="${i === M.length - 1}" aria-label="${esc(cap(x))}"><span><i class="${V[i] < 0 ? 'n' : ''}" style="top:${(hi - Math.max(V[i], 0)) / h * 100}%;height:${Math.max(Math.abs(V[i]) / h * 100, 1)}%"></i></span>${mon(+x.m.slice(5) - 1)[0]}</button>`).join('')}</div><p class="note" id="mt-bc" aria-live="polite">${esc(cap(M.at(-1)))}</p>`;
+}
+const my = m => `${mon(+m.slice(5, 7) - 1)} ${m.slice(0, 4)}`, pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+// прогноз: прошлое сплошной линией, дальше вилка «тратить на 10% меньше или больше» и средняя линия
+function forecast() {
+  const { keepM, need } = SV, P = hist.slice(-181), f = [keepM + need * .1, keepM, keepM - need * .1], W = P.length + 365, end = f.map(k => TOTAL + k * 12), vs = [...P.map(x => x[1]), ...end, 0], lo = Math.min(...vs), hi = Math.max(...vs, 1), h = 150, y = v => (h - 3 - (v - lo) / (hi - lo) * (h - 6)).toFixed(1), X = i => (i / W * 1000).toFixed(1), n = P.length - 1, x0 = X(n), y0 = y(TOTAL);
+  const T = today(), marks = goals.filter(g => goalLeft(g) && g.by > T && g.by <= Money.shift(T, 365)).map(g => { const d = Money.gapDays(T, g.by); return { g, d, v: TOTAL + keepM * d / 30.42 }; }).sort((a, b) => a.d - b.d);
+  return { end, marks, svg: `<div class="mc fc"><svg viewBox="0 0 1000 ${h}" height="${h}" preserveAspectRatio="none" aria-hidden="true">${lo < 0 ? `<line x1="0" x2="1000" y1="${y(0)}" y2="${y(0)}" stroke="var(--rule)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ''}<path d="M${x0},${y0} L1000,${y(end[0])} L1000,${y(end[2])}Z" fill="var(--sv)" opacity=".16"/><line x1="${x0}" x2="${x0}" y1="0" y2="${h}" stroke="var(--rule)" vector-effect="non-scaling-stroke"/><polyline points="${P.map((p, i) => `${X(i)},${y(p[1])}`).join(' ')}" fill="none" stroke="var(--sv)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line x1="${x0}" x2="1000" y1="${y0}" y2="${y(end[1])}" stroke="var(--sv)" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg>${marks.map(m => `<span class="mk" style="left:${(n + m.d) / W * 100}%;top:${y(m.v)}px;background:${goalLook(m.g).c}"></span>`).join('')}<div class="ax"><span style="left:${n / W * 100}%">${tr('today')}</span><span style="left:100%;transform:translateX(-100%)">${human(Money.shift(T, 365))} ${Money.shift(T, 365).slice(0, 4)}</span></div></div>` };
+}
+const MT = {
+  tot() {
+    const on = bals.filter(b => b.set).map(b => [b, czk(b)]).sort((a, b) => b[1] - a[1]), ch = hist.length > 20 ? chartBox(hist, 150, tr('Since {0}: {1}', hy(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1])), 'var(--sv)') : null;
+    return { t: tr('Total balance'), i: 'wallet', c: 'var(--sv)', v: on.length ? kc(TOTAL) : '—', n: tr('Everything on accounts and in cash'), on: ch?.on,
+      html: (ch?.html || '') + mrow(tr('Free'), kc(SV.free), '', SV.free < 0 ? 'exp' : '') + mrow(tr('Set aside'), kc(SV.sav)) + `<h3>${tr('By account')}</h3>` + on.map(([b, v]) => trow(`<span style="--ac:${accCol(b.acc)}">${accPic(b.acc)}</span>`, accName(b.acc), pct(v, TOTAL), kc(v), `data-acc="${esc(b.acc)}"`)).join('') };
+  },
+  sav() {
+    const H = SV.H, S = H.length > 1 && H.some(x => x[1] !== H[0][1]), ch = S ? chartBox(H, 150, tr('Since {0}: {1}', hy(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)') : null, A = bals.filter(b => b.set && savs().includes(b.acc)), pick = bals.filter(b => b.set || savs().includes(b.acc)), log = goals.flatMap(g => (g.h || []).map(x => ({ ...x, g }))).sort((a, b) => a.d !== b.d ? a.d < b.d ? 1 : -1 : (a.at || '') < (b.at || '') ? 1 : -1);
+    const where = A.map(b => { const G = goals.filter(g => g.acc === b.acc), s = G.reduce((a, g) => a + (g.s || 0), 0), v = czk(b); return trow(`<span style="--ac:${accCol(b.acc)}">${accPic(b.acc)}</span>`, accName(b.acc), s > v + 1 ? tr('goals here add up to {0}, more than there is', kc(s)) : s ? tr('for goals: {0}', kc(s)) : '', kc(v), `data-acc="${esc(b.acc)}"`); }).join('') + goals.filter(g => !held(g) && g.s).map(g => trow(tile(goalLook(g)), g.n, tr('set aside for a goal'), kc(g.s), `data-g="${esc(g.id)}"`)).join('');
+    return { t: tr('Savings'), i: 'piggy-bank', c: 'var(--in)', v: kc(SV.sav), n: tr('Money for goals plus savings accounts'), on: ch?.on,
+      html: (ch?.html || '') + (H.length ? mrow(tr('This month'), sign(back(H, today().slice(0, 7) + '-01'))) + (H.length > 90 ? mrow(tr('Last 90 days'), sign(H.at(-1)[1] - H.at(-91)[1])) : '') : '') + mrow(tr('Share of all money'), pct(SV.sav, TOTAL)) + (where ? `<h3>${tr('What it is made of')}</h3>${where}` : '')
+        + (!pick.length ? '' : `<h3>${tr('Savings accounts')}</h3><p class="note">${tr('Mark the accounts where you keep savings. They count in full.')}</p><div class="pills" style="margin-top:8px">${pick.map(b => `<button type="button" data-sav="${esc(b.acc)}" aria-pressed="${savs().includes(b.acc)}" style="--ac:${accCol(b.acc)}">${accPic(b.acc, 's')}${esc(accName(b.acc))}</button>`).join('')}</div>`)
+        + (log.length ? `<h3>${tr('Top-ups')}</h3>` + log.slice(0, 20).map(x => mrow(esc(x.g.n), sign(x.v), x.o ? tr('was there already') : hy(x.d), x.o ? '' : x.v > 0 ? 'inc' : 'exp')).join('') : '') };
+  },
+  rate(x) {
+    const { M, I, E, r3 } = SV, k = m => m.inc - m.exp, S = [...M].sort((a, b) => k(b) - k(a)), one = m => tr('{0}: earned {1}, spent {2}, kept {3}', my(m.m), kc(m.inc), kc(m.exp), sign(k(m)));
+    return { html: bars(M, k, one) + mrow(tr('Earned'), kc(I), pl(M.length, 'mon')) + mrow(tr('Spent'), kc(E)) + mrow(tr('Kept'), sign(I - E), tr('{0} a month on average', sign(SV.keepM))) + mrow(tr('Last 3 months'), Math.round(r3 * 100) + '%') + mrow(tr('Best month'), sign(k(S[0])), my(S[0].m)) + mrow(tr('Worst month'), sign(k(S.at(-1))), my(S.at(-1).m)) + `<p class="note">${tr('20% and more is good, 10 to 20% is fine. Debts and transfers do not count.')}</p>` };
+  },
+  run(x) {
+    const say = v => v > 120 ? tr('over 10 years') : tr('{0} months', dec(v)), till = v => v > 120 ? '' : '≈ ' + my(Money.shift(today(), Math.round(v * 30.42))), t = c => c ? tr('If I spend {0}% less', c) : tr('At the usual pace');
+    const res = () => { const m = SV.need * (1 - (SL.cut || 0) / 100), a = TOTAL / m, b = SV.sav / m; return mrow(tr('Spending a month'), kc(m)) + mrow(tr('All money lasts'), say(a), till(a)) + (SV.sav ? mrow(tr('Savings alone last'), say(b), till(b)) : ''); };
+    return { v: say(TOTAL / SV.need), html: slider('cut', 50, 5, t) + `<div id="mt-r">${res()}</div><p class="note">${esc(x.n)}</p>`, sl: { cut: c => [t(c), res()] } };
+  },
+  fc(x) {
+    const f = forecast(); return { html: f.svg + mrow(tr('As now'), kc(f.end[1]), tr('{0} a month on average', sign(SV.keepM))) + mrow(tr('Spending 10% less'), kc(f.end[0])) + mrow(tr('Spending 10% more'), kc(f.end[2]))
+      + (f.marks.length ? `<h3>${tr('All your money by the dates of the goals')}</h3>` + f.marks.map(m => trow(tile(goalLook(m.g)), m.g.n, tr('by {0}', hy(m.g.by)) + ' · ' + tr('still need {0}', kc(goalLeft(m.g))), '≈ ' + kc(m.v), `data-g="${esc(m.g.id)}"`)).join('') : '') + `<p class="note">${esc(x.n)}</p>` };
+  },
+  fit(x) {
+    const open = goals.filter(goalLeft), D = open.filter(g => g.by), N = open.filter(g => !g.by), t = c => c ? tr('If every date moves by {0}', pl(c, 'mon')) : tr('With the dates you set');
+    const res = () => { const c = SL.late || 0, s = D.reduce((a, g) => a + goalLeft(g) / goalMo(g, c), 0), d = SV.keepM - s; return mrow(tr('Goals need'), tr('{0} a month', kc(s))) + mrow(tr('Kept on average'), tr('{0} a month', sign(SV.keepM))) + mrow(tr(d >= 0 ? 'To spare' : 'Short by'), tr('{0} a month', kc(Math.abs(d))), '', d >= 0 ? 'inc' : 'exp') + D.map(g => trow(tile(goalLook(g)), g.n, tr('still need {0}', kc(goalLeft(g))) + ' · ' + (c ? my(Money.addMonth(g.by.slice(0, 7), c)) : tr('by {0}', hy(g.by))), kc(goalLeft(g) / goalMo(g, c)), `data-g="${esc(g.id)}"`)).join(''); };
+    return { html: (D.length ? slider('late', 12, 1, t) + `<div id="mt-r">${res()}</div>` : `<p class="note">${esc(x.n)}</p>`) + (N.length ? `<h3>${tr('Without a date')}</h3>` + N.map(g => trow(tile(goalLook(g)), g.n, tr('still need {0}', kc(goalLeft(g))), '', `data-g="${esc(g.id)}"`)).join('') : ''), sl: { late: c => [t(c), res()] } };
+  },
+  up() {
+    const U = SV.up; return { html: U.map(y => trow(pic(y.n, { k: 'exp', c: y.c }), y.n, `${kc(y.from)} → ${kc(y.to)} · ${y.sub ? tr('subscription, since {0}', human(y.sub)) : tr('{0}× a month', y.q)}`, `+${Math.round((y.to / y.from - 1) * 100)}%<small>${tr('{0} a month', '+' + kc(y.extra))}</small>`, `data-m="${esc(y.n)}"`)).join('') + `<p class="note">${tr(U.length ? 'A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.' : 'Usual purchases cost about the same as half a year ago.')}</p>` };
+  },
+  fixed() {
+    return { html: mrow(tr('A month'), kc(SV.fixed)) + mrow(tr('A year'), kc(SV.fixed * 12)) + mrow(tr('Typical income'), kc(SV.incT)) + `<h3>${tr('Regular payments')}</h3>` + [...LIVE].sort((a, b) => b.v - a.v).map(y => trow(pic(y.n, { k: 'exp', c: y.c }), y.n, tr('{0} a year', kc(y.v * 12)) + (y.chg && y.v > y.chg.from ? ' · ' + tr('was {0}', kc(y.chg.from)) : ''), kc(y.v), y.own ? '' : `data-m="${esc(y.n)}"`)).join('') + `<p class="note">${tr('Up to half of income is comfortable, over 70% is tight.')}</p>` };
+  },
+  inc(x) {
+    const { M, I } = SV, src = {}; for (const m of M) for (const [k, v] of Object.entries(m.src)) src[k] = (src[k] || 0) + v;
+    return { html: bars(M, m => m.inc, m => `${my(m.m)}: ${kc(m.inc)}`) + `<h3>${tr('Where it comes from')}</h3>` + Object.entries(src).sort((a, b) => b[1] - a[1]).map(([k, v]) => trow(tile({ i: 'banknote', c: (INC[k] || INC[REST]).c }), (INC[k] || INC[REST]).n, pct(v, I), kc(v))).join('') + `<p class="note">${esc(x.n)}</p>` };
+  },
+  trend(x) {
+    const ch = chartBox(hist.slice(-91), 150, tr('Last 90 days: {0}', x.v), 'var(--sv)'), top = hist.reduce((a, y) => y[1] > a[1] ? y : a), low = hist.reduce((a, y) => y[1] < a[1] ? y : a);
+    return { on: ch.on, html: ch.html + [30, 90, 180, 365].filter(d => hist.length > d).map(d => { const v = hist.at(-1)[1] - hist.at(-1 - d)[1]; return mrow(tr('Over {0}', days(d)), sign(v), '', v >= 0 ? 'inc' : 'exp'); }).join('') + mrow(tr('Highest'), kc(top[1]), hy(top[0])) + mrow(tr('Lowest'), kc(low[1]), hy(low[0])) };
+  },
+  debt(x) { return { html: SV.ppl.map(([n, v]) => trow(pic(n, { k: 'debt' }), n, tr(v > 0 ? 'got {0} more' : 'gave {0} more', kc(Math.abs(v))), kc(Math.abs(v)))).join('') + `<h3>${tr('Records')}</h3>` + all.filter(o => o.k === 'debt').slice(0, 30).map(o => `<button type="button" class="row" data-id="${esc(o.id)}"><b>${esc(o.n)}<small>${esc([hy(o.d), acct(o.x), o.s].filter(Boolean).join(' · '))}</small></b><strong class="${o.a > 0 ? 'inc' : ''}">${exact(o.a)}</strong></button>`).join('') + `<p class="note">${tr('Counted from your records of lent and borrowed money.')}</p>` }; },
+  goal(g) {
+    const x = goalLook(g), left = goalLeft(g), h = goalH(g), own = h.filter(y => !y.o), T = today(), age = own.length ? Money.gapDays(own.reduce((a, y) => y.d < a ? y.d : a, T), T) : 0, pace = age >= 28 ? own.filter(y => y.d > Money.shift(T, -90)).reduce((a, y) => a + y.v, 0) / Math.min(age, 90) * 30.42 : 0;
+    const H = []; if (g.h?.length) { const D = {}, from = goalFrom(g); for (const y of own) D[y.d] = (D[y.d] || 0) + y.v; let v = g.s || 0; for (let d = T; d >= from && H.length < 366; d = Money.shift(d, -1)) { H.unshift([d, r2(v)]); v -= D[d] || 0; } }
+    const S = H.length > 1 && H.some(y => y[1] !== H[0][1]), ch = S ? chartBox(H, 110, tr('Since {0}: {1}', hy(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)') : null;
+    return { t: g.n, c: x.c, p: `<button type="button" class="pb" data-gl aria-label="${esc(tr('Logo, icon and colour'))}">${tile(x, 'l')}<span class="pn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS.pencil}</svg></span></button>`, v: kc(g.s || 0), n: tr('of {0}', kc(g.t)) + ' · ' + goalP(g) + '%', on: ch?.on,
+      html: `<span class="gb"><i style="width:${goalP(g)}%"></i></span><div class="acts" style="margin:14px 0 10px"><button type="button" class="btn go" data-ga="1">${tr('Add money')}</button>${g.s ? `<button type="button" class="btn" data-ga="-1">${tr('Take out')}</button>` : ''}<button type="button" class="btn txt" data-ge>${tr('Edit')}</button></div>`
+        + (left ? mrow(tr('Still need'), kc(left)) + (g.by ? mrow(tr('To make it by {0}', hy(g.by)), tr('{0} a month', kc(left / goalMo(g)))) : '') + (pace > 0 ? mrow(tr('At your pace'), left / pace > 120 ? tr('over 10 years') : my(Money.shift(T, Math.round(left / pace * 30.42))), tr('{0} a month', kc(pace))) : '') : mrow(tr('Goal'), tr('reached'), '', 'inc')) + (held(g) ? mrow(tr('Kept in'), esc(accName(g.acc))) : '')
+        + (ch?.html || '') + (h.length ? `<h3>${tr('Top-ups')}</h3>` + h.map((y, i) => [y, i]).reverse().map(([y, i]) => `<div class="mr"><span>${y.o ? tr('was there already') : hy(y.d)}</span><b class="${y.o ? '' : y.v > 0 ? 'inc' : 'exp'}">${sign(y.v)}</b>${g.h ? `<button type="button" class="ic" data-hx="${i}" aria-label="${esc(tr('Delete'))}: ${esc(sign(y.v))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>` : ''}</div>`).join('') : `<p class="note">${tr('Top-ups will be listed here.')}</p>`) };
+  },
+};
+let mtX = null;
+function drawMt() {
+  const g = mtK.startsWith('g:') && goals.find(x => x.id === mtK.slice(2)), m = HEALTH.find(x => x.id === mtK); if (!g && !m && mtK !== 'tot' && mtK !== 'sav') { $('mt').close(); return; }
+  barCap = null; mtX = { ...(m && { t: m.t, i: m.ic, c: ST[m.s][0], v: m.v, n: m.vd || tr(ST[m.s][1]) }), ...(g ? MT.goal(g) : MT[mtK](m)) };
+  $('mt').style.setProperty('--ac', mtX.c); $('mt-p').innerHTML = mtX.p || tile({ i: mtX.i, c: 'var(--ac)' }, 'l'); $('mt-h').textContent = mtX.t; $('mt-n').textContent = mtX.n; $('mt-v').textContent = mtX.v; $('mt-b').innerHTML = mtX.html; mtX.on?.();
+}
+function openMt(k) { mtK = k; SL = {}; drawMt(); if (!$('mt').open) $('mt').showModal(); $('mt').scrollTop = 0; }
+$('sv').onclick = e => { const b = e.target.closest('[data-mt], [data-g], #g-cush, #g-add'); if (!b) return;
+  if (b.id === 'g-add') openGoal(''); else if (b.id === 'g-cush') saveGoal({ id: Date.now().toString(36), n: tr('Safety cushion'), t: Math.round(SV.need * 3 / 1000) * 1000, s: 0 }); else openMt(b.dataset.mt || 'g:' + b.dataset.g); };
+$('mt-b').oninput = e => { const k = e.target.dataset.sl; if (!k) return; SL[k] = +e.target.value; const [t, r] = mtX.sl[k](SL[k]); $('sl-t').textContent = t; $('mt-r').innerHTML = r; };
+$('mt-p').onclick = e => { if (e.target.closest('[data-gl]')) { const g = goals.find(x => x.id === mtK.slice(2)); openLook('goal:' + g.id, goalO(g)); } };
+$('mt-b').onclick = e => { const b = e.target.closest('button'), d = b?.dataset; if (!b) return; const g = goals.find(x => x.id === mtK.slice(2));
+  if (d.bi) { for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); $('mt-bc').textContent = barCap(+d.bi); }
+  else if (d.id) openOp(d.id); else if (d.acc) openAcc(d.acc); else if (d.g) openMt('g:' + d.g); else if (d.m) card('m:' + d.m, today().slice(0, 7));
+  else if (d.sav) setSav(d.sav, !savs().includes(d.sav));
+  else if (d.ga) { gid = g.id; gaS = +d.ga; $('ga-h').textContent = tr(gaS > 0 ? 'Add money' : 'Take out') + ': ' + g.n; $('ga-n').textContent = tr('{0} of {1} saved.', kc(g.s || 0), kc(g.t)); $('ga-v').value = ''; $('ga').showModal(); $('ga-v').focus(); }
+  else if ('ge' in d) openGoal(g.id);
+  else if (d.hx) { const x = g.h[+d.hx]; saveGoal({ ...g, s: Math.max(0, r2((g.s || 0) - x.v)), h: g.h.filter(y => y !== x) }); } };
+async function setSav(id, on) { let b; if (await save(async () => { b = await tweak('plan', d => ({ ...d, sav: on ? [...new Set([...(d.sav || []), id])] : (d.sav || []).filter(x => x !== id) })); })) toast(tr(on ? '{0} now counts as savings' : '{0} no longer counts as savings', accName(id)), b); else if (cnt === id) $('c-sv').checked = !on; }
+$('c-sv').onchange = e => setSav(cnt, e.target.checked);
+let gaS = 1;
+const putIn = (g, v) => v ? { ...g, s: r2((g.s || 0) + v), h: [...goalH(g), { d: today(), v, at: new Date().toISOString() }] } : g;
+function openGoal(id) { gid = id; const g = goals.find(x => x.id === id) || {}, A = bals.filter(b => savs().includes(b.acc)); $('gd-h').textContent = tr(id ? 'Edit goal' : 'New goal'); $('gd-n').value = g.n || ''; $('gd-t').value = g.t || ''; $('gd-s').value = g.s || ''; $('gd-by').value = g.by || ''; $('gd-al').hidden = !A.length; $('gd-a').innerHTML = op('', tr('Just set aside, on any account')) + A.map(b => op(b.acc, accName(b.acc), b.acc === g.acc)).join(''); $('gd-del').hidden = !id; $('gd').showModal(); $('gd-n').focus(); }
 async function saveGoal(g, del) { let b; if (await save(async () => { b = await tweak('goals', d => { const L = (d.list || []).filter(x => x.id !== g.id); if (!del) { const i = (d.list || []).findIndex(x => x.id === g.id); L.splice(i < 0 ? L.length : i, 0, g); } return { ...d, list: L }; }); })) toast(tr(del ? 'Removed {0}' : 'Saved {0}', g.n), b); }
-$('gd-f').onsubmit = e => { e.preventDefault(); const n = $('gd-n').value.trim(), t = Core.num($('gd-t').value), sv = Core.num($('gd-s').value || '0'); if (!n) return $('gd-n').focus(); if (!(t > 0)) return $('gd-t').focus(); if (!isFinite(sv) || sv < 0) return $('gd-s').focus();
-  $('gd').close(); saveGoal({ id: gid || Date.now().toString(36), n, t, s: sv, ...($('gd-by').value ? { by: $('gd-by').value } : {}) }); };
+$('gd-f').onsubmit = e => { e.preventDefault(); const n = $('gd-n').value.trim(), t = Core.num($('gd-t').value), sv = Core.num($('gd-s').value || '0'), old = goals.find(x => x.id === gid); if (!n) return $('gd-n').focus(); if (!(t > 0)) return $('gd-t').focus(); if (!isFinite(sv) || sv < 0) return $('gd-s').focus();
+  const g = { ...(old ? putIn(old, r2(sv - (old.s || 0))) : { id: Date.now().toString(36), s: sv, ...(sv ? { h: [{ d: today(), v: sv, o: 1 }] } : {}) }), n, t }; delete g.by; delete g.acc; if ($('gd-by').value) g.by = $('gd-by').value; const acc = $('gd-al').hidden ? old?.acc : $('gd-a').value; if (acc) g.acc = acc; $('gd').close(); saveGoal(g); };
 $('gd-del').onclick = () => { const g = goals.find(x => x.id === gid); $('gd').close(); if (g) saveGoal(g, 1); };
-$('ga-f').onsubmit = e => { e.preventDefault(); const v = Core.num($('ga-v').value), g = goals.find(x => x.id === gid); if (!isFinite(v) || !v || !g) return $('ga-v').focus(); $('ga').close(); saveGoal({ ...g, s: Math.max(0, Math.round(((g.s || 0) + v) * 100) / 100) }); };
+$('ga-f').onsubmit = e => { e.preventDefault(); const v = Core.num($('ga-v').value), g = goals.find(x => x.id === gid); if (!isFinite(v) || !v || !g) return $('ga-v').focus(); $('ga').close(); saveGoal(putIn(g, Math.max(-(g.s || 0), v * gaS))); };
 
 // ---------- спросить Claude: точные суммы считает страница, Claude только отвечает
 const clean = t => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ');
@@ -1325,7 +1473,7 @@ function facts() {
     `Spending categories (id = name): ${Object.entries(EXP).map(([k, c]) => `${k} = ${c.n}`).join('; ')}.`, `Income sources: ${Object.entries(INC).map(([k, c]) => `${k} = ${c.n}`).join('; ')}.`,
     `Monthly totals (refunds already netted; debts and transfers excluded):`, ...rows,
     `Balances now: ${bals.filter(b => b.set).map(b => `${accName(b.acc)} ${b.acc.startsWith('cash:') ? b.v + ' ' + b.acc.slice(5) : Math.round(b.v) + ' Kč'}`).join('; ')}. Total about ${Math.round(TOTAL)} Kč.`,
-    `Regular payments: ${LIVE.map(x => `${x.n} ${x.v} Kč`).join('; ') || 'none'}.`, `Goals: ${goals.map(g => `${g.n} ${g.s || 0}/${g.t} Kč${g.by ? ' by ' + g.by : ''}`).join('; ') || 'none'}.`].join('\n');
+    `Regular payments: ${LIVE.map(x => `${x.n} ${x.v} Kč`).join('; ') || 'none'}.`, `Savings: ${Math.round(SV.sav || 0)} Kč. Goals: ${goals.map(g => `${g.n} ${g.s || 0}/${g.t} Kč${g.by ? ' by ' + g.by : ''}`).join('; ') || 'none'}.`].join('\n');
 }
 const lang = () => ({ ru: 'Russian', cs: 'Czech', uk: 'Ukrainian' }[LANG] || 'English');
 const FIND = { name: 'find', description: 'Exact search over all transactions. Returns count, total (spending as a positive number for kind exp), totals by month, top counterparties and up to 30 latest matching rows. Use it for any sum, count or list instead of estimating.',

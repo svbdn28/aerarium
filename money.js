@@ -64,6 +64,15 @@ globalThis.Money = (() => {
     }
     return out.sort((a, b) => a.off - b.off || (a.off ? b.last.localeCompare(a.last) : a.next.localeCompare(b.next)));
   }
+  // Где стало дороже: обычная покупка за 90 дней против полугода до них. Подписки — по их новой цене
+  function pricier(ops, live, today) {
+    const mid = a => { const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; }, G = {}, out = [], reg = new Set(live.map(x => x.n));
+    const L = ops.filter(o => o.k === 'exp' && o.a < 0 && o.x !== 'cash' && !o.rf && o.of === undefined && o.d <= today), end = L.reduce((a, o) => o.d > a ? o.d : a, ''); if (!end) return out;
+    for (const x of live) if (!x.own && !x.off && x.chg && x.v > x.chg.from * 1.03) out.push({ n: x.n, c: x.c, from: x.chg.from, to: x.v, q: 1, extra: x.v - x.chg.from, sub: x.chg.since });
+    for (const o of L) if (!reg.has(o.n)) { const g = gapDays(o.d, end); if (g < 270) { const z = G[o.n] ||= { c: o.c, a: [], b: [] }; (g < 90 ? z.a : z.b).push(-o.a); } }
+    for (const [n, z] of Object.entries(G)) if (z.a.length >= 4 && z.b.length >= 6) { const from = mid(z.b), to = mid(z.a), q = Math.round(z.a.length / 3); if (to >= from * 1.1 && to - from >= 10) out.push({ n, c: z.c, from, to, q, extra: (to - from) * z.a.length / 3 }); }
+    return out.sort((a, b) => b.extra - a.extra);
+  }
   // Даты списаний в ближайшие n дней
   function dues(b, today, n) {
     const end = shift(today, n), r = []; let ym = (b.next || today).slice(0, 7), day = b.day || +b.next.slice(8);
@@ -97,5 +106,5 @@ globalThis.Money = (() => {
     }
     return tot.map((v, i) => [shift(start, i), Math.round(v)]);
   }
-  return { history, bill, billDues, CUR, BANKS, bankOf, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, dues };
+  return { history, bill, billDues, CUR, BANKS, bankOf, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, pricier, dues };
 })();
