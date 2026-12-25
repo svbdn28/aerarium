@@ -39,9 +39,8 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 </style></head><body>
 
 <style>
-#bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px 48px;align-items:end;padding-top:clamp(18px,3.4vw,40px)}
-.cap{color:var(--soft)}#tot{font-size:clamp(44px,8.4vw,84px);line-height:1.08;font-weight:200;letter-spacing:-.025em;white-space:nowrap;margin:4px 0 2px -3px;font-variant-numeric:proportional-nums}
-#safe{display:grid;gap:1px;align-content:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:none;padding:13px 16px 12px}#safe:hover{background:var(--up)}#safe b{font-size:27px;line-height:1.3;font-weight:300;font-variant-numeric:proportional-nums}
+#bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:12px;padding-top:clamp(18px,2.6vw,30px)}#tnote{margin-top:10px}#tnote:empty{display:none}
+.cap{color:var(--soft)}#safe{--ac:var(--in)}
 #accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:26px}
 /* рамка — внутренняя тень, чтобы цветная полоска доходила до самого края скруглённого бокса */
 .ac{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:1px;text-align:left;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 11%,transparent),transparent 62%);padding:12px 12px 12px 20px;min-height:44px}.ac::before{content:'';position:absolute;inset:0 auto 0 0;width:6px;background:var(--ac,var(--mid))}.ac:hover{background-color:var(--up)}
@@ -53,7 +52,7 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 .nas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.nas button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 11px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:none;padding:10px 14px;font-size:15px}.nas button:hover{background:var(--up)}.nas .pc{grid-row:1/3}.nas small{font-size:13px;color:var(--soft)}
 @media(pointer:coarse){.sws{gap:10px}.sws button{width:36px;height:36px}}
 .gap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;margin-top:8px;border-left:1px solid var(--out);background:var(--up);font-size:14px}.gap span{flex:1 1 260px}
-@media(max-width:700px){#top .in{display:flex;flex-direction:column}#bal{display:contents}#bal>div{padding-top:20px}#safe{order:1;margin-top:10px}#sum,#ch{order:2}#accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.ac{padding:11px 10px 11px 17px}.ac b{font-size:19px}}
+@media(max-width:700px){#top .in{display:flex;flex-direction:column}#bal{display:contents}#h-bal{margin-top:18px}#safe{order:1;margin-top:10px}#sum,#ch{order:2}#accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.ac{padding:11px 10px 11px 17px}.ac b{font-size:19px}}
 #hd{padding-top:max(12px,env(safe-area-inset-top,0px))}
 .hbar{display:flex;align-items:center;gap:8px;min-height:44px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}.lang button{min-height:34px;min-width:36px;padding:0 8px;border:0;background:none;font-size:12px;letter-spacing:.08em;color:var(--soft)}.lang button:hover{color:var(--ink)}.lang [aria-pressed=true]{background:var(--hi);color:var(--ink)}
@@ -62,8 +61,9 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 .hbar>span{margin-right:auto;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sum{padding-top:clamp(30px,4.6vw,52px)}#lead{color:var(--soft);margin-top:4px;max-width:80ch;text-wrap:pretty;font-size:14px}
 #lead button{border:0;background:none;padding:0;min-height:32px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mid);text-underline-offset:4px}
-#kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 0;border-block:1px solid var(--line)}#kpi div{padding:14px 0 15px clamp(10px,2.4vw,28px);border-left:1px solid var(--line)}#kpi div:first-child{padding-left:0;border:0}
-#kpi dt{font-size:13px;color:var(--soft)}#kpi dd{margin:2px 0 0;font-size:clamp(18px,4.6vw,36px);line-height:1.25;font-weight:300;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:proportional-nums}
+/* итоги месяца: те же боксы, но не кнопки */
+#kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0}#kpi div{padding:14px 18px 15px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 11%,transparent),transparent 62%)}#kpi .inc{--ac:var(--in)}#kpi .exp{--ac:var(--out)}
+#kpi dt{font-size:13px;color:var(--soft)}#kpi dd{margin:2px 0 0;font-size:clamp(17px,3.4vw,34px);line-height:1.25;font-weight:300;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:proportional-nums}@media(max-width:560px){#kpi{gap:8px}#kpi div{padding:10px 6px 11px 10px}#kpi dt{font-size:12px}#kpi dd{font-size:clamp(14px,4.15vw,20px)}}
 #ch{margin-top:22px}#plot{position:relative}#grid span{position:absolute;left:0;right:0;border-top:1px solid var(--hair);font-size:13px;line-height:1;color:var(--mute);padding-top:4px}#grid span:last-child{border-color:var(--rule)}
 #yrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}#ynav{display:flex;align-items:center;gap:2px}#ynav b{font-weight:500;letter-spacing:.06em;min-width:3.2em;text-align:center}
 .yb{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:7px;background:none;color:var(--soft)}.yb:hover:not(:disabled){background:var(--hov);color:var(--ink)}.yb:disabled{opacity:.3}#span button{font-size:13px}
@@ -94,8 +94,9 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 <main style="flex:1 0 auto">
 <div class="pane" id="pn-home">
 <section id="top" class="band"><div class="in">
- <div id="bal"><div><p class="cap" id="t-l">Total balance</p><p id="tot">—</p><p id="tnote" class="note"></p><div id="hist" hidden></div></div>
-  <button type="button" id="safe"><span class="cap">Safe to spend</span><b id="s-v">—</b><span class="note" id="s-n"></span></button></div>
+ <div id="bal"><button type="button" class="bc big" id="h-bal"><span class="hd"><span id="h-i"></span><span class="cap" id="t-l">Total balance</span></span><b id="tot">—</b><span class="note" id="h-f"></span><span class="ch" id="h-l" hidden></span><span class="note" id="h-c"></span></button>
+  <button type="button" class="bc big" id="safe"><span class="hd"><span id="s-i"></span><span class="cap">Safe to spend</span></span><b id="s-v">—</b><span class="note" id="s-n"></span></button></div>
+ <p id="tnote" class="note"></p>
  <div id="accs"></div>
  <div id="gaps"></div>
  <div id="sum"><div class="mh"><h1 id="h">Loading…</h1><div class="seg" id="view" role="group" aria-label="View"><button type="button" data-v="all">All</button><button type="button" data-v="exp">Spending</button><button type="button" data-v="inc">Income</button></div></div><p id="lead"></p><dl id="kpi"></dl></div>
@@ -149,7 +150,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 <div class="pane" id="pn-save" hidden>
 <section id="sv" class="band"><div class="in">
  <h1>Savings and financial health</h1>
- <div id="sv-bal"><button type="button" class="bc big" data-mt="tot" style="--ac:var(--sv)"><span class="cap">Total balance</span><b id="sv-tot">—</b><span class="note" id="sv-f"></span><span class="ch" id="sv-ch" hidden></span><span class="note" id="sv-chg"></span></button><button type="button" class="bc big" data-mt="sav" style="--ac:var(--in)"><span class="cap">Savings</span><b id="sv-sv">—</b><span class="note" id="sv-sf"></span><span class="ch" id="sv-sc" hidden></span><span class="note" id="sv-sg"></span></button></div>
+ <div id="sv-bal"><button type="button" class="bc big" data-mt="tot" id="sv-tb"><span class="hd"><span id="sv-ti"></span><span class="cap">Total balance</span></span><b id="sv-tot">—</b><span class="note" id="sv-f"></span><span class="ch" id="sv-ch" hidden></span><span class="note" id="sv-chg"></span></button><button type="button" class="bc big" data-mt="sav" id="sv-sb"><span class="hd"><span id="sv-si"></span><span class="cap">Savings</span></span><b id="sv-sv">—</b><span class="note" id="sv-sf"></span><span class="ch" id="sv-sc" hidden></span><span class="note" id="sv-sg"></span></button></div>
  <div class="sh"><h2>Goals</h2></div><div id="goals"></div>
  <div class="sh"><h2>Financial health</h2><span class="note">Rules of thumb, not advice.</span></div><div id="health"></div>
  <div id="rv" hidden><button class="btn" type="button" id="rv-go">Ask AI for a review</button><div id="rv-a" class="ans" hidden aria-live="polite"><p id="rv-t"></p><button type="button" class="btn txt" id="rv-stop">Stop</button></div></div>
@@ -218,14 +219,12 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 #nav button:hover{color:var(--ink)}#nav [aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .pt,#sv h1{padding-top:clamp(22px,3.4vw,40px)}
 /* история баланса */
-#hist{position:relative;margin-top:10px;max-width:520px;touch-action:pan-y}#hist svg{display:block;width:100%;overflow:visible}
 .mk{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink);pointer-events:none}
-#hist .note{margin-top:4px;min-height:20px}
 /* календарь и поток */
 #calf{padding-top:30px}#calf .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px 56px;align-items:start}
 #cal{container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}#cal .wd{font-size:12px;color:var(--soft);text-align:center}
-.dy{display:grid;align-content:space-between;min-height:44px;aspect-ratio:1/.82;padding:5px 6px;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--outf) var(--a),var(--up));text-align:left;line-height:1.2}
-#cal.inc .dy,#cal .dy.p{background:color-mix(in srgb,var(--inf) var(--a),var(--up))}.dy b{font-size:12px;color:var(--soft)}.dy span{font-size:12px;white-space:nowrap;overflow:hidden}.dy span i{font-style:normal}.dy .f{display:none}.dy small{font-size:9.5px;margin-left:1px;color:var(--soft)}@container (min-width:600px){.dy .s{display:none}.dy .f{display:inline}.dy span{font-size:12.5px}}@container (max-width:439px){.dy small{display:none}}
+.dy{display:grid;align-content:space-between;width:100%;min-height:44px;aspect-ratio:1/.82;padding:5px 6px;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--outf) var(--a),var(--up));text-align:left;line-height:1.2}
+#cal.inc .dy,#cal .dy.p{background:color-mix(in srgb,var(--inf) var(--a),var(--up))}.dy b{font-size:12px;color:var(--soft)}.dy span{font-size:12px;white-space:nowrap;overflow:hidden}.dy span i{font-style:normal}.dy .f{display:none}.dy small{font-size:9.5px;margin-left:1px;color:var(--soft)}@container (min-width:600px){.dy .s{display:none}.dy .f{display:inline}.dy span{font-size:12.5px}}@container (max-width:439px){.dy{padding:5px 3px 5px 4px}.dy small{display:none}}
 .dy.now{border-color:var(--mid)}.dy:disabled{opacity:.32;cursor:default}.dy:not(:disabled):hover{border-color:var(--b2)}#cal-n{margin-top:8px}
 #flow{margin-top:10px;min-height:60px}#flow svg{display:block;overflow:visible}#flow .bd{opacity:.3}#flow [data-k]{cursor:pointer}#flow g[data-k]:hover .bd,#flow .bd[data-k]:hover{opacity:.6}
 #flow text{font-size:12.5px;fill:var(--ink)}#flow text.a{font-size:12px;fill:var(--soft)}
@@ -266,6 +265,7 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 .bc .hd{display:flex;align-items:center;gap:11px}.bc .gn{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.gb{display:block;height:6px;border-radius:3px;background:var(--hi);overflow:hidden;margin:14px 0 9px}.gb i{display:block;height:100%;border-radius:3px;background:var(--ac)}
 .bc.add{flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:64px;box-shadow:none;border:1px dashed var(--rule);color:var(--soft)}.bc.add:hover{color:var(--ink)}.bc.add svg{width:20px;height:20px;flex:none}
 .bc.hm .l{font-size:14px;line-height:1.3;color:var(--soft)}.bc.hm b{font-size:25px;line-height:1.25;font-weight:300;margin-top:10px;font-variant-numeric:proportional-nums}.vd{display:flex;align-items:center;gap:7px;font-size:13px;margin-top:2px}.vd i{width:7px;height:7px;border-radius:50%;flex:none}
+#kpi .inc dd{color:var(--in)}#kpi .exp dd{color:var(--out)}#kpi div dt{color:var(--soft)}.bc.big .hd{margin-bottom:8px}.dn{font-size:38px;font-weight:300;font-style:normal;font-variant-numeric:proportional-nums}
 /* окно показателя или цели */
 #mt-top{--pc:var(--ac)}#mt-b{margin-top:4px}#mt-b h3{margin:22px 0 4px}#mt-b>.note{margin-top:14px;text-wrap:pretty}#mt-b .mc+.note{margin:4px 0 8px;min-height:20px}.mc{position:relative;margin-top:14px;touch-action:pan-y}.mc svg{display:block;width:100%;overflow:visible}
 .mr{display:flex;align-items:center;gap:12px;padding:9px 0;min-height:42px;border-bottom:1px solid var(--hair)}.mr>span{flex:1}.mr small{display:block;font-size:12px;color:var(--soft)}.mr b{flex:none;max-width:58%;text-align:right}.mr .ic{margin:-6px -8px -6px -4px}
@@ -406,11 +406,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 
-<script src="platform.js"></script>
-<script src="core.js"></script>
-<script src="money.js"></script>
-<script src="brands.js"></script>
-<script src="lang.js"></script>
+<!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
+<script src="platform.js?v=7"></script>
+<script src="core.js?v=7"></script>
+<script src="money.js?v=7"></script>
+<script src="brands.js?v=7"></script>
+<script src="lang.js?v=7"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -505,7 +506,7 @@ const RU = L10N.ru = {
   'Too many questions for now. Try again later.': 'Слишком много вопросов подряд. Попробуй позже.', 'Something went wrong. Try again.': 'Что-то пошло не так. Попробуй ещё раз.', 'Photo of a receipt': 'Фото чека', 'Reading the receipt…': 'Читаю чек…', 'Check it and press Add.': 'Проверь и нажми «Добавить».',
   'Could not read the receipt. Type it instead.': 'Не получилось прочитать чек. Впиши вручную.', 'Receipt': 'Чек', 'By month': 'По месяцам', 'Show transactions': 'Показать операции', 'This month': 'Этот месяц', 'Average month': 'Средний месяц', 'This year': 'С начала года',
   'Purchases': 'Покупок', 'Average payment': 'Средний чек', 'Who paid, last 12 months': 'Кто платил, за 12 месяцев', 'Where, last 12 months': 'Где, за 12 месяцев', '{0}% above your average month': 'на {0}% больше среднего месяца', '{0}% below your average month': 'на {0}% меньше среднего месяца',
-  'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
+  '{0} of the month': '{0} от всего месяца', 'Nothing that day.': 'В этот день ничего не было.', 'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
   'A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.': 'Обычная покупка за последние 90 дней против полугода до них. Причина может быть и в больших корзинах, не только в ценах.',
   'Add a goal, or mark an account as savings.': 'Добавь цель или отметь счёт как накопительный.', 'All money lasts': 'Всех денег хватит на', 'All your money by the dates of the goals': 'Сколько всего денег будет к датам целей', 'Almost enough': 'Почти хватает', 'As now': 'Как сейчас',
   'At the usual pace': 'В обычном темпе', 'At your pace': 'В твоём темпе', 'Best month': 'Лучший месяц', 'By account': 'По счетам', 'Can I manage all goals': 'Потяну ли все цели', 'Counted from your records of lent and borrowed money.': 'По твоим записям о том, кто кому сколько дал.',
@@ -594,7 +595,7 @@ const dot = c => `<i class="d" style="background:${c}"></i>`;
 // хранится в settings/looks: { items: { имя: { v: 'b:<логотип>' | 'i:<иконка>' | '', c: цвет | '' } } }; lookNow — выбранное, но ещё не записанное
 const CICON = { Groceries: 'shopping-basket', Restaurants: 'utensils', Rent: 'house', Health: 'heart-pulse', Transport: 'bus', 'E-Shop': 'package', Clothes: 'shirt', Furniture: 'sofa', Entertainment: 'ticket', Communication: 'smartphone', Education: 'graduation-cap', Other: 'store' };
 const lookNow = {}, looks = n => ({ v: '', c: '', ...(lookNow[lc(n)] || raw.settings.looks?.items?.[lc(n)]) }), catOf = o => o.k === 'exp' ? EXP[o.c] || EXP.Other : o.k === 'inc' ? INC[o.c] || INC[REST] : cat(o);
-const svgI = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS[i]}</svg>`;
+const svgI = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS[i] || Brands.ICONS.tag}</svg>`;
 function look(n, o) {
   const w = looks(n), own = (p, S) => w.v?.startsWith?.(p) && Object.hasOwn(S, w.v.slice(2)) ? w.v.slice(2) : '', i = own('i:', Brands.ICONS);
   // долги — это люди: логотип по совпадению имени («Альберт») им не ставим
@@ -626,7 +627,7 @@ function draw() {
   const ytd = Object.keys(byM).filter(x => x.slice(0, 4) === m.slice(0, 4) && x <= m).reduce((s, x) => s + Core.month(byM[x]).inc, 0);
   $('kpi').innerHTML = (vw === 'exp' ? [[tr('Spending'), kc(T.exp), 'exp'], [tr('Typical month'), usual ? kc(usual) : '—', ''], [tr('A day on average'), kc(T.exp / dn), '']]
     : vw === 'inc' ? [[tr('Income'), kc(T.inc), 'inc'], [tr('Typical month'), usualIn ? kc(usualIn) : '—', ''], [tr('Since January'), kc(ytd), 'inc']]
-    : [[tr('Income'), kc(T.inc), 'inc'], [tr('Spending'), kc(T.exp), 'exp'], [tr(left < 0 ? 'Overspent' : 'Left over'), (left > 0 ? '+' : '') + kc(left), left < 0 ? 'exp' : 'inc']]).map(([a, b, c]) => `<div><dt>${a}</dt><dd class="${c}">${b}</dd></div>`).join('');
+    : [[tr('Income'), kc(T.inc), 'inc'], [tr('Spending'), kc(T.exp), 'exp'], [tr(left < 0 ? 'Overspent' : 'Left over'), (left > 0 ? '+' : '') + kc(left), left < 0 ? 'exp' : 'inc']]).map(([a, b, c]) => `<div class="${c}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   // месяцы: зелёный столбик — доход, красный — трата
   const endM = [now, ms[ms.length - 1] || now].sort()[1], [ey, em] = endM.split('-').map(Number), row = [], yr = st.yv !== 'r', yy = +m.slice(0, 4);
   if (yr) for (let i = 1; i <= 12; i++) row.push(`${yy}-${p2(i)}`);
@@ -1176,10 +1177,7 @@ function axis(S, h, lo, hi) {
 function drawHist() {
   const first = all.reduce((a, o) => o.d < a ? o.d : a, today()), from = [first, Money.shift(today(), -365)].sort()[1];
   hist = bals.some(b => b.set) ? Money.history(all, bals, a => rateOf(a.startsWith('cash:') ? a.slice(5) : 'CZK'), today(), from) : [];
-  $('hist').hidden = hist.length < 20; if (hist.length < 20) return;
-  if (!$('h-c')) $('hist').innerHTML = '<div id="h-l"></div><p class="note" id="h-c"></p>';
-  const d = hist.at(-1)[1] - hist[0][1];
-  line($('h-l'), hist, 42, $('h-c'), tr('Since {0}: {1}', human(hist[0][0]), sign(d)));
+  const L = hist.length > 20; $('h-l').hidden = !L; if (L) line($('h-l'), hist, 64, $('h-c'), tr('Since {0}: {1}', human(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1])), 'var(--ac)'); else $('h-c').textContent = '';
 }
 
 // ---------- календарь трат
@@ -1196,7 +1194,7 @@ function drawCal(m, L, vw) {
   $('cal').className = mode; $('cal').innerHTML = h; $('cal-h').textContent = tr(mode === 'inc' ? 'Income by day' : mode === 'exp' ? 'Spending by day' : 'Spending and income by day');
   $('cal-n').textContent = mode === 'all' ? (pos || neg ? tr('{0} in the plus, {1} in the minus', days(pos), days(neg)) : '') : [mode === 'exp' && m <= T.slice(0, 7) ? tr('{0} without spending', days(zero)) : '', top ? tr('most on {0}: {1}', human(top), kc(v[top])) : ''].filter(Boolean).join(' · ');
 }
-$('cal').onclick = e => { const b = e.target.closest('.dy'); if (!b || b.disabled) return; st.day = b.dataset.d; st.s = $('search').value = ''; st.f = st.mf = ''; keep(); list(); setTab('ops'); };
+$('cal').onclick = e => { const b = e.target.closest('.dy'); if (b && !b.disabled) openMt('d:' + b.dataset.d); };
 $('dayx').onclick = () => { st.day = ''; keep(); list(); };
 
 // ---------- поток денег за месяц: доходы → месяц → категории
@@ -1238,7 +1236,7 @@ function card(k, mm = st.m) {
   const V = ROW.map(val), mx = Math.max(...V, 1), have = ROW.filter(x => byM[x] && full(x) && x !== today().slice(0, 7)), avg = have.length ? have.reduce((a, x) => a + val(x), 0) / have.length : 0;
   const L = mine(m), v = val(m), q = L.filter(o => inc ? o.a > 0 : o.a < 0).length, yt = Object.keys(byM).filter(x => x.slice(0, 4) === m.slice(0, 4) && x <= m).reduce((a, x) => a + val(x), 0);
   const lk = by ? look(id, last || { k: kind }) : { b: '', i: inc ? 'banknote' : CICON[id] || 'tag', c: c.c }, P = tile(lk, 'l'); $('cc-top').style.setProperty('--pc', lk.c); $('cc-h').textContent = by ? id : c.n;
-  $('cc-p').innerHTML = by ? `<button type="button" class="pb" aria-label="${esc(tr('Logo, icon and colour'))}">${P}<span class="pn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS.pencil}</svg></span></button>` : P;
+  $('cc-p').innerHTML = by ? pen(P) : P;
   $('cc-v').textContent = kc(v); $('cc-v').className = inc ? 'inc' : '';
   $('cc-n').textContent = (by && c.n ? c.n + ' · ' : '') + `${mon(+m.slice(5) - 1)} ${m.slice(0, 4)}` + (avg && v && m !== today().slice(0, 7) && (!by || have.filter(x => val(x)).length >= 3) ? ' · ' + tr(v >= avg ? '{0}% above your average month' : '{0}% below your average month', Math.abs(Math.round((v / avg - 1) * 100))) : '');
   $('cc-ch').innerHTML = ROW.map((x, i) => `<button type="button" data-m="${x}" aria-pressed="${x === m}" aria-label="${mon(+x.slice(5) - 1)} ${x.slice(0, 4)}: ${kc(V[i])}"><span><i style="height:${V[i] ? Math.max(V[i] / mx * 100, 2) : 0}%;background:${lk.c}"></i></span>${mon(+x.slice(5) - 1)[0]}</button>`).join('');
@@ -1310,6 +1308,11 @@ const goalH = g => g.h || (g.s ? [{ d: today(), v: g.s, o: 1 }] : []);
 const goalLook = g => look('goal:' + g.id, goalO(g)), goalO = g => ({ k: 'goal', t: g.n, i: GI.find(([r]) => r.test(g.n))?.[1] || 'target', c: GC[Math.max(0, goals.findIndex(x => x.id === g.id)) % GC.length] });
 const goalMo = (g, more = 0) => Math.max(1, (+g.by.slice(0, 4) - +today().slice(0, 4)) * 12 + +g.by.slice(5, 7) - +today().slice(5, 7) + more), goalLeft = g => Math.max(0, g.t - (g.s || 0));
 const goalFrom = g => [Money.shift(g.h[0].d, -1), Money.shift(today(), -6)].sort()[0];
+// «Общий баланс» и «Накопления»: иконка и цвет хранятся там же, где у целей. Без своего цвета берём цвет темы
+const CARDS = { tot: ['Total balance', 'wallet', '#8fb5e3', 'var(--sv)'], sav: ['Savings', 'piggy-bank', '#9ccfa4', 'var(--in)'] }, cardO = k => ({ k: 'goal', t: tr(CARDS[k][0]), i: CARDS[k][1], c: CARDS[k][2] });
+const cardLook = k => { const x = look('card:' + k, cardO(k)); return x.b || hex(looks('card:' + k).c, '') ? x : { ...x, c: CARDS[k][3] }; };
+const setBox = (id, tl, k) => { const x = cardLook(k); $(id).style.setProperty('--ac', x.c); $(tl).innerHTML = tile(x, 'm'); };
+const pen = (p, at = '') => `<button type="button" class="pb" ${at} aria-label="${esc(tr('Logo, icon and colour'))}">${p}<span class="pn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS.pencil}</svg></span></button>`;
 function needM(M) { const own = LIVE.filter(x => x.own), cov = new Set(own.map(x => x.c)); return (Core.median(M.map(x => x.exp - [...cov].reduce((a, c) => a + (x.cats[c] || 0), 0))) || 0) + own.reduce((a, x) => a + x.v, 0); }
 // накопления по дням: отмеченные счета плюс отложенное на цели, которые лежат не на них
 function savHist() {
@@ -1327,8 +1330,9 @@ function drawSave() {
   const sav = bals.filter(b => b.set && savs().includes(b.acc)).reduce((a, b) => a + czk(b), 0) + goals.reduce((a, g) => a + (held(g) ? 0 : g.s || 0), 0), H = savHist();
   SV = { M, need, sav, H, keepM, I, E, free: tot - sav };
   // верх: все деньги и отдельно накопления
-  $('sv-tot').textContent = known ? kc(tot) : '—'; $('sv-f').textContent = !known ? '' : SV.free < 0 ? tr('Set aside {0} more than there is', kc(-SV.free)) : sav ? tr('Free: {0}', kc(SV.free)) : '';
-  const L = hist.length > 20; $('sv-ch').hidden = !L; if (L) line($('sv-ch'), hist, 54, $('sv-chg'), tr('Since {0}: {1}', human(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1]))); else $('sv-chg').textContent = '';
+  setBox('h-bal', 'h-i', 'tot'); setBox('sv-tb', 'sv-ti', 'tot'); setBox('sv-sb', 'sv-si', 'sav'); $('s-i').innerHTML = tile({ i: 'banknote', c: 'var(--ac)' }, 'm');
+  $('sv-tot').textContent = known ? kc(tot) : '—'; $('h-f').textContent = $('sv-f').textContent = !known ? '' : SV.free < 0 ? tr('Set aside {0} more than there is', kc(-SV.free)) : sav ? tr('Free: {0}', kc(SV.free)) : '';
+  const L = hist.length > 20; $('sv-ch').hidden = !L; if (L) line($('sv-ch'), hist, 54, $('sv-chg'), tr('Since {0}: {1}', human(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1])), 'var(--ac)'); else $('sv-chg').textContent = '';
   $('sv-sv').textContent = kc(sav); const S = H.length > 1 && H.some(x => x[1] !== H[0][1]); $('sv-sc').hidden = !S;
   $('sv-sf').textContent = !sav && !goals.length ? tr('Add a goal, or mark an account as savings.') : tr('This month: {0}', sign(back(H, T.slice(0, 7) + '-01')));
   if (S) line($('sv-sc'), H, 54, $('sv-sg'), tr('Since {0}: {1}', human(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)'); else $('sv-sg').textContent = sav ? tr('The chart starts with your next top-up.') : '';
@@ -1381,14 +1385,14 @@ function forecast() {
 }
 const MT = {
   tot() {
-    const on = bals.filter(b => b.set).map(b => [b, czk(b)]).sort((a, b) => b[1] - a[1]), ch = hist.length > 20 ? chartBox(hist, 150, tr('Since {0}: {1}', hy(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1])), 'var(--sv)') : null;
-    return { t: tr('Total balance'), i: 'wallet', c: 'var(--sv)', v: on.length ? kc(TOTAL) : '—', n: tr('Everything on accounts and in cash'), on: ch?.on,
+    const on = bals.filter(b => b.set).map(b => [b, czk(b)]).sort((a, b) => b[1] - a[1]), ch = hist.length > 20 ? chartBox(hist, 150, tr('Since {0}: {1}', hy(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1])), 'var(--ac)') : null;
+    const x = cardLook('tot'); return { t: tr('Total balance'), p: pen(tile(x, 'l'), 'data-gl'), c: x.c, v: on.length ? kc(TOTAL) : '—', n: tr('Everything on accounts and in cash'), on: ch?.on,
       html: (ch?.html || '') + mrow(tr('Free'), kc(SV.free), '', SV.free < 0 ? 'exp' : '') + mrow(tr('Set aside'), kc(SV.sav)) + `<h3>${tr('By account')}</h3>` + on.map(([b, v]) => trow(`<span style="--ac:${accCol(b.acc)}">${accPic(b.acc)}</span>`, accName(b.acc), pct(v, TOTAL), kc(v), `data-acc="${esc(b.acc)}"`)).join('') };
   },
   sav() {
     const H = SV.H, S = H.length > 1 && H.some(x => x[1] !== H[0][1]), ch = S ? chartBox(H, 150, tr('Since {0}: {1}', hy(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)') : null, A = bals.filter(b => b.set && savs().includes(b.acc)), pick = bals.filter(b => b.set || savs().includes(b.acc)), log = goals.flatMap(g => (g.h || []).map(x => ({ ...x, g }))).sort((a, b) => a.d !== b.d ? a.d < b.d ? 1 : -1 : (a.at || '') < (b.at || '') ? 1 : -1);
     const where = A.map(b => { const G = goals.filter(g => g.acc === b.acc), s = G.reduce((a, g) => a + (g.s || 0), 0), v = czk(b); return trow(`<span style="--ac:${accCol(b.acc)}">${accPic(b.acc)}</span>`, accName(b.acc), s > v + 1 ? tr('goals here add up to {0}, more than there is', kc(s)) : s ? tr('for goals: {0}', kc(s)) : '', kc(v), `data-acc="${esc(b.acc)}"`); }).join('') + goals.filter(g => !held(g) && g.s).map(g => trow(tile(goalLook(g)), g.n, tr('set aside for a goal'), kc(g.s), `data-g="${esc(g.id)}"`)).join('');
-    return { t: tr('Savings'), i: 'piggy-bank', c: 'var(--in)', v: kc(SV.sav), n: tr('Money for goals plus savings accounts'), on: ch?.on,
+    const x = cardLook('sav'); return { t: tr('Savings'), p: pen(tile(x, 'l'), 'data-gl'), c: x.c, v: kc(SV.sav), n: tr('Money for goals plus savings accounts'), on: ch?.on,
       html: (ch?.html || '') + (H.length ? mrow(tr('This month'), sign(back(H, today().slice(0, 7) + '-01'))) + (H.length > 90 ? mrow(tr('Last 90 days'), sign(H.at(-1)[1] - H.at(-91)[1])) : '') : '') + mrow(tr('Share of all money'), pct(SV.sav, TOTAL)) + (where ? `<h3>${tr('What it is made of')}</h3>${where}` : '')
         + (!pick.length ? '' : `<h3>${tr('Savings accounts')}</h3><p class="note">${tr('Mark the accounts where you keep savings. They count in full.')}</p><div class="pills" style="margin-top:8px">${pick.map(b => `<button type="button" data-sav="${esc(b.acc)}" aria-pressed="${savs().includes(b.acc)}" style="--ac:${accCol(b.acc)}">${accPic(b.acc, 's')}${esc(accName(b.acc))}</button>`).join('')}</div>`)
         + (log.length ? `<h3>${tr('Top-ups')}</h3>` + log.slice(0, 20).map(x => mrow(esc(x.g.n), sign(x.v), x.o ? tr('was there already') : hy(x.d), x.o ? '' : x.v > 0 ? 'inc' : 'exp')).join('') : '') };
@@ -1426,11 +1430,17 @@ const MT = {
     return { on: ch.on, html: ch.html + [30, 90, 180, 365].filter(d => hist.length > d).map(d => { const v = hist.at(-1)[1] - hist.at(-1 - d)[1]; return mrow(tr('Over {0}', days(d)), sign(v), '', v >= 0 ? 'inc' : 'exp'); }).join('') + mrow(tr('Highest'), kc(top[1]), hy(top[0])) + mrow(tr('Lowest'), kc(low[1]), hy(low[0])) };
   },
   debt(x) { return { html: SV.ppl.map(([n, v]) => trow(pic(n, { k: 'debt' }), n, tr(v > 0 ? 'got {0} more' : 'gave {0} more', kc(Math.abs(v))), kc(Math.abs(v)))).join('') + `<h3>${tr('Records')}</h3>` + all.filter(o => o.k === 'debt').slice(0, 30).map(o => `<button type="button" class="row" data-id="${esc(o.id)}"><b>${esc(o.n)}<small>${esc([hy(o.d), acct(o.x), o.s].filter(Boolean).join(' · '))}</small></b><strong class="${o.a > 0 ? 'inc' : ''}">${exact(o.a)}</strong></button>`).join('') + `<p class="note">${tr('Counted from your records of lent and borrowed money.')}</p>` }; },
+  day(d) {
+    const L = all.filter(o => o.d === d), T = Core.month(L), M = Core.month(byM[d.slice(0, 7)] || []), n = T.inc - T.exp, dn = d.slice(0, 7) === today().slice(0, 7) ? +today().slice(8) : +Money.inMonth(d.slice(0, 7), 31).slice(8);
+    return { t: `${wday(d)}, ${human(d)}`, c: Math.abs(n) < .5 ? '#9aa0a6' : n > 0 ? 'var(--in)' : 'var(--out)', p: `<i class="pc l dn" style="--pc:var(--ac)">${+d.slice(8)}</i>`, v: Math.abs(n) < .5 ? '0 Kč' : sign(n), n: L.length ? nops(L.length) : '',
+      html: (T.exp ? mrow(tr('Spending'), kc(T.exp), M.exp ? tr('{0} of the month', pct(T.exp, M.exp)) : '', 'exp') + mrow(tr('A day on average'), kc(M.exp / dn)) : '') + (T.inc ? mrow(tr('Income'), kc(T.inc), M.inc ? tr('{0} of the month', pct(T.inc, M.inc)) : '', 'inc') : '')
+        + (L.length ? `<h3>${tr('Transactions')}</h3>` + L.map(o => { const c = cat(o), w = o.k === 'exp' || o.k === 'inc'; return trow(pic(o.n, o), o.n, [c.n, acct(o.x) + extra(o), o.s !== o.n && o.s].filter(Boolean).join(' · '), exact(o.a), `data-id="${esc(o.id)}"`, !w ? '' : o.a > 0 ? 'inc' : 'exp'); }).join('') + `<div class="acts" style="justify-content:flex-end"><button type="button" class="btn go" data-dt="${d}">${tr('Show transactions')}</button></div>` : `<p class="note">${tr('Nothing that day.')}</p>`) };
+  },
   goal(g) {
     const x = goalLook(g), left = goalLeft(g), h = goalH(g), own = h.filter(y => !y.o), T = today(), age = own.length ? Money.gapDays(own.reduce((a, y) => y.d < a ? y.d : a, T), T) : 0, pace = age >= 28 ? own.filter(y => y.d > Money.shift(T, -90)).reduce((a, y) => a + y.v, 0) / Math.min(age, 90) * 30.42 : 0;
     const H = []; if (g.h?.length) { const D = {}, from = goalFrom(g); for (const y of own) D[y.d] = (D[y.d] || 0) + y.v; let v = g.s || 0; for (let d = T; d >= from && H.length < 366; d = Money.shift(d, -1)) { H.unshift([d, r2(v)]); v -= D[d] || 0; } }
     const S = H.length > 1 && H.some(y => y[1] !== H[0][1]), ch = S ? chartBox(H, 110, tr('Since {0}: {1}', hy(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)') : null;
-    return { t: g.n, c: x.c, p: `<button type="button" class="pb" data-gl aria-label="${esc(tr('Logo, icon and colour'))}">${tile(x, 'l')}<span class="pn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS.pencil}</svg></span></button>`, v: kc(g.s || 0), n: tr('of {0}', kc(g.t)) + ' · ' + goalP(g) + '%', on: ch?.on,
+    return { t: g.n, c: x.c, p: pen(tile(x, 'l'), 'data-gl'), v: kc(g.s || 0), n: tr('of {0}', kc(g.t)) + ' · ' + goalP(g) + '%', on: ch?.on,
       html: `<span class="gb"><i style="width:${goalP(g)}%"></i></span><div class="acts" style="margin:14px 0 10px"><button type="button" class="btn go" data-ga="1">${tr('Add money')}</button>${g.s ? `<button type="button" class="btn" data-ga="-1">${tr('Take out')}</button>` : ''}<button type="button" class="btn txt" data-ge>${tr('Edit')}</button></div>`
         + (left ? mrow(tr('Still need'), kc(left)) + (g.by ? mrow(tr('To make it by {0}', hy(g.by)), tr('{0} a month', kc(left / goalMo(g)))) : '') + (pace > 0 ? mrow(tr('At your pace'), left / pace > 120 ? tr('over 10 years') : my(Money.shift(T, Math.round(left / pace * 30.42))), tr('{0} a month', kc(pace))) : '') : mrow(tr('Goal'), tr('reached'), '', 'inc')) + (held(g) ? mrow(tr('Kept in'), esc(accName(g.acc))) : '')
         + (ch?.html || '') + (h.length ? `<h3>${tr('Top-ups')}</h3>` + h.map((y, i) => [y, i]).reverse().map(([y, i]) => `<div class="mr"><span>${y.o ? tr('was there already') : hy(y.d)}</span><b class="${y.o ? '' : y.v > 0 ? 'inc' : 'exp'}">${sign(y.v)}</b>${g.h ? `<button type="button" class="ic" data-hx="${i}" aria-label="${esc(tr('Delete'))}: ${esc(sign(y.v))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>` : ''}</div>`).join('') : `<p class="note">${tr('Top-ups will be listed here.')}</p>`) };
@@ -1438,17 +1448,19 @@ const MT = {
 };
 let mtX = null;
 function drawMt() {
-  const g = mtK.startsWith('g:') && goals.find(x => x.id === mtK.slice(2)), m = HEALTH.find(x => x.id === mtK); if (!g && !m && mtK !== 'tot' && mtK !== 'sav') { $('mt').close(); return; }
-  barCap = null; mtX = { ...(m && { t: m.t, i: m.ic, c: ST[m.s][0], v: m.v, n: m.vd || tr(ST[m.s][1]) }), ...(g ? MT.goal(g) : MT[mtK](m)) };
+  const d = mtK.startsWith('d:') && mtK.slice(2), g = mtK.startsWith('g:') && goals.find(x => x.id === mtK.slice(2)), m = HEALTH.find(x => x.id === mtK); if (!d && !g && !m && !CARDS[mtK]) { $('mt').close(); return; }
+  barCap = null; mtX = { ...(m && { t: m.t, i: m.ic, c: ST[m.s][0], v: m.v, n: m.vd || tr(ST[m.s][1]) }), ...(d ? MT.day(d) : g ? MT.goal(g) : MT[mtK](m)) };
   $('mt').style.setProperty('--ac', mtX.c); $('mt-p').innerHTML = mtX.p || tile({ i: mtX.i, c: 'var(--ac)' }, 'l'); $('mt-h').textContent = mtX.t; $('mt-n').textContent = mtX.n; $('mt-v').textContent = mtX.v; $('mt-b').innerHTML = mtX.html; mtX.on?.();
 }
 function openMt(k) { mtK = k; SL = {}; drawMt(); if (!$('mt').open) $('mt').showModal(); $('mt').scrollTop = 0; }
 $('sv').onclick = e => { const b = e.target.closest('[data-mt], [data-g], #g-cush, #g-add'); if (!b) return;
   if (b.id === 'g-add') openGoal(''); else if (b.id === 'g-cush') saveGoal({ id: Date.now().toString(36), n: tr('Safety cushion'), t: Math.round(SV.need * 3 / 1000) * 1000, s: 0 }); else openMt(b.dataset.mt || 'g:' + b.dataset.g); };
 $('mt-b').oninput = e => { const k = e.target.dataset.sl; if (!k) return; SL[k] = +e.target.value; const [t, r] = mtX.sl[k](SL[k]); $('sl-t').textContent = t; $('mt-r').innerHTML = r; };
-$('mt-p').onclick = e => { if (e.target.closest('[data-gl]')) { const g = goals.find(x => x.id === mtK.slice(2)); openLook('goal:' + g.id, goalO(g)); } };
+$('h-bal').onclick = () => openMt('tot');
+$('mt-p').onclick = e => { if (e.target.closest('[data-gl]')) { if (CARDS[mtK]) return openLook('card:' + mtK, cardO(mtK)); const g = goals.find(x => x.id === mtK.slice(2)); openLook('goal:' + g.id, goalO(g)); } };
 $('mt-b').onclick = e => { const b = e.target.closest('button'), d = b?.dataset; if (!b) return; const g = goals.find(x => x.id === mtK.slice(2));
   if (d.bi) { for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); $('mt-bc').textContent = barCap(+d.bi); }
+  else if (d.dt) { $('mt').close(); st.day = d.dt; st.s = $('search').value = ''; st.f = st.mf = ''; keep(); list(); setTab('ops'); }
   else if (d.id) openOp(d.id); else if (d.acc) openAcc(d.acc); else if (d.g) openMt('g:' + d.g); else if (d.m) card('m:' + d.m, today().slice(0, 7));
   else if (d.sav) setSav(d.sav, !savs().includes(d.sav));
   else if (d.ga) { gid = g.id; gaS = +d.ga; $('ga-h').textContent = tr(gaS > 0 ? 'Add money' : 'Take out') + ': ' + g.n; $('ga-n').textContent = tr('{0} of {1} saved.', kc(g.s || 0), kc(g.t)); $('ga-v').value = ''; $('ga').showModal(); $('ga-v').focus(); }
