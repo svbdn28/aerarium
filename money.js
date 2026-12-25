@@ -71,9 +71,11 @@ globalThis.Money = (() => {
     for (; ym <= end.slice(0, 7); ym = addMonth(ym, 1)) { const d = inMonth(ym, day); if (d > today && d <= end && !(b.until && d > b.until)) r.push(d); }
     return r;
   }
-  // Обязательный платёж «до N числа»: оплачен ли этот месяц (по категории), просрочен ли, когда следующий
+  // Обязательный платёж «до N числа»: оплачен ли этот месяц, просрочен ли, когда следующий.
+  // Узнаём по категории; у платежа без своей категории — по имени или близкой сумме, иначе его «оплатит» любая трата из Other
   function bill(b, ops, today) {
-    const ym = today.slice(0, 7), day = b.day || 1, mine = m => ops.filter(o => o.k === 'exp' && o.c === b.c && o.a < 0 && o.d.slice(0, 7) === m);
+    const ym = today.slice(0, 7), day = b.day || 1, is = o => b.c !== 'Other' ? o.c === b.c : key(o.n).includes(key(b.n)) || o.c === 'Other' && Math.abs(o.a + b.a) <= b.a * 0.1;
+    const mine = m => ops.filter(o => o.k === 'exp' && o.a < 0 && o.d.slice(0, 7) === m && is(o));
     const paid = m => mine(m).reduce((s, o) => s - (o.e ?? o.a), 0) >= b.a * 0.9 - 0.5, d0 = inMonth(ym, day), ok = paid(ym);
     return { paid: ok ? mine(ym).map(o => o.d).sort().at(-1) : null, late: !ok && d0 < today, due: ok ? inMonth(addMonth(ym, 1), day) : d0 };
   }

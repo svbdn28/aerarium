@@ -4,7 +4,7 @@
 (() => {
   const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
   // Запись считается сделанной, когда она легла в локальный кэш: без сети подтверждения сервера можно ждать долго
-  const ACK_WAIT = 2500;
+  const ACK_WAIT = 2500, GET_WAIT = 2500;
 
   const fb = Promise.all([
     import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js'), import('./firebase-config.js'),
@@ -71,7 +71,8 @@
     const root = `users/${u.uid}/`;
     const docApi = r => ({
       id: r.id, ref: r,
-      get: () => F.getDoc(r).then(docSnap, err),
+      // Сервер молчит (плохая сеть или связь держит другая, уснувшая вкладка) — берём локальную копию: её всё время обновляет подписка
+      get: () => { const g = F.getDoc(r); return Promise.race([g, new Promise(ok => setTimeout(ok, GET_WAIT)).then(() => F.getDocFromCache(r).catch(() => g))]).then(docSnap, err); },
       set: (data, o) => write(F.setDoc(r, data, o?.merge ? { merge: true } : {})),
       // Старая база сливала вложенные объекты: импорт CSV передаёт в tx только новые операции месяца.
       // updateDoc заменил бы поле tx целиком, поэтому здесь глубокое слияние

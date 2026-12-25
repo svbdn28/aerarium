@@ -111,12 +111,14 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 </div></section>
 
 <style>
-#reg{padding-block:34px 0}#reg h2{display:flex;justify-content:space-between;gap:12px}#reg h2 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}#regs{margin-top:6px}#regs .op .c{white-space:normal}.op .up{color:var(--out)}
+#reg{padding-block:34px 0}#reg h2{display:flex;justify-content:space-between;gap:12px}#reg h2 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}#regs{margin-top:6px}#b-ar,#g-no{display:inline-flex;align-items:center;gap:8px}#b-ar{margin-top:14px;font-size:14px}#ar-n{color:var(--soft)}#ar-n:empty{display:none}#ar .bl{grid-template-columns:minmax(0,1fr) auto auto;gap:14px;min-height:54px}#ar .bl .note{display:block}#ar .bl:last-child{border:0}#regs .op .c{white-space:normal;color:var(--soft)}#regs .op .hot{color:var(--out)}#regs .ch{display:block}@media(max-width:700px){#regs .op .s{max-width:42vw;align-self:start}}
+/* оплачено в этом месяце: строка гаснет, но читается */
+#regs .pd>span,#regs .pd strong{color:var(--mute)}#regs .pd .d{opacity:.45}#regs .pd .c svg{margin-right:5px;vertical-align:-1px}
 </style>
 </div>
 <div class="pane" id="pn-reg" hidden>
-<section id="upb" class="band"><div class="in"><h2>Next 30 days<span id="up-s"></span></h2><div id="up"></div><button type="button" class="row sf" id="up-safe"><span class="cap">Safe to spend</span><b id="up-v"></b><span class="note" id="up-n"></span></button></div></section>
-<section id="reg" class="band" hidden><div class="in"><h2>Regular payments<span id="reg-s"></span></h2><div id="regs"></div><button type="button" class="btn txt" id="reg-h" style="padding-left:0" hidden>Show hidden</button></div></section>
+<section id="upb" class="band"><div class="in"><h2>Next 30 days<span id="up-s"></span></h2><div id="up"></div></div></section>
+<section id="reg" class="band" hidden><div class="in"><h2>Regular payments<span id="reg-s"></span></h2><div id="regs"></div><button type="button" class="btn" id="b-ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM3 4.5h18v4H3zM10 12.5h4"/></svg><span>Archive</span><span id="ar-n"></span></button></div></section>
 
 <style>
 #ops{padding-block:36px 44px}.nt{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft);margin-left:8px}#find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:8px;margin:12px 0 4px}
@@ -224,7 +226,6 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 /* платежи */
 #upb{padding-top:clamp(22px,3.4vw,40px)}#upb h2,#sv .sh{display:flex;justify-content:space-between;align-items:center;gap:12px}#upb h2 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}
 .up{display:grid;grid-template-columns:110px auto minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair)}.up .d{color:var(--soft);font-size:14px}.up .late{color:var(--out)}
-.sf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;width:100%;margin-top:16px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:none;text-align:left}.sf:hover{background:var(--up)}.sf b{font-size:22px;font-weight:300}
 /* вопрос Claude */
 .ai{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding-inline:12px 14px}.ai+.nw{margin-left:8px}@media(max-width:700px){.ai{padding-inline:10px}.ai span{display:none}}
 #cl{width:min(620px,calc(100vw - 20px))}#cl .dh{display:flex;align-items:center;justify-content:space-between;margin:-6px -10px 12px 0}#cl-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -335,7 +336,10 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
  <div class="acts"><button class="btn" id="l-add">Add bill</button><button class="btn go" type="button" data-x>Done</button></div></form></dialog>
 
 <dialog id="rg" aria-labelledby="g-h"><div class="dh"><h2><span id="g-h"></span><span id="g-v"></span></h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" id="g-n" style="margin-top:4px"></p><div id="g-l" style="margin-top:12px"></div>
- <div class="acts"><button class="btn txt" type="button" id="g-no">Not a regular payment</button><button class="btn" type="button" id="g-ed" hidden>Edit</button></div></dialog>
+ <div class="acts"><button class="btn" type="button" id="g-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM3 4.5h18v4H3zM10 12.5h4"/></svg><span>Move to archive</span></button><button class="btn" type="button" id="g-ed" hidden>Edit</button></div></dialog>
+
+<dialog id="ar" aria-labelledby="ar-h"><div class="dh"><h2 id="ar-h">Archive</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" style="margin-top:4px">Archived payments are left out of the upcoming ones and of safe to spend.</p>
+ <div id="ar-l" style="margin-top:12px"></div></dialog>
 
 <dialog id="ad" aria-labelledby="ad-h"><div id="ad-hd"><h2 id="ad-h">Add</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <form id="f"><button type="button" class="btn cam" id="b-cam" aria-label="Photo of a receipt" title="Photo of a receipt" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="cam" accept="image/jpeg,image/png,image/webp" hidden><input id="q" autocomplete="off" enterkeyhint="done" placeholder="coffee 89" aria-label="New transaction: what and how much"><button class="btn go" disabled id="b-add">Add</button></form>
@@ -396,7 +400,7 @@ let LANG = LANGS.includes(LANG0) ? LANG0 : 'en';
 const RU = L10N.ru = {
   'My finances': 'Мои финансы', 'Import': 'Импорт', 'Settings': 'Настройки', 'Language': 'Язык', 'Total balance': 'Общий баланс', 'Total balance, incomplete': 'Общий баланс, неполный', 'Safe to spend': 'Можно тратить',
   'Loading…': 'Загрузка…', 'Income and spending by month': 'Доходы и траты по месяцам', 'Spending': 'Траты', 'Income': 'Доходы',
-  'The small tick marks a typical month.': 'Маленькая отметка — обычный месяц.', 'Top merchants': 'Топ продавцов', 'Regular payments': 'Регулярные платежи', 'Show hidden': 'Показать скрытые', 'Transactions': 'Операции',
+  'The small tick marks a typical month.': 'Маленькая отметка — обычный месяц.', 'Top merchants': 'Топ продавцов', 'Regular payments': 'Регулярные платежи', 'Transactions': 'Операции',
   'Search all months': 'Поиск по всем месяцам', 'Search transactions in all months': 'Поиск операций за все месяцы', 'Filter': 'Фильтр', 'Export all as CSV': 'Выгрузить всё в CSV', 'coffee 89': 'кофе 89',
   'New transaction: what and how much': 'Новая операция: что и сколько', 'Add': 'Добавить', 'Currency': 'Валюта', 'at': 'по курсу', 'Exchange rate to koruna': 'Курс к кроне', 'Type': 'Тип', 'Category': 'Категория', 'Date': 'Дата',
   'This was before I counted the cash': 'Это было до пересчёта наличных', 'Log cash here: coffee 89, lunch 12 eur, +$50 tips. Cards come with the statement.': 'Наличные записывай здесь: кофе 89, обед 12 евро, +$50 чаевые. Карты придут с выпиской.',
@@ -408,7 +412,7 @@ const RU = L10N.ru = {
   'What you can spend a day if no new money comes in.': 'Сколько можно тратить в день, если новых денег не будет.', 'Accounts and cash in Kč': 'Счета и наличные в кронах', 'Count foreign cash too': 'Учитывать и валюту',
   'Cushion I never touch': 'Запас, который не трогаю', 'Cushion in koruna': 'Запас в кронах', 'Bills due': 'К оплате', 'Make it last': 'Растянуть на', 'Period': 'Срок', '14 days': '14 дней', '30 days': '30 дней', '60 days': '60 дней',
   'to month end': 'до конца месяца', 'A day': 'В день', 'Bills I add myself': 'Мои обязательные платежи', 'Name': 'Название', 'Rent': 'Аренда', 'Amount, Kč': 'Сумма, Kč', 'Due by day': 'Оплатить до',
-  'Last payment, if it ends': 'Последний платёж, если закончится', 'Add bill': 'Добавить платёж', 'Done': 'Готово', 'Not a regular payment': 'Это не регулярный платёж', 'Paid to': 'Кому плачу', 'Received from': 'От кого получаю',
+  'Last payment, if it ends': 'Последний платёж, если закончится', 'Add bill': 'Добавить платёж', 'Done': 'Готово', 'Paid to': 'Кому плачу', 'Received from': 'От кого получаю',
   'Categories': 'Категории', 'Search by name or bank text': 'Поиск по имени или тексту банка', 'Search counterparties': 'Поиск контрагентов',
   'Groceries': 'Продукты', 'Eating out': 'Кафе и рестораны', 'Health': 'Здоровье', 'Transport': 'Транспорт', 'Online shopping': 'Онлайн-покупки', 'Clothes': 'Одежда', 'Home': 'Дом', 'Entertainment': 'Развлечения',
   'Phone & internet': 'Связь и интернет', 'Education': 'Образование', 'Other': 'Другое', 'Other income': 'Другие доходы',
@@ -426,7 +430,7 @@ const RU = L10N.ru = {
   '{0}: {1} went out without a record between {2}.': '{0}: {1} ушло без записи между {2}.', '{0}: {1} came in without a record between {2}.': '{0}: {1} пришло без записи между {2}.',
   ' Add what you remember below, or close the rest in one go.': ' Добавь ниже, что помнишь, или закрой остаток одной записью.', 'Record {0} as Other': 'Записать {0} как «Другое»', 'Record {0} as income': 'Записать {0} как доход',
   'Not seen since {0}': 'Не было с {0}', 'Up from {0} on {1}': 'Было {0}, выросло {1}', 'Down from {0} on {1}': 'Было {0}, снизилось {1}', 'Stopped?': 'Прекратился?', 'next {0}': 'следующий {0}', '{0} a month': '{0} в месяц',
-  'Paid {0}': 'Оплачено {0}', 'Due by {0}': 'Оплатить до {0}', 'Overdue since {0}': 'Просрочено с {0}', 'Needs {0} first': 'Сначала нужен остаток: {0}', ' and ': ' и ', 'Short by {0} for {1}': 'Не хватает {0} на {1}', 'a day for {0}': 'в день на {0}',
+  'Paid {0}': 'Оплачено {0}', 'Not paid yet': 'Ещё не оплачено', 'Not in statements yet': 'В выписках пока нет', 'expected {0}': 'ожидался {0}', 'Due by {0}': 'Оплатить до {0}', 'Overdue since {0}': 'Просрочено с {0}', 'Needs {0} first': 'Сначала нужен остаток: {0}', ' and ': ' и ', 'Short by {0} for {1}': 'Не хватает {0} на {1}', 'a day for {0}': 'в день на {0}',
   ', rent not included yet': ', без аренды', 'None in this period.': 'В этот срок ничего.', 'due by the {0}': 'до {0} числа', ', until {0}': ', по {0}', 'Remove {0}': 'Удалить {0}', 'None yet. Rent is worth adding.': 'Пока нет. Стоит добавить аренду.',
   'In the wallet now, {0}': 'Сейчас в кошельке, {0}', 'Available balance now, Kč': 'Доступный остаток сейчас, Kč',
   'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.': 'Пересчитай и введи сумму. Если нет — поставь 0. Дальше приложение само прибавляет и вычитает то, что ты записываешь, и при следующем пересчёте покажет, чего не хватает.',
@@ -436,8 +440,8 @@ const RU = L10N.ru = {
   'Unlogged cash': 'Неучтённые наличные', 'Unlogged cash income': 'Неучтённый доход наличными', 'Recorded {0}': 'Записано {0}', 'Added {0}': 'Добавлено: {0}',
   'Czech koruna': 'Чешская крона', 'Euro': 'Евро', 'US dollar': 'Доллар США', 'British pound': 'Фунт стерлингов', 'Polish złoty': 'Польский злотый', 'Ukrainian hryvnia': 'Украинская гривна', 'Swiss franc': 'Швейцарский франк', 'Hungarian forint': 'Венгерский форинт',
   'Currency exchange': 'Обмен валюты', 'Exchanged {0} for {1}': 'Обменял {0} на {1}', 'Added {0}, {1} a month': 'Добавлено: {0}, {1} в месяц', 'Bill removed': 'Платёж удалён',
-  'Expected around {0}, not seen since {1}. If you cancelled it, hide it below.': 'Ожидался около {0}, не было с {1}. Если отменил — скрой его ниже.', 'Next one around {0}. {1} over the last 12 months.': 'Следующий около {0}. {1} за последние 12 месяцев.',
-  'refunded': 'возвращён', 'Hidden {0}': 'Скрыто: {0}', 'Showing all regular payments': 'Показаны все регулярные платежи', 'Added {0}, {1}': 'Добавлено: {0}, {1}',
+  'Expected around {0}, not seen since {1}. If you cancelled it, move it to the archive.': 'Ожидался около {0}, не было с {1}. Если подписка отменена, убери платёж в архив.', 'Next one around {0}. {1} over the last 12 months.': 'Следующий около {0}. {1} за последние 12 месяцев.',
+  'refunded': 'возвращён', 'Archive': 'Архив', 'Move to archive': 'В архив', 'Archived {0}': 'В архиве: {0}', 'Restored {0}': 'Возвращено: {0}', 'Restore': 'Вернуть', 'last on {0}': 'последний раз {0}', 'added by you': 'добавлен вручную', 'Empty for now. Open a payment and move it here.': 'Пока пусто. Открой платёж и нажми «В архив».', 'Archived payments are left out of the upcoming ones and of safe to spend.': 'Платежи из архива не попадают в ближайшие и не уменьшают «Можно тратить».', 'Added {0}, {1}': 'Добавлено: {0}, {1}',
   '{0}, cash.': '{0}, наличные.', '{0}, {1}, bank text: {2}.': '{0}, {1}, текст банка: {2}.', 'Category set by you.': 'Категорию выбрал ты.', 'Category from your rule.': 'Категория по твоему правилу.', 'Category set automatically.': 'Категория определена автоматически.',
   'Category from the rule for this amount.': 'Категория по правилу для этой суммы.', ' Refund for {0}.': ' Возврат за {0}.', ' Refunded later.': ' Позже вернули.', 'Amount in {0}': 'Сумма в {0}', 'Every “{0}” transaction ({1} now) and future ones': 'Все операции «{0}» (сейчас {1}) и будущие',
   'Now shown as “{0}”': 'Теперь показывается как «{0}»', '“{0}” is now always {1}': '«{0}» теперь всегда {1}', 'Saved': 'Сохранено', 'Back to the automatic category': 'Категория снова автоматическая', 'Deleted {0}, {1}': 'Удалено: {0}, {1}',
@@ -501,7 +505,7 @@ function relang() {
   $('p-k').innerHTML = op('exp', tr('Expense#k')) + op('inc', tr('Income#k')) + op('out', tr('Lent / paid back')) + op('got', tr('Borrowed / got back'));
 }
 
-let CUR = null, ROW = [], FULL = [], LIVE = [], TOTAL = 0, hist = [], goals = [], SAMPLE = null, counts = [], plan = {}, bals = [], regs = [], db = null, downloads = null, all = [], byM = {}, cardTo = {}, ready = 0, R = { rules: [], inc: [], people: [] }, shops = new Map(), names = null, EXP = {}, INC = {};
+let CUR = null, ROW = [], FULL = [], LIVE = [], TOTAL = 0, hist = [], goals = [], SAMPLE = null, counts = [], plan = {}, bals = [], regs = [], arch = [], db = null, downloads = null, all = [], byM = {}, cardTo = {}, ready = 0, R = { rules: [], inc: [], people: [] }, shops = new Map(), names = null, EXP = {}, INC = {};
 const raw = { bank: {}, manual: {}, edits: {}, settings: {}, counts: {} };
 let V0 = 'all'; try { V0 = ['exp', 'inc'].includes(localStorage.getItem('view')) ? localStorage.getItem('view') : 'all'; } catch {}
 const st = { m: '', f: '', t: V0 === 'all' ? '' : V0, mf: '', fk: 'c', more: 0, s: '', q: '', v: V0, tab: 'home', day: '' };
@@ -680,10 +684,11 @@ function filters() {
 let tmr, undo;
 function toast(text, back) { clearTimeout(tmr); undo = back; $('toast').firstElementChild.textContent = text; $('toast').lastElementChild.hidden = !back; (document.querySelector('dialog[open]') || document.body).append($('toast')); $('toast').hidden = false; tmr = setTimeout(() => $('toast').hidden = true, 7000); }
 $('toast').lastElementChild.onclick = async () => { $('toast').hidden = true; if (undo) await save(undo); };
+const failed = e => { toast(tr(e?.code === 'quota_exceeded' ? 'The database is full, nothing was saved.' : 'Could not save. Try again.')); return false; };
 let queue = Promise.resolve();
 function save(fn) {
   if (!db) { toast(tr('The database is not available, nothing was saved.')); return Promise.resolve(false); }
-  return queue = queue.then(fn).then(() => true, e => { toast(tr(e?.code === 'quota_exceeded' ? 'The database is full, nothing was saved.' : 'Could not save. Try again.')); return false; });
+  return queue = queue.then(fn).then(() => true, failed);
 }
 // документ настроек: прочитать свежий, поменять, записать; вернуть функцию отмены
 async function tweak(id, fn) {
@@ -716,7 +721,9 @@ async function remember(cu) { if (!curs().includes(cu)) await tweak('plan', d =>
 const banks = () => plan.banks || Object.keys(Money.BANKS).filter(id => cardTo[Money.BANKS[id][0]] || counts.some(c => c.acc === id));
 // цвет счёта: готовая пастельная палитра, без выбора — серый
 const ACOL = [['', 'Grey'], ['#e3a6a1', 'Coral'], ['#dba27c', 'Apricot'], ['#dcc07e', 'Sand'], ['#b7cd8e', 'Lime'], ['#9ccfa4', 'Green'], ['#7dc0ac', 'Teal'], ['#85b7d6', 'Sky'], ['#959cdb', 'Periwinkle'], ['#b3a0d8', 'Lavender'], ['#cf9dbd', 'Pink']];
-const accCol = id => hex(plan.colors?.[id], '');
+// colNow — только что выбранный цвет, пока он не записан: снимок базы с прежним цветом его не перебьёт
+const colNow = {}, accCol = id => hex(colNow[id] ?? plan.colors?.[id], '');
+const acSt = id => accCol(id) ? ` style="--ac:${accCol(id)}"` : '';
 const accName = id => Money.BANKS[id]?.[1] || tr('Cash, {0}', Money.CUR[id.slice(5)]?.[0] || id.slice(5));
 
 function money() {
@@ -727,18 +734,25 @@ function money() {
   $('tot').textContent = on.length ? kc(total) : '—'; TOTAL = total;
   $('tnote').textContent = off.length ? `${tr(on.length ? 'Not counted yet' : 'Nothing counted yet')}: ${off.map(b => accName(b.acc)).join(' · ')}${tr('. Click an account and type what is there now.')}` : '';
   $('t-l').textContent = off.some(b => !b.acc.startsWith('cash:') || b.acc === 'cash:CZK') && on.length ? tr('Total balance, incomplete') : tr('Total balance');
-  $('banks').innerHTML = bals.map(b => `<button type="button" data-a="${esc(b.acc)}">${dot(accCol(b.acc) || 'var(--mid)')}${esc(accName(b.acc))}</button>`).join('');
-  $('accs').innerHTML = bals.map(b => { const c = cu(b.acc), fr = c !== 'CZK', r = rateOf(c), col = accCol(b.acc); return `<button type="button" class="ac${b.set ? '' : ' no'}" data-a="${esc(b.acc)}"${col ? ` style="--ac:${col}"` : ''}><span class="l">${esc(accName(b.acc))}</span><b>${b.set ? (fr ? cash(b.v, c) : kc(b.v)) : tr('Set amount')}</b>${fr ? (b.set && r ? `<span class="u">= ${kc(b.v * r)}</span>` : '') + `<span class="u">${r ? `${cash(1, c)} = ${r.toFixed(2)} Kč` : tr('no rate yet')}</span>` : b.set ? `<span class="u">${tr(b.at.auto ? 'statement, {0}' : !b.acc.startsWith('cash') ? 'set {0}' : 'counted {0}', human(b.at.d))}</span>` : ''}</button>`; }).join('')
+  $('banks').innerHTML = bals.map(b => `<button type="button" data-a="${esc(b.acc)}"${acSt(b.acc)}>${dot('var(--ac,var(--mid))')}${esc(accName(b.acc))}</button>`).join('');
+  $('accs').innerHTML = bals.map(b => { const c = cu(b.acc), fr = c !== 'CZK', r = rateOf(c); return `<button type="button" class="ac${b.set ? '' : ' no'}" data-a="${esc(b.acc)}"${acSt(b.acc)}><span class="l">${esc(accName(b.acc))}</span><b>${b.set ? (fr ? cash(b.v, c) : kc(b.v)) : tr('Set amount')}</b>${fr ? (b.set && r ? `<span class="u">= ${kc(b.v * r)}</span>` : '') + `<span class="u">${r ? `${cash(1, c)} = ${r.toFixed(2)} Kč` : tr('no rate yet')}</span>` : b.set ? `<span class="u">${tr(b.at.auto ? 'statement, {0}' : !b.acc.startsWith('cash') ? 'set {0}' : 'counted {0}', human(b.at.d))}</span>` : ''}</button>`; }).join('')
     + `<button type="button" class="ac add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${tr('Add account')}</button>`;
   $('gaps').innerHTML = bals.filter(b => Math.abs(b.gap) >= 1).map(b => `<div class="gap" data-a="${esc(b.acc)}"><span>${esc(tr(b.gap < 0 ? '{0}: {1} went out without a record between {2}.' : '{0}: {1} came in without a record between {2}.', accName(b.acc), cash(Math.abs(b.gap), cu(b.acc)), b.from.d === b.at.d ? tr('your two counts on {0}', human(b.at.d)) : tr('{0} and {1}', human(b.from.d), human(b.at.d))) + tr(' Add what you remember below, or close the rest in one go.'))}</span><button type="button" class="btn">${tr(b.gap < 0 ? 'Record {0} as Other' : 'Record {0} as income', cash(Math.abs(b.gap), cu(b.acc)))}</button></div>`).join('');
   // регулярные платежи
-  const hide = new Set(plan.hide || []), found = Money.recurring(all, T, cardTo), own = (plan.bills || []).map(b => { const c = EXP[b.c] ? b.c : /rent|аренд|квартир/i.test(b.n) ? 'Rent' : 'Other', x = { ...b, n: tr(b.n), v: b.a, own: 1, c }; return { ...x, ...Money.bill(x, all, T) }; });
+  const hide = new Set(plan.hide || []), found = Money.recurring(all, T, cardTo), mine = (plan.bills || []).map(b => { const c = EXP[b.c] ? b.c : /rent|аренд|квартир/i.test(b.n) ? 'Rent' : 'Other', x = { ...b, key: 'bill:' + b.id, n: tr(b.n), v: b.a, own: 1, c }; return { ...x, ...Money.bill(x, all, T) }; }), own = mine.filter(b => !hide.has(b.key));
   // свой платёж той же категории заменяет найденный автоматически (аренда Насте — это и есть аренда)
-  regs = [...own, ...found.filter(x => !hide.has(x.key) && !own.some(b => b.c === x.c && b.c !== 'Other'))];
+  // сверху то, что ещё предстоит, ниже оплаченное в этом месяце, в конце прекратившееся
+  const paid = x => x.own ? x.paid : !x.off && x.last.slice(0, 7) === T.slice(0, 7) ? x.last : '', rank = x => x.off ? 2 : paid(x) ? 1 : 0;
+  regs = [...own, ...found.filter(x => !hide.has(x.key) && !own.some(b => b.c === x.c && b.c !== 'Other'))].sort((a, b) => rank(a) - rank(b));
+  // архив: платёж мог больше не находиться в операциях — тогда имя и сумма берутся из ключа
+  const by = new Map([...mine, ...found].map(x => [x.key, x])); arch = [...hide].map(k => by.get(k) || (k.startsWith('bill:') ? null : { key: k, n: k.split('|')[0], v: +k.split('|')[1] || 0 })).filter(Boolean);
+  $('ar-n').textContent = arch.length || ''; if ($('ar').open) drawArch();
   const live = regs.filter(x => !x.off && !(x.until && x.until < T));
-  const row = (x, i) => { const hot = x.own ? x.late : !x.off && x.chg && x.v > x.chg.from, st = x.own ? (x.paid ? tr('Paid {0}', human(x.paid)) : tr(x.late ? 'Overdue since {0}' : 'Due by {0}', human(x.due))) : x.off ? tr('Not seen since {0}', human(x.last)) : x.chg ? tr(x.v > x.chg.from ? 'Up from {0} on {1}' : 'Down from {0} on {1}', kc(x.chg.from), human(x.chg.since)) : EXP[x.c]?.n || '', nx = x.own ? (x.paid ? x.due : '') : x.next;
-    return `<button type="button" class="op" data-i="${i}">${dot(EXP[x.c]?.c || EXP.Other.c)}<span>${esc(x.n)}</span><span class="c${hot ? ' up' : ''}" style="${hot || x.chg && !x.off ? '' : 'color:var(--soft)'}">${esc(st)}</span><span class="s">${x.off ? tr('Stopped?') : nx ? tr('next {0}', human(nx)) : ''}</span><strong class="${x.off ? 'off' : ''}">${kc(x.v)}</strong></button>`; };
-  $('regs').innerHTML = regs.map(row).join(''); $('reg').hidden = !regs.length && !hide.size; $('reg-s').textContent = live.length ? tr('{0} a month', kc(live.reduce((s, x) => s + x.v, 0))) : ''; $('reg-h').hidden = !hide.size;
+  const row = (x, i) => { const pd = paid(x), wait = !x.own && !x.off && !pd && x.next < T, up = x.chg && x.v > x.chg.from, nx = x.own ? (pd ? x.due : '') : x.next;
+    const st = pd ? tr('Paid {0}', human(pd)) : x.own ? tr(x.late ? 'Overdue since {0}' : 'Due by {0}', human(x.due)) : x.off ? tr('Not seen since {0}', human(x.last)) : tr(wait ? 'Not in statements yet' : 'Not paid yet');
+    const chg = !x.own && !x.off && x.chg ? `<span class="ch${up ? ' hot' : ''}">${esc(tr(up ? 'Up from {0} on {1}' : 'Down from {0} on {1}', kc(x.chg.from), human(x.chg.since)))}</span>` : '';
+    return `<button type="button" class="op${pd ? ' pd' : ''}" data-i="${i}">${dot(EXP[x.c]?.c || EXP.Other.c)}<span>${esc(x.n)}</span><span class="c${x.own && x.late ? ' hot' : ''}">${pd ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5l2.7 2.7L10 3.5"/></svg>' : ''}${esc(st)}${chg}</span><span class="s">${x.off ? tr('Stopped?') : nx ? tr(wait ? 'expected {0}' : 'next {0}', human(nx)) : ''}</span><strong class="${x.off ? 'off' : ''}">${kc(x.v)}</strong></button>`; };
+  $('regs').innerHTML = regs.map(row).join(''); $('reg').hidden = !regs.length && !arch.length; $('reg-s').textContent = live.length ? tr('{0} a month', kc(live.reduce((s, x) => s + x.v, 0))) : '';
   // сколько можно тратить
   const base = ids.filter(id => cu(id) === 'CZK'), miss = base.filter(id => !bals.find(b => b.acc === id)?.set), N = plan.days === 'm' ? +Money.inMonth(T.slice(0, 7), 31).slice(8) - +T.slice(8) + 1 : +plan.days || 30;
   const have = on.filter(b => base.includes(b.acc) || plan.fx).reduce((s, b) => s + b.v * rateOf(cu(b.acc)), 0), due = live.flatMap(x => (x.own ? Money.billDues(x, x, T, N) : Money.dues(x, T, N)).map(d => ({ d, n: x.n, v: x.v }))).sort((a, b) => a.d < b.d ? -1 : 1), bills = due.reduce((s, x) => s + x.v, 0), free = have - (plan.reserve || 0) - bills, per = free / N;
@@ -746,25 +760,35 @@ function money() {
   $('s-v').textContent = miss.length ? '—' : kc(Math.max(0, per)); $('s-v').className = !miss.length && per <= 0 ? 'exp' : '';
   $('s-n').textContent = miss.length ? tr('Needs {0} first', miss.map(accName).join(', ').replace(/, ([^,]*)$/, tr(' and ') + '$1')) : per <= 0 ? tr('Short by {0} for {1}', kc(-free), days(N)) : tr('a day for {0}', days(N)) + (rent ? '' : tr(', rent not included yet'));
   $('l-m').textContent = kc(have); $('l-b').textContent = '−' + kc(bills); $('l-bl').textContent = due.map(x => `${x.n} ${kc(x.v)}, ${human(x.d)}`).join(' · ') || tr('None in this period.'); $('l-v').textContent = miss.length ? '—' : kc(Math.max(0, per)); $('l-fx').checked = !!plan.fx; $('l-n').value = String(plan.days || 30); if (document.activeElement !== $('l-r')) $('l-r').value = plan.reserve || '';
-  $('l-l').innerHTML = (plan.bills || []).map(b => `<div class="bl"><span>${esc(tr(b.n))} <span class="note">${tr('due by the {0}', LANG !== 'en' ? b.day : b.day + (b.day % 10 === 1 && b.day !== 11 ? 'st' : b.day % 10 === 2 && b.day !== 12 ? 'nd' : b.day % 10 === 3 && b.day !== 13 ? 'rd' : 'th'))}${b.until ? tr(', until {0}', human(b.until) + ' ' + b.until.slice(0, 4)) : ''}</span></span><span>${kc(b.a)}</span><button type="button" class="ic" data-b="${esc(b.id)}" aria-label="${esc(tr('Remove {0}', b.n))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>`).join('') || `<p class="note">${tr('None yet. Rent is worth adding.')}</p>`;
-  LIVE = live; $('up-v').textContent = $('s-v').textContent; $('up-n').textContent = $('s-n').textContent; drawHist();
+  $('l-l').innerHTML = (plan.bills || []).filter(b => !hide.has('bill:' + b.id)).map(b => `<div class="bl"><span>${esc(tr(b.n))} <span class="note">${tr('due by the {0}', LANG !== 'en' ? b.day : b.day + (b.day % 10 === 1 && b.day !== 11 ? 'st' : b.day % 10 === 2 && b.day !== 12 ? 'nd' : b.day % 10 === 3 && b.day !== 13 ? 'rd' : 'th'))}${b.until ? tr(', until {0}', human(b.until) + ' ' + b.until.slice(0, 4)) : ''}</span></span><span>${kc(b.a)}</span><button type="button" class="ic" data-b="${esc(b.id)}" aria-label="${esc(tr('Remove {0}', b.n))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>`).join('') || `<p class="note">${tr('None yet. Rent is worth adding.')}</p>`;
+  LIVE = live; drawHist();
 }
 for (const b of document.querySelectorAll('[data-x][type=button]')) if (b.closest('dialog') && !b.closest('#s-body')) b.addEventListener('click', () => b.closest('dialog').close());
 // клик по затемнённому фону закрывает окно; нажатие внутри и отпускание снаружи — нет
 for (const d of document.querySelectorAll('dialog')) { let down = false; const out = e => { if (e.target !== d) return false; const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
   d.addEventListener('pointerdown', e => { down = out(e); }); d.addEventListener('click', e => { if (down && out(e)) d.close(); down = false; }); }
 // карточка счёта или кошелька: остаток, цвет, удаление
-let cnt = '', ccol = '';
-const paintCol = () => { $('c-c').innerHTML = ACOL.map(([v, n]) => `<button type="button" role="radio" data-c="${v}" aria-checked="${v === ccol}" aria-label="${esc(tr(n + '#c'))}" title="${esc(tr(n + '#c'))}"${v ? ` style="--c:${v}"` : ''}></button>`).join(''); };
+let cnt = '';
+const paintCol = () => {
+  const col = accCol(cnt); for (const b of $('c-c').children) b.setAttribute('aria-checked', b.dataset.c === col);
+  for (const b of document.querySelectorAll('#accs [data-a], #banks [data-a]')) if (b.dataset.a === cnt) col ? b.style.setProperty('--ac', col) : b.style.removeProperty('--ac');
+};
 function openAcc(id) {
-  cnt = id; ccol = accCol(id); paintCol(); const x = bals.find(y => y.acc === cnt) || Money.balance(cnt, all, counts), c = cnt.startsWith('cash:') ? cnt.slice(5) : '';
+  cnt = id; $('c-c').innerHTML = ACOL.map(([v, n]) => `<button type="button" role="radio" data-c="${v}" aria-label="${esc(tr(n + '#c'))}" title="${esc(tr(n + '#c'))}"${v ? ` style="--c:${v}"` : ''}></button>`).join(''); paintCol(); const x = bals.find(y => y.acc === cnt) || Money.balance(cnt, all, counts), c = cnt.startsWith('cash:') ? cnt.slice(5) : '';
   $('c-h').textContent = accName(cnt); $('c-l').textContent = c ? tr('In the wallet now, {0}', Money.CUR[c]?.[0]) : tr('Available balance now, Kč');
   $('c-n').textContent = tr(c ? 'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.' : Money.BANKS[cnt]?.[2] ? '{0} statements carry the balance, so each import updates this on its own.' : 'Česká spořitelna statements carry no balance. Type it once as your bank app shows it, and later imports move it along.', Money.BANKS[cnt]?.[1]);
-  $('c-v').value = ''; $('c-v').placeholder = x.set ? String(x.v) : '0'; $('c-d').textContent = x.set ? tr('By the records: {0}', c ? cash(x.v, c) : kc(x.v)) : ''; $('cn').showModal(); $('c-v').focus();
+  $('c-v').value = ''; $('c-v').placeholder = x.set ? String(x.v) : '0'; $('c-d').textContent = x.set ? tr('By the records: {0}', c ? cash(x.v, c) : kc(x.v)) : ''; $('cn').showModal();
+  // на телефоне клавиатура закрыла бы палитру: там поле открываем сразу, только если остатка ещё нет
+  if (!x.set || matchMedia('(hover:hover)').matches) $('c-v').focus();
 }
 $('accs').onclick = e => { const b = e.target.closest('.ac'); if (b) b.dataset.a ? openAcc(b.dataset.a) : openNew(); };
 $('banks').onclick = e => { const b = e.target.closest('button'); if (b) openAcc(b.dataset.a); };
-$('c-c').onclick = e => { const b = e.target.closest('button'); if (!b) return; ccol = b.dataset.c; paintCol(); $('c-c').querySelector('[aria-checked=true]').focus(); };
+// цвет меняется по нажатию, без «Сохранить»: сначала на экране, потом в базе. Пишется одно поле слиянием, поэтому не нужно ни читать документ, ни ждать очередь save
+$('c-c').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return; const id = cnt, col = b.dataset.c; if (col === accCol(id)) return; colNow[id] = col; paintCol(); let ok = 1;
+  try { await db.doc('settings/plan').update({ colors: { [id]: col } }); } catch (x) { ok = failed(x); }
+  if (colNow[id] === col) delete colNow[id]; if (!ok) { money(); paintCol(); }
+};
 $('c-del').onclick = () => {
   const id = cnt; $('cn').close();
   setPlan(d => id.startsWith('cash:') ? { curs: (d.curs || CUR0).filter(c => 'cash:' + c !== id) } : { banks: banks().filter(x => x !== id) }, tr('Removed {0}', accName(id)));
@@ -779,20 +803,15 @@ function openNew() {
   $('na').showModal(); $('na').scrollTop = 0;
 }
 $('b-na').onclick = openNew;
-$('na-l').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.a; $('na').close();
-  if (await save(() => tweak('plan', d => ({ ...d, ...(id.startsWith('cash:') ? addCur(id.slice(5))(d) : { banks: Object.keys(Money.BANKS).filter(x => x === id || banks().includes(x)) }) })))) openAcc(id);
+$('na-l').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.a; $('na').close(); openAcc(id);
+  save(() => tweak('plan', d => ({ ...d, ...(id.startsWith('cash:') ? addCur(id.slice(5))(d) : { banks: Object.keys(Money.BANKS).filter(x => x === id || banks().includes(x)) }) })));
 };
 $('c-v').oninput = () => { const x = bals.find(y => y.acc === cnt), v = Core.num($('c-v').value), c = cnt.startsWith('cash:') ? cnt.slice(5) : 'CZK'; if (!x?.set) return; const d = Math.round((v - x.v) * 100) / 100; $('c-d').textContent = tr('By the records: {0}', cash(x.v, c)) + (isFinite(d) ? d ? tr(d < 0 ? '. {0} less than recorded.' : '. {0} more than recorded.', cash(Math.abs(d), c)) : tr('. It matches.') : ''); };
 $('c-f').onsubmit = async e => {
-  e.preventDefault(); const v = Core.num($('c-v').value), acc = cnt, col = ccol, has = isFinite(v), paint = col !== accCol(acc), B = [];
-  // пустая сумма — остаток не трогаем: можно поменять только цвет
-  if (!has && ($('c-v').value.trim() || !paint && !bals.find(b => b.acc === acc)?.set)) { $('c-v').focus(); return; }
-  $('cn').close(); if (!has && !paint) return;
-  if (await save(async () => {
-    if (paint) B.push(await tweak('plan', d => { const c = { ...d.colors }; if (col) c[acc] = col; else delete c[acc]; return { ...d, colors: c }; }));
-    if (has) { const ref = db.collection('counts').doc(); await ref.set({ acc, v, d: today(), at: new Date().toISOString() }); if (acc.startsWith('cash:')) await remember(acc.slice(5)); B.push(() => ref.delete()); }
-  })) toast(has ? `${accName(acc)}: ${acc.startsWith('cash:') ? cash(v, acc.slice(5)) : kc(v)}` : tr('Saved'), revert(B));
+  e.preventDefault(); const v = Core.num($('c-v').value), acc = cnt; if (!isFinite(v)) { $('c-v').value.trim() ? $('c-v').focus() : $('cn').close(); return; } // пусто — остаток не трогаем
+  $('cn').close(); const ref = db?.collection('counts').doc();
+  if (await save(async () => { await ref.set({ acc, v, d: today(), at: new Date().toISOString() }); if (acc.startsWith('cash:')) await remember(acc.slice(5)); })) toast(`${accName(acc)}: ${acc.startsWith('cash:') ? cash(v, acc.slice(5)) : kc(v)}`, () => ref.delete());
 };
 $('gaps').onclick = async e => {
   const g = e.target.closest('button')?.closest('.gap'); if (!g) return; const b = bals.find(x => x.acc === g.dataset.a), c = b.acc.slice(5), r = rateOf(c), t = { d: b.at.d, a: Math.round(b.gap * r * 100) / 100, n: tr(b.gap < 0 ? 'Unlogged cash' : 'Unlogged cash income'), k: b.gap < 0 ? 'exp' : 'inc', c: b.gap < 0 ? 'Other' : REST, at: just(b.at.at), fix: 1 };
@@ -814,17 +833,22 @@ $('l-fx').onchange = e => setPlan({ fx: e.target.checked }); $('l-n').onchange =
 $('l-f').onsubmit = e => { e.preventDefault(); const n = $('l-fn').value.trim(), a = Core.num($('l-fa').value), day = Math.round(Core.num($('l-fd').value || '1')), until = $('l-fu').value; if (!n) return $('l-fn').focus(); if (!(a > 0)) return $('l-fa').focus(); if (!(day >= 1 && day <= 31)) return $('l-fd').focus(); $('l-f').reset(); setPlan(d => ({ bills: [...(d.bills || []), { id: Date.now().toString(36), n, a, day, ...(/rent|аренд|квартир|nájem/i.test(n) ? { c: 'Rent' } : {}), ...(until ? { until } : {}) }] }), tr('Added {0}, {1} a month', n, kc(a))); };
 $('l-l').onclick = e => { const b = e.target.closest('[data-b]'); if (b) setPlan(d => ({ bills: (d.bills || []).filter(x => x.id !== b.dataset.b) }), tr('Bill removed')); };
 let rg = null;
-$('regs').onclick = e => { const b = e.target.closest('.op'); if (!b) return; rg = regs[+b.dataset.i]; $('g-no').hidden = !!rg.own; $('g-ed').hidden = !rg.own;
+$('regs').onclick = e => { const b = e.target.closest('.op'); if (!b) return; rg = regs[+b.dataset.i]; $('g-ed').hidden = !rg.own;
   if (rg.own) { // свой платёж: статус, когда платить, и что ушло на эту категорию по месяцам
     const by = {}; for (const o of all) if (o.k === 'exp' && o.c === rg.c && o.a < 0 && o.d > Money.shift(today(), -365)) { const z = by[o.d.slice(0, 7)] ||= { d: o.d, v: 0 }; z.v -= o.e ?? o.a; if (o.d > z.d) z.d = o.d; }
     $('g-h').textContent = rg.n; $('g-v').textContent = kc(rg.v); $('g-n').textContent = rg.paid ? tr('Paid {0}', human(rg.paid)) + ' · ' + tr('Due by {0}', human(rg.due)) : rg.late ? tr('Overdue since {0}', human(rg.due)) : tr('Due by {0}', human(rg.due));
     $('g-l').innerHTML = Object.values(by).sort((a, b) => b.d < a.d ? -1 : 1).map(h => `<div class="bl" style="grid-template-columns:minmax(0,1fr) auto"><span>${human(h.d)} ${h.d.slice(0, 4)}</span><span>${kc(h.v)}</span></div>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
     $('rg').showModal(); $('rg').scrollTop = 0; return; }
-  $('g-h').textContent = rg.n; $('g-v').textContent = kc(rg.v); $('g-n').textContent = rg.off ? tr('Expected around {0}, not seen since {1}. If you cancelled it, hide it below.', human(rg.next), human(rg.last)) : tr('Next one around {0}. {1} over the last 12 months.', human(rg.next), kc(rg.hist.filter(h => h.d > Money.shift(today(), -365)).reduce((s, h) => s + h.v, 0)));
+  $('g-h').textContent = rg.n; $('g-v').textContent = kc(rg.v); $('g-n').textContent = rg.off ? tr('Expected around {0}, not seen since {1}. If you cancelled it, move it to the archive.', human(rg.next), human(rg.last)) : tr('Next one around {0}. {1} over the last 12 months.', human(rg.next), kc(rg.hist.filter(h => h.d > Money.shift(today(), -365)).reduce((s, h) => s + h.v, 0)));
   $('g-l').innerHTML = [...rg.hist].reverse().slice(0, 12).map((h, i, L) => `<div class="bl" style="grid-template-columns:minmax(0,1fr) auto"><span>${human(h.d)} ${h.d.slice(0, 4)}${h.rf ? ` <span class="note">${tr('refunded')}</span>` : ''}</span><span class="${L[i + 1] && h.v > L[i + 1].v * 1.03 ? 'exp' : ''}">${kc(h.v)}</span></div>`).join(''); $('rg').showModal(); $('rg').scrollTop = 0; };
 $('g-ed').onclick = () => { $('rg').close(); $('safe').click(); };
-$('g-no').onclick = () => { $('rg').close(); const k = rg.key; setPlan(d => ({ hide: [...new Set([...(d.hide || []), k])] }), tr('Hidden {0}', rg.n)); };
-$('reg-h').onclick = () => setPlan({ hide: [] }, tr('Showing all regular payments'));
+$('g-no').onclick = () => { $('rg').close(); const k = rg.key; setPlan(d => ({ hide: [...new Set([...(d.hide || []), k])] }), tr('Archived {0}', rg.n)); };
+// архив платежей
+function drawArch() {
+  $('ar-l').innerHTML = arch.map((x, i) => `<div class="bl"><span>${esc(x.n)}${x.last ? `<span class="note">${tr('last on {0}', human(x.last))}</span>` : x.own ? `<span class="note">${tr('added by you')}</span>` : ''}</span><span>${kc(x.v)}</span><button type="button" class="btn" data-i="${i}">${tr('Restore')}</button></div>`).join('') || `<p class="note">${tr('Empty for now. Open a payment and move it here.')}</p>`;
+}
+$('b-ar').onclick = () => { drawArch(); $('ar').showModal(); $('ar').scrollTop = 0; };
+$('ar-l').onclick = e => { const b = e.target.closest('button'), x = b && arch[+b.dataset.i]; if (!x) return; b.disabled = true; setPlan(d => ({ hide: (d.hide || []).filter(k => k !== x.key) }), tr('Restored {0}', x.n)); };
 
 // быстрый ввод
 let pv = null, touched = {};
@@ -1151,7 +1175,6 @@ function drawUp() {
   $('up').innerHTML = it.map(x => `<div class="up"><span class="d${x.late ? ' late' : ''}">${x.late ? tr('overdue') : human(x.d)}</span>${dot(EXP[x.c]?.c || EXP.Other.c)}<span>${esc(x.n)}</span><span>${kc(x.v)}</span></div>`).join('') || `<p class="note" style="margin-top:8px">${tr('Nothing due.')}</p>`;
   $('up-s').textContent = it.length ? kc(it.reduce((a, x) => a + x.v, 0)) : '';
 }
-$('up-safe').onclick = () => $('safe').click();
 
 // ---------- накопления и финансовое здоровье
 const GC = ['#9fb8d9', '#c9a7d8', '#e0c48a', '#8fc5c0', '#d9a39f', '#b5c98f'];
