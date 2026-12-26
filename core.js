@@ -144,9 +144,12 @@ globalThis.Core = (() => {
     if (s.length > 4 && s === s.toUpperCase()) s = s.toLowerCase().replace(/(^|[\s.\-&])(\p{L})/gu, (_, p, c) => p + c.toUpperCase());
     return s || sp(n);
   }
+  // Общие правила, если своего нет: Operátor ICT — городская фирма, которая ведёт PID Lítačka
+  const KNOWN = ['operátor ict', 'operator ict'].map(k => ({ k, m: 'PID Lítačka', c: 'Transport' }));
   const firm = /s\.?\s?r\.?\s?o|a\.\s?s|gmbh|ltd|group|\d/i;
   // Порядок: своя правка операции -> правило продавца -> автоматика
   function sort(id, t, R, e, shops, names) {
+    R = { ...R, rules: [...(R.rules || []), ...KNOWN] };
     const own = t.x === 'cash', hay = low(`${t.n} ${t.s || ''}`), find = (L, f) => (L || []).find(r => r[f] && hay.includes(low(r.k)));
     const me = (R.people || []).some(p => hay.includes(low(p)));
     let k = t.k, c = t.c || '', by = own ? '' : 'auto';
