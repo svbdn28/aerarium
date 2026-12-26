@@ -61,14 +61,19 @@ globalThis.Core = (() => {
     if (f || row.length) { row.push(f.replace(/\r$/, '')); out.push(row); }
     return out;
   }
-  // Строки таблицы (первая с «částka» — заголовок) -> {bank, acc, tx:{id:операция}, bal, skip}
-  function fromRows(rows) {
+  // Валютный счёт: сумма в его валюте лежит в f, валюта в cu; кроны посчитает приложение по курсу дня
+  const abroad = (t, cu) => { if (cu !== 'CZK') { t.f = t.a; t.cu = cu; delete t.a; } return t; };
+  // Строки таблицы (первая с «částka» — заголовок) -> {bank, tx:{id:операция}, bals:{счёт:остаток}, skip}. has — знаем ли такую валюту
+  function fromRows(rows, has) {
     const h = rows.findIndex(r => r.some(c => low(c).trim() === 'částka'));
     if (h < 0) return null;
     const head = rows[h].map(c => low(c).trim()), at = n => head.indexOf(n);
     const ob = at('označení operace') >= 0, cs = at('typ transakce') >= 0, uc = at('detaily transakce 1') >= 0;
     if (!ob && !cs && !uc) return null;
     const D = at(uc ? 'datum vypořádání' : 'datum zaúčtování'), A = at('částka'), tx = {}, seen = {};
+    // Валюта счёта: у UniCredit она в шапке над таблицей, у остальных — если вся выписка в одной валюте
+    const hb = uc ? rows.slice(0, h).findIndex(r => r.some(c => low(c).trim() === 'konečný zůstatek')) : -1, top = n => hb < 0 ? '' : sp(rows[hb + 1]?.[rows[hb].findIndex(c => low(c).trim() === n)]);
+    const seenCu = new Set(at('měna') < 0 ? [] : rows.slice(h + 1).filter(r => day(r[D])).map(r => sp(r[at('měna')]).toUpperCase()).filter(Boolean)), one = top('měna').toUpperCase() || (seenCu.size === 1 ? [...seenCu][0] : ''), cu = one && has(one) ? one : 'CZK', acc0 = (ob ? 'ob' : uc ? 'uc' : 'cs') + (cu === 'CZK' ? '' : ':' + cu);
     let skip = 0;
     for (const r of rows.slice(h + 1)) {
       const g = n => { const i = at(n); return i < 0 ? '' : sp(r[i]); };
@@ -76,9 +81,9 @@ globalThis.Core = (() => {
       if (!d || !isFinite(a) || !a) continue;
       let t, key;
       if (uc) {
-        // Счёт в кронах; операции в другой валюте и отклонённые не берём
+        // Операции не в валюте счёта и отклонённые не берём
         if (g('datum zamítnutí')) continue;
-        if (g('měna') && g('měna') !== 'CZK') { skip++; continue; }
+        if (g('měna') && g('měna').toUpperCase() !== cu) { skip++; continue; }
         // «Detaily transakce 1»: первая строка — получатель, последняя у карты — «Platba u obchodníka(16.12.2026)»
         const L = String(r[at('detaily transakce 1')] ?? '').split(/\r?\n/).map(sp).filter(Boolean), m = L.length > 1 && L.at(-1).match(/^(.+?)\s*\((\d\d)\.(\d\d)\.(\d{4})\)$/);
         const atm = m && /bankomat/i.test(m[1]), who = g('příjemce'), acc = g('číslo účtu protistrany');
@@ -87,54 +92,54 @@ globalThis.Core = (() => {
         if (m) t.p = `${m[4]}-${m[3]}-${m[2]}`;
         const note = atm ? who : m ? '' : L.slice(1).join(' ') || (!who && acc ? acc + (g('kód banky protistrany') ? '/' + g('kód banky protistrany') : '') : '');
         if (note) t.s = note.slice(0, 120);
-        key = ['uc', d, a.toFixed(2), low(who), t.p || '', acc, g('vs'), g('referenční číslo')].join('|');
+        key = [acc0, d, a.toFixed(2), low(who), t.p || '', acc, g('vs'), g('referenční číslo')].join('|');
       } else if (ob) {
         const msg = g('zpráva'), m = msg.match(/Místo:\s*(.+)$/i);
         const place = m ? m[1].replace(/,\s*[^,]*$/, '') : '';
         t = { d, a, n: place || g('jméno protistrany') || (/vklad/i.test(g('označení operace')) ? 'Cash deposit' : 'Bank transfer'), t: g('označení operace'), b: g('kategorie'), x: 'ČSOB' };
         if (!m && msg) t.s = msg.slice(0, 120);
-        key = ['ob', d, a.toFixed(2), num(g('zůstatek')).toFixed(2)].join('|');
+        key = [acc0, d, a.toFixed(2), num(g('zůstatek')).toFixed(2)].join('|');
       } else {
         t = { d, a, n: g('název protiúčtu') || (/hotovost/i.test(g('typ transakce')) ? (a > 0 ? 'Cash deposit' : 'ATM withdrawal') : g('typ transakce') || 'Transaction'), t: g('typ transakce'), b: g('kategorie'), x: 'ČS' };
         const vs = g('variabilní symbol').padStart(8, '0').match(/^(\d\d)(\d\d)(20\d\d)$/); if (vs && /kartou/i.test(t.t) && +vs[2] <= 12) t.p = `${vs[3]}-${vs[2]}-${vs[1]}`; // день покупки
         if (g('poznámka')) t.s = g('poznámka').slice(0, 120);
-        key = ['cs', d, a.toFixed(2), low(g('název protiúčtu')), g('variabilní symbol').replace(/^0+/, ''), low(t.t)].join('|');
+        key = [acc0, d, a.toFixed(2), low(g('název protiúčtu')), g('variabilní symbol').replace(/^0+/, ''), low(t.t)].join('|');
       }
       seen[key] = (seen[key] || 0) + 1;
-      tx[hash(key + '|' + seen[key])] = t;
+      tx[hash(key + '|' + seen[key])] = abroad(t, cu);
     }
     // ČSOB пишет остаток после каждой операции: берём у самой новой
     let bal = null; if (ob) { const L = rows.slice(h + 1).filter(r => day(r[D]) && isFinite(num(r[at('zůstatek')]))); if (L.length) { const r = day(L[0][D]) >= day(L.at(-1)[D]) ? L[0] : L.at(-1); bal = { d: day(r[D]), v: num(r[at('zůstatek')]) }; } }
     // UniCredit пишет конечный остаток в шапке над таблицей: он на день последней операции
-    if (uc) { const b = rows.slice(0, h).findIndex(r => r.some(c => low(c).trim() === 'konečný zůstatek')), i = b < 0 ? -1 : rows[b].findIndex(c => low(c).trim() === 'konečný zůstatek'), v = b < 0 ? NaN : num(rows[b + 1]?.[i]), ds = Object.values(tx).map(t => t.d).sort(); if (isFinite(v) && ds.length) bal = { d: ds.at(-1), v }; }
-    return { bank: ob ? 'ČSOB' : uc ? 'UniCredit' : 'Česká spořitelna', acc: ob ? 'ob' : uc ? 'uc' : 'cs', tx, bal, skip };
+    if (uc) { const v = num(top('konečný zůstatek')), ds = Object.values(tx).map(t => t.d).sort(); if (isFinite(v) && ds.length) bal = { d: ds.at(-1), v }; }
+    return { bank: ob ? 'ČSOB' : uc ? 'UniCredit' : 'Česká spořitelna', tx, bals: bal ? { [acc0]: bal } : {}, skip };
   }
-  // Выписка Revolut (CSV с запятыми, английские заголовки). Берём текущий счёт в кронах и только проведённые операции
-  function revolut(rows) {
+  // Выписка Revolut (CSV с запятыми, английские заголовки). Берём текущие счета во всех валютах и только проведённые операции
+  function revolut(rows, has) {
     const head = (rows[0] || []).map(c => low(c).trim()), at = n => head.indexOf(n);
     if (at('completed date') < 0 || at('amount') < 0 || at('description') < 0) return null;
     const TYPE = { 'card payment': 'Platba kartou', 'card refund': 'Refund', refund: 'Refund', atm: 'Výběr hotovosti', transfer: 'Transfer', topup: 'Top-up', exchange: 'Exchange', fee: 'Fee' };
     const tx = {}, seen = {}, put = (key, t) => { seen[key] = (seen[key] || 0) + 1; tx[hash(key + '|' + seen[key])] = t; };
-    let skip = 0, last = null;
+    let skip = 0; const last = {};
     for (const r of rows.slice(1)) {
       const g = n => { const i = at(n); return i < 0 ? '' : sp(r[i]); };
       if (g('state') && g('state').toUpperCase() !== 'COMPLETED') continue;
       const d = day(g('completed date')), a = num(g('amount')), fee = num(g('fee')) || 0;
       if (!d || !isFinite(a) || !a && !fee) continue;
-      if (g('currency') && g('currency') !== 'CZK' || g('product') && low(g('product')) !== 'current') { skip++; continue; }
-      const ty = low(g('type')), desc = g('description'), p = day(g('started date')), key = ['rv', g('started date'), a.toFixed(2), low(desc)].join('|');
+      const cu = g('currency').toUpperCase() || 'CZK', acc = cu === 'CZK' ? 'rv' : 'rv:' + cu; if (!has(cu) || g('product') && low(g('product')) !== 'current') { skip++; continue; }
+      const ty = low(g('type')).replace(/_/g, ' '), desc = g('description'), p = day(g('started date')), key = [acc, g('started date'), a.toFixed(2), low(desc)].join('|');
       // «Transfer from Maria», «To Maria», «Transfer to Maria refund» — остаётся имя, как у переводов в других банках
       const n = ty === 'atm' ? 'ATM withdrawal' : /transfer|refund/.test(ty) ? desc.replace(/^(transfer (from|to)|to|from)\s+/i, '').replace(/\s+refund$/i, '') : desc;
-      if (a) { const t = { d, a, n: n || 'Transaction', t: TYPE[ty] || g('type'), x: 'Revolut' }; if (p && p !== d) t.p = p; if (ty === 'atm' || n !== desc) t.s = desc.slice(0, 120); put(key, t); }
+      if (a) { const t = { d, a, n: n || 'Transaction', t: TYPE[ty] || g('type'), x: 'Revolut' }; if (p && p !== d) t.p = p; if (ty === 'atm' || n !== desc) t.s = desc.slice(0, 120); put(key, abroad(t, cu)); }
       // Комиссия списывается вместе с операцией, но это отдельная трата
-      if (fee) put(key + '|fee', { d, a: -fee, n: 'Revolut fee', t: 'Fee', s: desc.slice(0, 120), x: 'Revolut' });
-      if (g('balance') && isFinite(num(g('balance'))) && !(last && last.at > g('completed date'))) last = { at: g('completed date'), d, v: num(g('balance')) };
+      if (fee) put(key + '|fee', abroad({ d, a: -fee, n: 'Revolut fee', t: 'Fee', s: desc.slice(0, 120), x: 'Revolut' }, cu));
+      if (g('balance') && isFinite(num(g('balance'))) && !(last[acc]?.at > g('completed date'))) last[acc] = { at: g('completed date'), d, v: num(g('balance')) };
     }
-    return { bank: 'Revolut', acc: 'rv', tx, bal: last && { d: last.d, v: last.v }, skip };
+    return { bank: 'Revolut', tx, bals: Object.fromEntries(Object.entries(last).map(([k, x]) => [k, { d: x.d, v: x.v }])), skip };
   }
-  function parse(buf) {
+  function parse(buf, has = c => c === 'CZK') {
     const text = decode(buf).replace(/^\uFEFF/, '');
-    for (const s of [';', ',', '\t']) { const rows = csv(text, s), r = fromRows(rows) || revolut(rows); if (r && Object.keys(r.tx).length) return r; }
+    for (const s of [';', ',', '\t']) { const rows = csv(text, s), r = fromRows(rows, has) || revolut(rows, has); if (r && Object.keys(r.tx).length) return r; }
     return null;
   }
   // Новое имя из банка: убрать приставки терминалов (TM *, NYX*, SumUp *), номера касс, «s.r.o.»
@@ -148,13 +153,14 @@ globalThis.Core = (() => {
   const KNOWN = ['operátor ict', 'operator ict'].map(k => ({ k, m: 'PID Lítačka', c: 'Transport' }));
   const firm = /s\.?\s?r\.?\s?o|a\.\s?s|gmbh|ltd|group|\d/i;
   // Порядок: своя правка операции -> правило продавца -> автоматика
+  const ATM = /vklad (na kartu|hotovosti)|výběr (hotovosti|z bankomatu)|hotovostní (vklad|výběr)/i;
   function sort(id, t, R, e, shops, names) {
     R = { ...R, rules: [...(R.rules || []), ...KNOWN] };
     const own = t.x === 'cash', hay = low(`${t.n} ${t.s || ''}`), find = (L, f) => (L || []).find(r => r[f] && hay.includes(low(r.k)));
     const me = (R.people || []).some(p => hay.includes(low(p)));
     let k = t.k, c = t.c || '', by = own ? '' : 'auto';
     if (!k) {
-      if (/vklad (na kartu|hotovosti)|výběr (hotovosti|z bankomatu)|hotovostní (vklad|výběr)/i.test(t.t)) k = 'move';
+      if (ATM.test(t.t) || t.t === 'Exchange') k = 'move'; // обмен между своими валютами — не трата и не доход
       else if (t.a > 0) k = find(R.inc, 's') ? 'inc' : /kartou|refund/i.test(t.t) ? 'exp' : me || (sp(t.n).split(' ').length === 2 && !firm.test(t.n)) ? 'debt' : find(R.rules, 'c') ? 'exp' : 'inc'; // деньги от продавца — это возврат
       else k = me ? 'debt' : 'exp';
     }
@@ -163,8 +169,8 @@ globalThis.Core = (() => {
     const rk = low(sp(t.n)), hit = !own && (R.rules || []).find(r => r.m && rk.includes(low(r.k)));
     const bn = own ? (t.n || t.s || 'Untitled') : hit ? hit.m : tidy(t.n), one = names?.raw.get(rk), nm0 = one || names?.base.get(low(bn)) || bn;
     // правило по сумме: один продавец, разные подписки (Apple 499 — Claude, Apple 99 — Apple Music)
-    const v = Math.abs(t.a), ar = t.a < 0 && (names?.amt || []).find(x => x?.n && (low(x.n) === low(nm0) || low(x.n) === low(bn)) && v >= x.lo - 0.005 && v <= x.hi + 0.005), name = ar?.t || nm0;
-    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu: t.cu || 'CZK', f: t.f, r: t.r, ex: t.ex, p: t.p, rl: t.rl };
+    const cu = t.cu || 'CZK', v = Math.abs(cu === 'CZK' ? t.a : t.f), ar = t.a < 0 && (names?.amt || []).find(x => x?.n && (x.cu || 'CZK') === cu && (low(x.n) === low(nm0) || low(x.n) === low(bn)) && v >= x.lo - 0.005 && v <= x.hi + 0.005), name = ar?.t || nm0;
+    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu, f: t.f, r: t.r, ex: t.ex, p: t.p, rl: t.rl, atm: !own && (!t.t || ATM.test(t.t)) };
     const auto = { k, c }, put = (v, w) => { o.k = v.k; o.c = v.k === 'exp' ? v.c || 'Other' : v.k === 'inc' ? v.c || REST : ''; o.by = w; };
     const r = !t.fix && shops?.get(side(t.a) + low(name)); if (r) put(r, 'shop');
     o.base = r ? { k: o.k, c: o.c } : auto;
@@ -185,8 +191,10 @@ globalThis.Core = (() => {
     [/посуд|мебел|ikea|икеа|лампа|полотенц|для дома|furniture|lamp|kitchen|nábyt|nádobí|меблі|посуд/i, 'Furniture'], [/alza|алза|заказ|посылк|parcel|order|objedn|balík|замовлен|посилк/i, 'E-Shop'],
   ];
   const MONEY = [['EUR', '€|eur|euros?|евро|євро'], ['USD', '\\$|usd|dollars?|dolar\\p{L}*|bucks|доллар\\p{L}*|долар\\p{L}*|бакс\\p{L}*'], ['GBP', '£|gbp|pounds?|liber|libr[ay]|фунт\\p{L}*'], ['UAH', '₴|uah|грн|гривн\\p{L}*|гривен\\p{L}*|hřiv\\p{L}*'], ['PLN', 'zł|pln|zlot\\p{L}*|злот\\p{L}*'], ['CHF', 'chf|frank\\p{L}*|франк\\p{L}*'], ['HUF', 'huf|форинт\\p{L}*']];
-  // «вчера кофе 89», «+2240 смена», «долг Маше 500»
-  function quick(text, today, R, past, shops) {
+  // слова для валют, в которых открыт счёт; остальные узнаём по знаку и по коду заглавными: «300 JPY»
+  const COINS = { TRY: 'лир\\p{L}*|lir[ay]\\p{L}*', JPY: 'иен\\p{L}*|йен\\p{L}*|єн\\p{L}*|yens?', CNY: 'юан\\p{L}*|yuan|jüan\\p{L}*', THB: 'бат(?:ов|ів|ы|и|а)?|baht[ůy]?', RON: 'ле[йяюи]|леев|леїв|lei|leu', AED: 'дирхам\\p{L}*|dirham\\p{L}*', RUB: 'руб\\p{L}*|rub(?:l\\p{L}*|les?)?', GEL: 'лари|ларі|lari', KZT: 'тенге|tenge', ILS: 'шекел\\p{L}*|šekel\\p{L}*|shekels?', INR: 'рупи\\p{L}*|рупі\\p{L}*|rupi\\p{L}*|rupees?', KRW: 'вон[аы]?|won', VND: 'донг\\p{L}*|dong\\p{L}*' };
+  // «вчера кофе 89», «+2240 смена», «долг Маше 500». curs — валюты: [код, знак, открыт ли счёт]; base — валюта, если она не названа
+  function quick(text, today, R, past, shops, curs = [], base = 'CZK') {
     let s = ' ' + sp(text) + ' ', d = today, m;
     const shift = n => { const [y, mo, dd] = today.split('-').map(Number), z = new Date(y, mo - 1, dd - n); return `${z.getFullYear()}-${String(z.getMonth() + 1).padStart(2, 0)}-${String(z.getDate()).padStart(2, 0)}`; };
     if (/\s(позавчера|позавчора|předevčírem)\s/i.test(s)) { d = shift(2); s = s.replace(/\s(позавчера|позавчора|předevčírem)\s/i, ' '); }
@@ -196,9 +204,10 @@ globalThis.Core = (() => {
       const y = +today.slice(0, 4), md = `${m[2].padStart(2, 0)}-${m[1].padStart(2, 0)}`;
       d = `${m[3] || (`${y}-${md}` > today ? y - 1 : y)}-${md}`; s = s.replace(m[0], ' ');
     }
-    let cu = 'CZK';
-    for (const [c, w] of MONEY) {
-      const x = s.match(new RegExp(`(\\d)\\s?(?:${w})(?=\\s|$)`, 'iu')), y = !x && s.match(new RegExp(`(\\s[+\\-−]?)(?:${w})\\s?(?=[+\\-−]?\\d)`, 'iu')), z = x || y;
+    let cu = base; const czk = base === 'CZK' ? [] : [['CZK', 'kč|kc|czk|крон\\p{L}*|korun\\p{L}*']];
+    const more = curs.filter(([c]) => c !== 'CZK' && !MONEY.some(m => m[0] === c)).map(([c, y, own]) => [c, [c, y !== c && y.replace(/\$/g, '\\$&'), own && COINS[c]].filter(Boolean).join('|'), own ? 'iu' : 'u']);
+    for (const [c, w, f = 'iu'] of [...czk, ...MONEY, ...more]) {
+      const x = s.match(new RegExp(`(\\d)\\s?(?:${w})(?=\\s|$)`, f)), y = !x && s.match(new RegExp(`(\\s[+\\-−]?)(?:${w})\\s?(?=[+\\-−]?\\d)`, f)), z = x || y;
       if (z) { cu = c; s = s.slice(0, z.index) + z[1] + (x ? ' ' : '') + s.slice(z.index + z[0].length); break; }
     }
     const all = [...s.matchAll(/([+\-−])?\s?(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,](\d{1,2}))?(?=\s|kč|kc|czk|крон|к\b|$)/gi)];
