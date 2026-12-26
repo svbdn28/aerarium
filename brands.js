@@ -54,7 +54,7 @@ globalThis.Brands = (() => {
     flyingtiger: ['Flying Tiger Copenhagen', '#9aa0a6', 'flying tiger,tiger copenhagen'],
     florenc: ['Květiny Florenc', '#d0647c', 'kvetiny florenc,kvetinarstvi florenc'],
     artic: ['Artic Bakehouse', '#9aa0a6', 'artic'],
-    mplus: ['M+', '#9aa0a6', 'mplus,m plus'],
+    mplus: ['Medicine', '#9aa0a6', 'medicine,wearmedicine'],
     bilakrava: ['Bílá kráva', '#9aa0a6', 'bila krava'],
     tegernseer: ['Tegernseer Tal', '#8fb552', 'tegernseer tal,tegernseer'],
     evaldkost: ['Evald Kost', '#2f86cf', 'evald kost'],
