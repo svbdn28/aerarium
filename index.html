@@ -26,7 +26,7 @@ button,input,select{font:inherit;letter-spacing:inherit;color:inherit}button{cur
 input,select{min-height:38px;width:100%;padding:6px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}::placeholder{color:var(--mute);opacity:1}
 :focus-visible{outline:1.5px solid var(--fx);outline-offset:1px}
 .inc{color:var(--in)}.exp{color:var(--out)}.note{font-size:13px;color:var(--soft)}
-i.d{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+.ci{display:inline-flex;flex:none;color:var(--cc)}.ci svg{width:17px;height:17px}[data-th=light] .ci{color:color-mix(in srgb,var(--cc) 58%,#1d1f21)}
 /* плитка контрагента: логотип или иконка на его цвете */
 .pc{--s:36px;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.27);display:grid;place-items:center;flex:none;overflow:hidden;background:color-mix(in srgb,var(--pc) 20%,var(--bg));color:var(--pc)}.pc svg{width:56%;height:56%;display:block}
 img.pc{object-fit:cover;outline:1px solid #8884;outline-offset:-1px}[data-th=light] i.pc{background:color-mix(in srgb,var(--pc) 28%,#fff);color:color-mix(in srgb,var(--pc) 50%,#1d1f21)}
@@ -106,7 +106,7 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 
 <style>
 #mid{padding-block:34px 4px}#mid .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 64px;align-items:start}
-.row{display:grid;border:0;background:none;padding:8px;margin-inline:-8px;width:calc(100% + 16px);text-align:left;border-radius:6px;grid-template-columns:7px minmax(0,1fr) auto;gap:5px 11px;align-items:center;min-height:40px}
+.row{display:grid;border:0;background:none;padding:8px;margin-inline:-8px;width:calc(100% + 16px);text-align:left;border-radius:6px;grid-template-columns:30px minmax(0,1fr) auto;gap:5px 12px;align-items:center;min-height:46px}.row>.pc.m{grid-row:1/3}
 button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{background:var(--up)}
 .row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row strong{white-space:nowrap}.row strong small{display:inline-block;min-width:38px;text-align:right;color:var(--soft);font-size:13px;margin-left:8px}
 .row.lg{grid-template-columns:36px minmax(0,1fr) auto;min-height:52px}.row em{grid-column:2/-1;position:relative;height:2px;background:var(--line);display:block}
@@ -185,10 +185,10 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 #pre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:8px}#pre b{font-size:18px;font-weight:300;white-space:nowrap;margin-right:4px}#pre select,#pre input{width:auto;max-width:100%}
 #hint{padding-top:6px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--hi);border:1px solid var(--rule);padding:5px 6px 5px 15px;border-radius:9px;display:flex;align-items:center;gap:8px;z-index:9;width:max-content;max-width:calc(100vw - 32px);font-size:14px}#toast .btn{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mid);text-underline-offset:4px}
-dialog{border:1px solid var(--line);border-radius:12px;padding:20px;width:min(500px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;background:var(--dlg);color:var(--ink)}dialog::backdrop{background:var(--veil)}
+dialog{border:1px solid var(--line);border-radius:12px;padding:20px;width:min(500px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;background:var(--dlg);color:var(--ink)}dialog:focus{outline:0}dialog::backdrop{background:var(--veil)}
 dialog h2{font-size:18px;font-weight:400;letter-spacing:0;text-transform:none;display:flex;justify-content:space-between;gap:12px}dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft);margin-top:12px}dialog label>*{color:var(--ink);font-size:15px}dialog h3{font-size:13px;color:var(--soft);margin:16px 0 7px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.pills{display:flex;flex-wrap:wrap;gap:5px}.pills button{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 11px;border:1px solid var(--line);border-radius:7px;background:none;font-size:14px}.pills button:hover{background:var(--up)}.pills button[aria-pressed=true]{border-color:var(--p,var(--fx));background:color-mix(in srgb,var(--p,var(--fx)) 14%,transparent);color:var(--p,var(--ink))}
+.pills{display:flex;flex-wrap:wrap;gap:5px}.pills button{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 11px;border:1px solid var(--line);border-radius:7px;background:none;font-size:14px}.pills button:hover{background:var(--up)}.pills button[aria-pressed=true]{border-color:var(--p,var(--fx));background:color-mix(in srgb,var(--p,var(--fx)) 14%,transparent);color:var(--p,var(--ink))}[data-th=light] #e-c [aria-pressed=true]{color:color-mix(in srgb,var(--p) 52%,#1d1f21)}
 dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin:0;color:var(--ink)}.ck input{width:16px;height:16px;min-height:16px;margin:0;flex:none;accent-color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.acts .txt{margin-left:auto}
 #e-scope{margin-top:12px;padding:3px 0 3px 12px;border-left:1px solid var(--b2)}
@@ -208,7 +208,7 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 .cp .v{text-align:right;white-space:nowrap;font-size:14px}.cp .r{grid-column:2/-1;font-size:13px;color:var(--soft);padding-left:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .more{grid-column:2/-1;padding:8px 0 4px 9px}.raw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:2px 0}.raw span{font-size:13px;color:var(--soft);overflow-wrap:anywhere}.raw input{border-color:var(--line)}
 .ic{width:34px;height:34px;border:0;background:none;border-radius:7px;display:grid;place-items:center;color:var(--soft);padding:0}.ic:hover{background:var(--hi);color:var(--ink)}.ic[aria-expanded=true] svg{transform:rotate(180deg)}
-.cat{display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:8px;align-items:center;padding:3px 0}.cat input[type=color]{padding:6px;cursor:pointer}
+.cat{display:grid;grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;align-items:center;padding:4px 0}
 @media(max-width:640px){.cp{grid-template-columns:36px minmax(0,1fr) auto 34px;padding:10px 0}.cp .v{grid-column:3;grid-row:1}.cp .ic{grid-column:4;grid-row:1}.cp select{grid-column:2/-1}#s-top,#s-body{padding-inline:14px}}
 @media(pointer:coarse){.pills button{min-height:42px}.ic{width:42px;height:42px}dialog .ck{min-height:44px}}
 </style>
@@ -244,7 +244,7 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 :is(#cc-top,#c-top,#mt-top) h2{display:block;font-size:23px;line-height:1.25;padding-right:34px;overflow-wrap:anywhere}:is(#cc-top,#c-top,#mt-top) .note{margin-top:2px}#c-top{--pc:var(--ac)}#c-ch-w{position:relative;margin-bottom:12px;touch-action:pan-y}#c-ch-w svg{display:block;width:100%;overflow:visible}#c-gc{margin-top:4px;min-height:20px}#cc-v,#c-b,#mt-v{display:block;margin-top:6px;font-size:21px;line-height:1.3;font-weight:300}
 #lk{width:min(480px,calc(100vw - 20px))}#lk-top{display:flex;align-items:center;gap:16px;margin:10px 0 16px}#lk-bar{display:flex;gap:8px;align-items:center}#lk-bar input{flex:1}#lk-bar .seg button{padding-inline:14px}
 #lk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;height:236px;overflow:auto;overscroll-behavior:contain;margin:12px -6px 0;padding:6px;align-content:start}
-#lk-g button{display:grid;place-items:center;aspect-ratio:1;border:0;padding:0;background:none;border-radius:14px;color:var(--soft)}#lk-g button:hover{background:var(--hov);color:var(--ink)}#lk-g [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);color:var(--ink);background:var(--up)}#lk-g>button>svg{width:24px;height:24px}#lk-g .note{grid-column:1/-1;padding:8px}
+#lk-g button{display:grid;place-items:center;aspect-ratio:1;border:0;padding:0;background:none;border-radius:14px;color:var(--soft)}#lk-g button:hover{background:var(--hov);color:var(--ink)}#lk-g [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);color:var(--ink);background:var(--up)}#lk-g>button>svg{width:24px;height:24px}#lk-g .note{grid-column:1/-1;padding:8px}#lk-g.icn{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}#lk-g h4{grid-column:1/-1;margin:10px 6px 0;font-size:12px;font-weight:400;color:var(--soft)}#lk-g h4:first-child{margin-top:0}#lk-bar[hidden]{display:none}
 .sws button svg{display:block;width:15px;height:15px;margin:auto;color:#17181a}.sws input[type=color]{appearance:none;-webkit-appearance:none;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(#e3a6a1,#dcc07e,#9ccfa4,#85b7d6,#b3a0d8,#e3a6a1)}.sws input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sws input[type=color]::-webkit-color-swatch{border:0;border-radius:50%;opacity:0}.sws input[type=color]::-moz-color-swatch{border:0;opacity:0}.sws input[aria-checked=true]::-webkit-color-swatch{opacity:1}.sws input[aria-checked=true]::-moz-color-swatch{opacity:1}@media(pointer:coarse){.sws input[type=color]{width:36px;height:36px}}
 #ed .dh h2,#rg .dh h2{align-items:center}#ed .dh h2{justify-content:flex-start}#e-sum{margin-left:auto}#e-h,#g-h{overflow-wrap:anywhere}#g-h{margin-right:auto}
 dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dialog .dh h2{flex:1;padding-top:6px;margin:0}
@@ -413,11 +413,11 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=11"></script>
-<script src="core.js?v=11"></script>
-<script src="money.js?v=11"></script>
-<script src="brands.js?v=11"></script>
-<script src="lang.js?v=11"></script>
+<script src="platform.js?v=12"></script>
+<script src="core.js?v=12"></script>
+<script src="money.js?v=12"></script>
+<script src="brands.js?v=12"></script>
+<script src="lang.js?v=12"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -484,9 +484,9 @@ const RU = L10N.ru = {
   '{0}, cash.': '{0}, наличные.', '{0}, {1}, bank text: {2}.': '{0}, {1}, текст банка: {2}.', 'Category set by you.': 'Категорию выбрал ты.', 'Category from your rule.': 'Категория по твоему правилу.', 'Category set automatically.': 'Категория определена автоматически.',
   'Category from the rule for this amount.': 'Категория по правилу для этой суммы.', ' Refund for {0}.': ' Возврат за {0}.', ' Refunded later.': ' Позже вернули.', 'Amount in {0}': 'Сумма в {0}', 'Every “{0}” transaction ({1} now) and future ones': 'Все операции «{0}» (сейчас {1}) и будущие',
   'Now shown as “{0}”': 'Теперь показывается как «{0}»', '“{0}” is now always {1}': '«{0}» теперь всегда {1}', 'Saved': 'Сохранено', 'Back to the automatic category': 'Категория снова автоматическая', 'Deleted {0}, {1}': 'Удалено: {0}, {1}',
-  'Click a colour or a name to change it. Categories you added can be removed; their transactions move to Other.': 'Нажми на цвет или название, чтобы изменить. Свои категории можно удалить, их операции уйдут в «Другое».',
+  'Click an icon or a name to change it. Categories you added can be removed; their transactions move to Other.': 'Нажми на иконку или название, чтобы изменить. Свои категории можно удалить, их операции уйдут в «Другое».',
   'Type over a name to change how it is shown. Give two the same name and they merge. The arrow shows the bank texts behind a name. Both apply to past and future transactions.': 'Впиши другое имя, чтобы поменять, как оно показывается. Дай двум одно имя, и они объединятся. Стрелка показывает тексты банка за именем. Всё применяется к прошлым и будущим операциям.',
-  'Add category': 'Добавить категорию', 'Colour of {0}': 'Цвет: {0}', 'Category name': 'Название категории', 'Show {0} as': 'Показывать {0} как', 'Category of {0}': 'Категория: {0}', 'Bank texts of {0}': 'Тексты банка: {0}',
+  'Add category': 'Добавить категорию', 'Category name': 'Название категории', 'Show {0} as': 'Показывать {0} как', 'Category of {0}': 'Категория: {0}', 'Bank texts of {0}': 'Тексты банка: {0}',
   ' · cash': ' · наличные', 'Original name': 'Исходное имя', 'Automatic category': 'Автоматическая категория', ' +{0} more': ' и ещё {0}', 'Nobody found.': 'Никого не нашлось.', '{0} is now shown as “{1}”': '{0} теперь показывается как «{1}»',
   '“{0}”: automatic category again': '«{0}»: категория снова автоматическая', '“{0}”: original name again': '«{0}»: снова исходное имя', 'Removed {0}': 'Удалено: {0}', 'New category': 'Новая категория',
   'format not recognised. It needs a transaction CSV from George, ČSOB, UniCredit or Revolut.': 'формат не распознан. Нужен CSV с операциями из George, ČSOB, UniCredit или Revolut.', '{0}, {1} to {2}: {3}, {4} new.': '{0}, с {1} по {2}: {3}, новых {4}.', ' Balance {0} on {1}.': ' Остаток {0} на {1}.',
@@ -498,7 +498,7 @@ const RU = L10N.ru = {
   'Could not sign in. Try again.': 'Не удалось войти. Попробуй ещё раз.', 'Account': 'Аккаунт', 'Sign out': 'Выйти',
   'Accounts': 'Счета', 'Banks and wallets that make up the total. Click one to set its balance or colour, or to remove it.': 'Банки и кошельки, из которых складывается общий баланс. Нажми на счёт, чтобы указать остаток, выбрать цвет или убрать его.',
   'Add account': 'Добавить счёт', 'Remove account': 'Убрать счёт', 'Colour': 'Цвет', 'Pick one, then set its balance and colour.': 'Выбери счёт, потом укажи остаток и цвет.', 'Bank account': 'Счёт в банке', 'balance comes with the statement': 'остаток приходит с выпиской', 'you type the balance once': 'остаток вводишь один раз', 'Everything is already added.': 'Всё уже добавлено.',
-  'Who you pay and who pays you: names, logos, categories.': 'Кому платишь ты и кто платит тебе: имена, логотипы, категории.', 'Logo, icon and colour': 'Логотип, иконка и цвет', 'Logo': 'Логотип', 'Icon': 'Иконка', 'Find a logo': 'Найти логотип', 'Choose automatically': 'Подобрать автоматически', 'Automatic': 'Автоматически', 'Own colour': 'Свой цвет', 'Logo of {0}': 'Логотип {0}', 'Icon of the category': 'Иконка категории', 'No such logo yet. Pick an icon instead.': 'Такого логотипа пока нет. Можно выбрать иконку.',
+  'Who you pay and who pays you: names, logos, categories.': 'Кому платишь ты и кто платит тебе: имена, логотипы, категории.', 'Logo, icon and colour': 'Логотип, иконка и цвет', 'Icon and colour': 'Иконка и цвет', 'Those without a logo of their own get this icon too.': 'Эта иконка будет и у тех, у кого нет своего логотипа.', 'Food and drink': 'Еда и напитки', 'Shopping': 'Покупки', 'Around the house': 'Дом', 'Transport and travel': 'Транспорт и поездки', 'Health and beauty': 'Здоровье и красота', 'Free time': 'Досуг', 'Study and work': 'Учёба и работа', 'Money': 'Деньги', 'People and pets': 'Люди и животные', 'Logo': 'Логотип', 'Icon': 'Иконка', 'Find a logo': 'Найти логотип', 'Choose automatically': 'Подобрать автоматически', 'Automatic': 'Автоматически', 'Own colour': 'Свой цвет', 'Logo of {0}': 'Логотип {0}', 'Icon of the category': 'Иконка категории', 'No such logo yet. Pick an icon instead.': 'Такого логотипа пока нет. Можно выбрать иконку.',
   'Coral#c': 'Коралловый', 'Apricot#c': 'Абрикосовый', 'Sand#c': 'Песочный', 'Lime#c': 'Салатовый', 'Green#c': 'Зелёный', 'Teal#c': 'Бирюзовый', 'Sky#c': 'Голубой', 'Periwinkle#c': 'Сиреневый', 'Lavender#c': 'Лавандовый', 'Pink#c': 'Розовый',
   ' Skipped {0}: not the main account in Kč.': ' Пропущено {0}: не основной счёт в кронах.',
   'Backup': 'Резервная копия', 'Everything in one JSON file: to keep a copy or to move to another account.': 'Всё одним файлом JSON: чтобы сохранить копию или перенести в другой аккаунт.',
@@ -578,11 +578,13 @@ function build() {
   R = { ...r, rules: r.rules || [], inc: r.inc || [], people: r.people || [] };
   shops = new Map((raw.settings.shops?.list || []).map(x => [x.s + String(x.n).toLowerCase(), x]));
   names = { raw: new Map(), base: new Map(), amt: raw.settings.amounts?.list || [] }; for (const x of raw.settings.names?.list || []) if (x?.f && x.t) names[x.raw ? 'raw' : 'base'].set(x.f, x.t);
-  EXP = {}; for (const [k, v] of Object.entries(Core.CATS)) EXP[k] = { n: own.exp?.[k]?.n || tr(v[0]), c: hex(own.exp?.[k]?.c, v[1]) };
-  for (const [k, v] of Object.entries(own.exp || {})) EXP[k] ||= { n: v.n, c: hex(v.c, '#8e959b'), own: 1 };
-  INC = {}; [...new Set(R.inc.map(x => x.s))].forEach((k, i) => INC[k] = { n: own.inc?.[k]?.n || k, c: hex(own.inc?.[k]?.c, GREENS[i % GREENS.length]) });
-  for (const [k, v] of Object.entries(own.inc || {})) if (k !== REST) INC[k] ||= { n: v.n, c: hex(v.c, GREENS[0]), own: 1 };
-  INC[REST] = { n: own.inc?.[REST]?.n || tr(REST), c: hex(own.inc?.[REST]?.c, '#87998b') };
+  // категория: имя, цвет и иконка; c0 и i0 — какими они будут без выбранных. Имя, равное английскому исходному, — не своё, его переводим
+  const mk = (z, std, nm, c0, i0, own) => ({ n: z?.n && z.n !== std ? z.n : nm, c: hex(z?.c, c0), i: Object.hasOwn(Brands.ICONS, z?.i || '') ? z.i : i0, c0, i0, own });
+  EXP = {}; for (const [k, v] of Object.entries(Core.CATS)) EXP[k] = mk(own.exp?.[k], v[0], tr(v[0]), v[1], CICON[k] || 'tag');
+  for (const [k, v] of Object.entries(own.exp || {})) EXP[k] ||= mk(v, k, k, '#8e959b', 'tag', 1);
+  INC = {}; [...new Set(R.inc.map(x => x.s))].forEach((k, i) => INC[k] = mk(own.inc?.[k], k, k, GREENS[i % GREENS.length], 'banknote'));
+  for (const [k, v] of Object.entries(own.inc || {})) if (k !== REST) INC[k] ||= mk(v, k, k, GREENS[0], 'banknote', 1);
+  INC[REST] = mk(own.inc?.[REST], REST, tr(REST), '#87998b', 'banknote');
   all = []; cardTo = {};
   for (const doc of Object.values(raw.bank)) for (const [id, t] of Object.entries(doc.tx || {})) {
     if (!t?.d) continue;
@@ -597,21 +599,28 @@ function build() {
 }
 const cat = o => o.k === 'exp' ? EXP[o.c] : o.k === 'inc' ? INC[o.c] : { n: tr(KINDS[o.k]), c: '#7d838a' };
 const full = m => (byM[m] || []).some(o => o.x !== 'cash' && o.k === 'exp');
-const dot = c => `<i class="d" style="background:${c}"></i>`;
+const cic = c => `<span class="ci" style="--cc:${c.c}">${svgI(c.i)}</span>`; // иконка категории рядом с её именем
 // ---------- вид контрагента: выбранное вручную, иначе логотип из базы (brands.js), иначе иконка категории
 // хранится в settings/looks: { items: { имя: { v: 'b:<логотип>' | 'i:<иконка>' | '', c: цвет | '' } } }; lookNow — выбранное, но ещё не записанное
 const CICON = { Groceries: 'shopping-basket', Restaurants: 'utensils', Rent: 'house', Health: 'heart-pulse', Transport: 'bus', 'E-Shop': 'package', Clothes: 'shirt', Furniture: 'sofa', Entertainment: 'ticket', Communication: 'smartphone', Education: 'graduation-cap', Other: 'store' };
-const lookNow = {}, looks = n => ({ v: '', c: '', ...(lookNow[lc(n)] || raw.settings.looks?.items?.[lc(n)]) }), catOf = o => o.k === 'exp' ? EXP[o.c] || EXP.Other : o.k === 'inc' ? INC[o.c] || INC[REST] : cat(o);
+// у категории иконка и цвет лежат вместе с её именем, в settings/cats; в окне выбора её ключ — cat:exp:<категория> или cat:inc:<источник>
+const catId = n => /^cat:(exp|inc):/.test(n) ? [n.slice(4, 7), n.slice(8)] : null, catO = (g, k) => { const z = (g === 'exp' ? EXP : INC)[k]; return { k: 'cat', g, c: k, t: z.n, own: z.own }; };
+const catSaved = ([g, k]) => { const z = raw.settings.cats?.[g]?.[k]; return { v: z?.i ? 'i:' + z.i : '', c: z?.c || '' }; };
+const lookNow = {}, looks = n => ({ v: '', c: '', ...(lookNow[lc(n)] || (catId(n) ? catSaved(catId(n)) : raw.settings.looks?.items?.[lc(n)])) }), catOf = o => o.k === 'exp' ? EXP[o.c] || EXP.Other : o.k === 'inc' ? INC[o.c] || INC[REST] : cat(o);
 const svgI = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS[i] || Brands.ICONS.tag}</svg>`;
+// логотип фирмы — только у тех, кому платишь, кто платит и у переводов; у категорий, целей, карточек баланса и людей — только иконка
+const canLogo = o => ['exp', 'inc', 'move'].includes(o.k);
 function look(n, o) {
   const w = looks(n), own = (p, S) => w.v?.startsWith?.(p) && Object.hasOwn(S, w.v.slice(2)) ? w.v.slice(2) : '', i = own('i:', Brands.ICONS);
-  // долги — это люди: логотип по совпадению имени («Альберт») им не ставим
-  const b = own('b:', Brands.LIST) || (i || o.k === 'debt' || o.k === 'goal' ? '' : Brands.find(n) || Brands.find(o.bn)), base = b ? Brands.LIST[b][1] : o.k === 'goal' ? o.c : catOf(o).c;
-  return { b, i: i || (o.k === 'debt' ? 'user' : o.k === 'move' ? 'arrow-left-right' : o.k === 'inc' ? 'banknote' : o.k === 'goal' ? o.i : CICON[o.c] || 'tag'), c: hex(w.c, base), base };
+  if (o.k === 'cat') { const z = catOf({ k: o.g, c: o.c }); return { b: '', i: i || z.i0, c: hex(w.c, z.c0), base: z.c0 }; }
+  const b = !canLogo(o) ? '' : own('b:', Brands.LIST) || (i ? '' : Brands.find(n) || Brands.find(o.bn)), base = b ? Brands.LIST[b][1] : o.k === 'goal' ? o.c : catOf(o).c;
+  return { b, i: i || (o.k === 'debt' ? 'user' : o.k === 'move' ? 'arrow-left-right' : o.k === 'goal' ? o.i : catOf(o).i), c: hex(w.c, base), base };
 }
 const tile = (x, cl = '') => x.b ? `<img class="pc ${cl}" src="logos/${x.b}.webp" alt="" style="--pc:${x.c}">` : `<i class="pc ${cl}" style="--pc:${x.c}">${svgI(x.i)}</i>`, pic = (n, o, cl) => tile(look(n, o), cl);
 // логотип не загрузился (нет сети) — вместо битой картинки иконка
 document.addEventListener('error', e => { const t = e.target; if (t.matches?.('img.pc')) t.outerHTML = `<i class="${t.className}" style="${t.getAttribute('style')}">${svgI('store')}</i>`; }, true);
+// последние 12 месяцев, по текущий
+const last12 = () => { const [y, m] = [today().slice(0, 7), Object.keys(byM).sort().at(-1) || ''].sort()[1].split('-').map(Number); return Array.from({ length: 12 }, (_, i) => { const z = new Date(y, m - 12 + i, 1); return `${z.getFullYear()}-${p2(z.getMonth() + 1)}`; }); };
 function draw() {
   if (!ready) return;
   build(); filters(); money();
@@ -636,9 +645,9 @@ function draw() {
     : vw === 'inc' ? [[tr('Income'), kc(T.inc), 'inc'], [tr('Typical month'), usualIn ? kc(usualIn) : '—', ''], [tr('Since January'), kc(ytd), 'inc']]
     : [[tr('Income'), kc(T.inc), 'inc'], [tr('Spending'), kc(T.exp), 'exp'], [tr(left < 0 ? 'Overspent' : 'Left over'), (left > 0 ? '+' : '') + kc(left), left < 0 ? 'exp' : 'inc']]).map(([a, b, c]) => `<div class="${c}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   // месяцы: зелёный столбик — доход, красный — трата
-  const endM = [now, ms[ms.length - 1] || now].sort()[1], [ey, em] = endM.split('-').map(Number), row = [], yr = st.yv !== 'r', yy = +m.slice(0, 4);
-  if (yr) for (let i = 1; i <= 12; i++) row.push(`${yy}-${p2(i)}`);
-  else { for (let i = 11; i >= 0; i--) { const z = new Date(ey, em - 1 - i, 1); row.push(`${z.getFullYear()}-${p2(z.getMonth() + 1)}`); } if (!row.includes(m)) row[0] = m; }
+  const R12 = last12(), yy = +m.slice(0, 4);
+  // месяц старше последних двенадцати в них не помещается: показываем год, в котором он был
+  if (st.yv === 'r' && !R12.includes(m)) st.yv = 'y'; const yr = st.yv !== 'r', row = yr ? Array.from({ length: 12 }, (_, i) => `${yy}-${p2(i + 1)}`) : R12;
   for (const b of $('span').children) b.setAttribute('aria-pressed', b.dataset.s === (yr ? 'y' : 'r'));
   $('ynav').style.visibility = yr ? '' : 'hidden'; $('yl').textContent = yy; const [yp, yn] = $('ynav').querySelectorAll('.yb'); yp.disabled = !ms.some(x => +x.slice(0, 4) < yy); yn.disabled = yy >= +now.slice(0, 4);
   ROW = row; FULL = ms.filter(x => x !== now && full(x)); CUR = { m, T, L, vw };
@@ -652,7 +661,7 @@ function draw() {
   $('bars').innerHTML = row.map((x, i) => `<button type="button" data-m="${x}" aria-pressed="${x === m}"${x > now ? ' disabled' : ''}${!yr && i && x.endsWith('-01') ? ` class="ny" data-yr="${x.slice(0, 4)}"` : ''} aria-label="${vw === 'all' ? tr('{0}: income {1}, spending {2}', mon(+x.slice(5) - 1) + ' ' + x.slice(0, 4), kc(V[i].inc), kc(V[i].exp)) : tr(vw === 'inc' ? '{0}: income {1}' : '{0}: spending {1}', mon(+x.slice(5) - 1) + ' ' + x.slice(0, 4), kc(vw === 'inc' ? V[i].inc : V[i].exp))}"><span>${vw === 'all' ? `<i style="height:${H(V[i].inc)}%;background:var(--inf)"></i><i style="height:${H(V[i].exp)}%;background:var(--outf)"></i>` : stack(V[i])}</span><small>${msh(+x.slice(5) - 1)[0]}<span>${msh(+x.slice(5) - 1).slice(1)}</span></small></button>`).join('');
   // категории
   const cs = Object.keys(EXP).map(c => ({ c, v: T.cats[c] || 0, u: others.length > 1 ? Core.median(others.map(x => x.cats[c] || 0)) : 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
-  const top = Math.max(...cs.map(x => Math.max(x.v, open ? 0 : x.u)), 1), line = (c, k, v, t, u, all) => `<button type="button" class="row" data-c="${esc(k)}" aria-pressed="${st.f === k}">${dot(c.c)}<b>${esc(c.n)}</b><strong>${kc(v)}<small>${Math.round(v / all * 100)}%</small></strong><em><i style="width:${Math.max(v / t * 100, 0)}%;background:${c.c}"></i>${u ? `<u style="left:${u / t * 100}%" title="${tr('Typically {0}', kc(u))}"></u>` : ''}</em></button>`;
+  const top = Math.max(...cs.map(x => Math.max(x.v, open ? 0 : x.u)), 1), line = (c, k, v, t, u, all) => `<button type="button" class="row" data-c="${esc(k)}" aria-pressed="${st.f === k}">${tile({ i: c.i, c: c.c }, 'm')}<b>${esc(c.n)}</b><strong>${kc(v)}<small>${Math.round(v / all * 100)}%</small></strong><em><i style="width:${Math.max(v / t * 100, 0)}%;background:${c.c}"></i>${u ? `<u style="left:${u / t * 100}%" title="${tr('Typically {0}', kc(u))}"></u>` : ''}</em></button>`;
   $('cats').innerHTML = cs.map(x => line(EXP[x.c], 'c:' + x.c, x.v, top, open ? 0 : x.u, T.exp)).join('') || `<p class="note">${tr('No spending yet.')}</p>`;
   $('tick').hidden = open || !cs.some(x => x.u);
   const sr = Object.entries(T.src).sort((a, b) => b[1] - a[1]), st1 = Math.max(...sr.map(x => x[1]), 1);
@@ -686,7 +695,7 @@ function mpOpen(b) {
 }
 function mpClose(back) { if (!mpFor) return; const b = mpFor; mpFor = null; $('mpk').hidden = true; if (b.isConnected) { b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); } }
 document.addEventListener('click', e => { const b = e.target.closest('[data-mp]'); if (b) { e.stopPropagation(); mpOpen(b); return; } if (mpFor && !e.target.closest('#mpk')) mpClose(); }, true);
-$('span').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.yv = b.dataset.s; keep(); draw(); };
+$('span').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.yv = b.dataset.s; if (st.yv === 'r' && !last12().includes(st.m)) st.m = st.day = ''; keep(); draw(); }; // старый месяц не тащим в последние 12, берём текущий
 $('ynav').onclick = e => { const b = e.target.closest('.yb'); if (!b || b.disabled) return; const y = +st.m.slice(0, 4) + +b.dataset.y, now = today().slice(0, 7), want = `${y}-${st.m.slice(5)}`, have = Object.keys(byM).filter(x => +x.slice(0, 4) === y).sort();
   st.m = want <= now && byM[want] ? want : y === +now.slice(0, 4) ? now : have[have.length - 1] || `${y}-12`; st.day = ''; keep(); draw(); };
 $('mpk').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; e.stopPropagation();
@@ -706,23 +715,23 @@ const fName = f => (f[0] === 'c' ? EXP[f.slice(2)] || EXP.Other : INC[f.slice(2)
 const who = () => tr(st.t === 'inc' || st.f[0] === 'i' ? 'Payer' : 'Merchant');
 function chips(L) {
   if (st.f && st.t && (st.f[0] === 'c' ? st.t !== 'exp' : st.t !== 'inc')) st.f = '';
-  const sum = (A, key) => { const G = {}; for (const o of A) { const k = key(o); if (k) G[k] = (G[k] || 0) + Math.abs(o.e ?? o.a); } return G; }, ch = (k, n, v, on, c, rest = '', p = '') => `<button type="button" data-v="${esc(k)}" aria-pressed="${on}"${c ? ` style="--p:${c}"` : ''}${rest}>${p || (c && !c.startsWith('var(--in') && !c.startsWith('var(--out') ? dot(c) : '')}${esc(n)}${v ? `<small>${kc(v)}</small>` : ''}</button>`;
+  const sum = (A, key) => { const G = {}; for (const o of A) { const k = key(o); if (k) G[k] = (G[k] || 0) + Math.abs(o.e ?? o.a); } return G; }, ch = (k, n, v, on, c, rest = '', p = '') => `<button type="button" data-v="${esc(k)}" aria-pressed="${on}"${c ? ` style="--p:${c}"` : ''}${rest}>${p}${esc(n)}${v ? `<small>${kc(v)}</small>` : ''}</button>`;
   let h = '';
   if (st.fk === 't') { const G = sum(L.filter(o => fC(o) && fM(o)), o => o.k); h = ch('', tr('All'), 0, !st.t) + Object.entries(TYPES).filter(([k]) => G[k] || st.t === k).map(([k, n]) => ch(k, tr(n), G[k], st.t === k, k === 'exp' ? 'var(--out)' : k === 'inc' ? 'var(--in)' : '')).join(''); }
   else if (st.fk === 'c') {
     if (st.t === 'debt' || st.t === 'move') h = `<p class="note">${tr('Debts and transfers have no categories.')}</p>`;
     else { const G = sum(L.filter(o => fT(o) && fM(o)), o => o.k === 'exp' ? 'c:' + o.c : o.k === 'inc' ? 'i:' + o.c : ''); if (st.f && !G[st.f]) G[st.f] = 0;
-      const by = p => Object.keys(G).filter(k => k[0] === p).sort((a, b) => G[b] - G[a]).map(k => ch(k, fName(k).n, G[k], st.f === k, fName(k).c)).join(''), E = st.t !== 'inc' ? by('c') : '', I = st.t !== 'exp' ? by('i') : '';
+      const by = p => Object.keys(G).filter(k => k[0] === p).sort((a, b) => G[b] - G[a]).map(k => ch(k, fName(k).n, G[k], st.f === k, fName(k).c, '', cic(fName(k)))).join(''), E = st.t !== 'inc' ? by('c') : '', I = st.t !== 'exp' ? by('i') : '';
       h = ch('', tr('All'), 0, !st.f) + E + (E && I ? '<i class="sep"></i>' : '') + I; }
   } else {
-    const G = {}, C = {}; for (const o of L) if (fT(o) && fC(o) && o.k !== 'move') { G[o.n] = (G[o.n] || 0) + Math.abs(o.e ?? o.a); C[o.n] ||= o; } if (st.mf && G[st.mf] == null) G[st.mf] = 0;
+    const G = {}, C = {}; for (const o of L) if (fT(o) && fC(o) && o.k !== 'move') { G[o.n] = (G[o.n] || 0) + Math.abs(o.e ?? o.a); C[o.n] ||= o; } if (st.mf && G[st.mf] == null) { G[st.mf] = 0; C[st.mf] = all.find(o => o.n === st.mf); }
     const ks = Object.keys(G).sort((a, b) => G[b] - G[a]), cap = 14, show = st.more || ks.length <= cap + 2 ? ks : ks.slice(0, cap); if (st.mf && !show.includes(st.mf)) show.push(st.mf);
-    h = ch('', tr('All'), 0, !st.mf) + show.map(n => ch('m' + n, n, G[n], st.mf === n, C[n] ? look(n, C[n]).c : 'var(--rest)', '', C[n] && pic(n, C[n], 's'))).join('') + (ks.length > show.length ? `<button type="button" data-more>${tr('{0} more', ks.length - show.length)}</button>` : st.more && ks.length > cap + 2 ? `<button type="button" data-more>${tr('Fewer')}</button>` : '');
+    h = ch('', tr('All'), 0, !st.mf) + show.map(n => ch('m' + n, n, G[n], st.mf === n, C[n] ? look(n, C[n]).c : 'var(--rest)', '', C[n] ? pic(n, C[n], 's') : '')).join('') + (ks.length > show.length ? `<button type="button" data-more>${tr('{0} more', ks.length - show.length)}</button>` : st.more && ks.length > cap + 2 ? `<button type="button" data-more>${tr('Fewer')}</button>` : '');
   }
   const el = $('chips'), x = st.fk === el.dataset.k ? el.scrollLeft : 0; el.dataset.k = st.fk; el.innerHTML = h; el.scrollLeft = x; el.setAttribute('aria-label', tr({ t: 'Type', c: 'Category', m: 'Merchant' }[st.fk]));
   // заголовки фильтров показывают, что выбрано
   const [bt, bc, bm] = $('fby').children, val = (b, on, html) => { b.classList.toggle('on', on); b.lastElementChild.innerHTML = on ? html : `<span>${esc(tr('All'))}</span>`; b.setAttribute('aria-pressed', b.dataset.fk === st.fk); };
-  val(bt, !!st.t, `<span>${esc(tr(TYPES[st.t] || 'All'))}</span>`); val(bc, !!st.f, st.f ? dot(fName(st.f).c) + `<span>${esc(fName(st.f).n)}</span>` : ''); val(bm, !!st.mf, `<span>${esc(st.mf)}</span>`);
+  val(bt, !!st.t, `<span>${esc(tr(TYPES[st.t] || 'All'))}</span>`); val(bc, !!st.f, st.f ? cic(fName(st.f)) + `<span>${esc(fName(st.f).n)}</span>` : ''); val(bm, !!st.mf, `<span>${esc(st.mf)}</span>`);
   bm.firstElementChild.textContent = who(); $('fclr').hidden = !(st.t || st.f || st.mf);
 }
 const fDesc = () => [st.t && tr(TYPES[st.t]), st.f && fName(st.f).n, st.mf].filter(Boolean).join(' · ');
@@ -985,7 +994,7 @@ let cur = null, pick = {};
 function pills() {
   $('e-k').innerHTML = Object.entries({ exp: cur.a > 0 ? 'Refund' : 'Expense#k', inc: 'Income#k', debt: 'Debt', move: 'Transfer' }).map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${pick.k === k}"${k === 'exp' || k === 'inc' ? ` style="--p:var(--${k === 'exp' ? 'out' : 'in'})"` : ''}>${tr(n)}</button>`).join('');
   const set = pick.k === 'exp' ? EXP : pick.k === 'inc' ? INC : null; $('e-cb').hidden = !set;
-  if (set) $('e-c').innerHTML = Object.entries(set).map(([k, c]) => `<button type="button" data-v="${esc(k)}" aria-pressed="${pick.c === k}" style="--p:${c.c}">${dot(c.c)}${esc(c.n)}</button>`).join('');
+  if (set) $('e-c').innerHTML = Object.entries(set).map(([k, c]) => `<button type="button" data-v="${esc(k)}" aria-pressed="${pick.c === k}" style="--p:${c.c}">${cic(c)}${esc(c.n)}</button>`).join('');
   $('e-scope').hidden = pick.k === cur.k && pick.c === cur.c; $('e-rw').hidden = !(pick.k === 'exp' && cur.a > 0);
 }
 $('e-k').onclick = e => { const b = e.target.closest('button'); if (!b) return; pick.k = b.dataset.v; pick.c = pick.k === cur.k ? cur.c : pick.k === 'exp' ? 'Other' : pick.k === 'inc' ? REST : ''; pills(); $('e-k').querySelector('[aria-pressed=true]').focus(); };
@@ -1060,8 +1069,8 @@ function settings() {
   const row = body.contains(act) && act.closest('.raw, .cp, .cat'), keyOf = r => r.className + '|' + (r.dataset.r || r.dataset.n || r.dataset.k), idx = row ? [...row.querySelectorAll('input,select,button')].indexOf(act) : -1, rk = row && keyOf(row), sel = act.tagName === 'INPUT' && act.type === 'text' && [act.selectionStart, act.selectionEnd];
   const back = () => { body.scrollTop = y; if (!row) return; const n = [...body.querySelectorAll('.raw, .cp, .cat')].find(r => keyOf(r) === rk), el = n && [...n.querySelectorAll('input,select,button')][idx]; if (el) { el.focus({ preventScroll: true }); if (sel && el.type === 'text') el.setSelectionRange(...sel); } };
   if (tab === 'c') {
-    $('s-note').textContent = tr('Click a colour or a name to change it. Categories you added can be removed; their transactions move to Other.');
-    const part = (t, set, g) => `<h3>${t}</h3>` + Object.entries(set).map(([k, c]) => `<div class="cat" data-g="${g}" data-k="${esc(k)}"><input type="color" value="${c.c}" aria-label="${esc(tr('Colour of {0}', c.n))}"><input value="${esc(c.n)}" maxlength="40" aria-label="${tr('Category name')}">${c.own ? `<button type="button" class="ic" data-x aria-label="${esc(tr('Remove {0}', c.n))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>` : ''}</div>`).join('') + `<button type="button" class="btn" data-new="${g}" style="margin-top:8px">${tr('Add category')}</button>`;
+    $('s-note').textContent = tr('Click an icon or a name to change it. Categories you added can be removed; their transactions move to Other.');
+    const part = (t, set, g) => `<h3>${t}</h3>` + Object.entries(set).map(([k, c]) => `<div class="cat" data-g="${g}" data-k="${esc(k)}"><button type="button" class="pb" data-ci aria-label="${esc(tr('Icon and colour'))}: ${esc(c.n)}">${tile(look(`cat:${g}:${k}`, catO(g, k)))}</button><input value="${esc(c.n)}" maxlength="40" aria-label="${tr('Category name')}">${c.own ? `<button type="button" class="ic" data-x aria-label="${esc(tr('Remove {0}', c.n))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>` : ''}</div>`).join('') + `<button type="button" class="btn" data-new="${g}" style="margin-top:8px">${tr('Add category')}</button>`;
     body.innerHTML = part(tr('Spending'), EXP, 'exp') + part(tr('Income'), INC, 'inc'); back(); return;
   }
   $('s-note').textContent = tr('Type over a name to change how it is shown. Give two the same name and they merge. The arrow shows the bank texts behind a name. Both apply to past and future transactions.');
@@ -1076,6 +1085,8 @@ function settings() {
   }).join('') || `<p class="note" style="padding-top:14px">${tr('Nobody found.')}</p>`;
   back();
 }
+// при открытии фокус берёт само окно, а не крестик: иначе браузер его обводит. Tab, как и раньше, ведёт к первой кнопке
+for (const d of document.querySelectorAll('dialog')) { const open = d.showModal; d.tabIndex = -1; d.showModal = () => { open.call(d); d.focus({ preventScroll: true }); }; }
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => document.body.append($('toast')));
 $('b-set').onclick = () => { openCp = $('s-q').value = ''; settings(); $('set').showModal(); $('s-body').scrollTop = 0; };
 $('s-tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; b.focus(); $('s-q').value = ''; settings(); $('s-body').scrollTop = 0; } };
@@ -1090,11 +1101,12 @@ $('s-body').onchange = async e => {
     else { if (openCp === lc(from)) openCp = lc(to); if (await save(async () => { B = await rename(all.filter(o => o.n === from), from, to); })) toast(tr('Now shown as “{0}”', to), revert(B)); }
     settings(); return;
   }
-  if (ct) { const { g, k } = ct.dataset, [col, nm] = ct.querySelectorAll('input'), n = nm.value.trim(); if (!n) { nm.value = (g === 'exp' ? EXP : INC)[k].n; return; } const c = col.value, same = n === (g === 'exp' ? EXP : INC)[k].n, keepN = raw.settings.cats?.[g]?.[k]?.n || (g === 'exp' ? Core.CATS[k]?.[0] : k) || n; nm.defaultValue = nm.value; if (await save(async () => { b = await tweak('cats', d => ({ ...d, [g]: { ...(d[g] || {}), [k]: { n: same ? keepN : n, c } } })); })) toast(tr('Saved'), b); settings(); }
+  if (ct) { const { g, k } = ct.dataset, n = t.value.trim(), was = (g === 'exp' ? EXP : INC)[k].n; if (!n || n === was) { t.value = was; return; } t.defaultValue = t.value; if (await save(async () => { b = await tweak('cats', d => ({ ...d, [g]: { ...(d[g] || {}), [k]: { ...(d[g]?.[k] || {}), n } } })); })) toast(tr('Saved'), b); settings(); }
 };
 $('s-body').onclick = async e => {
   const t = e.target.closest('button'); if (!t) return; const cp = t.closest('.cp'), ct = t.closest('.cat'); let b, B = [];
   if ('lk' in t.dataset) { const n = cp.dataset.n; openLook(n, all.find(o => o.n === n && (o.a > 0 ? '+' : '-') === tab)); }
+  if ('ci' in t.dataset) openLook(`cat:${ct.dataset.g}:${ct.dataset.k}`, catO(ct.dataset.g, ct.dataset.k));
   if ('o' in t.dataset) { openCp = openCp === lc(cp.dataset.n) ? '' : lc(cp.dataset.n); settings(); [...$('s-body').querySelectorAll('.cp')].find(x => x.dataset.n === cp.dataset.n)?.querySelector('[data-o]').focus(); }
   if ('rc' in t.dataset && await save(async () => { b = await setShop(cp.dataset.n, tab === '+' ? 1 : -1, null); })) toast(tr('“{0}”: automatic category again', cp.dataset.n), b);
   if ('rn' in t.dataset) { const n = cp.dataset.n, ops = all.filter(o => o.n === n), rs = new Set(ops.map(o => lc(o.raw))), bs = new Set(ops.map(o => lc(o.bn)));
@@ -1271,14 +1283,15 @@ $('flow').onclick = e => { const g = e.target.closest('[data-k]'); if (g) card(g
 
 // ---------- карточка категории или источника дохода
 let ccK = '', ccM = '';
+const ccCat = k => k[0] === 'i' ? 'cat:inc:' + (INC[k.slice(2)] ? k.slice(2) : REST) : 'cat:exp:' + (EXP[k.slice(2)] ? k.slice(2) : 'Other');
 function card(k, mm = st.m) {
   ccK = k; ccM = mm; const t = k[0], id = k.slice(2), by = t === 'm' || t === 'p', inc = t === 'i' || t === 'p', kind = inc ? 'inc' : 'exp', m = mm;
   const mine = x => (byM[x] || []).filter(o => o.k === kind && (by ? o.n === id : o.c === id)), val = x => mine(x).reduce((a, o) => a + (inc ? o.a : -(o.e ?? o.a)), 0);
   const ops = by ? all.filter(o => o.k === kind && o.n === id) : [], last = ops[0], c = by ? (last ? cat(last) : { n: '', c: 'var(--rest)' }) : inc ? (INC[id] || INC[REST]) : (EXP[id] || EXP.Other);
   const V = ROW.map(val), mx = Math.max(...V, 1), have = ROW.filter(x => byM[x] && full(x) && x !== today().slice(0, 7)), avg = have.length ? have.reduce((a, x) => a + val(x), 0) / have.length : 0;
   const L = mine(m), v = val(m), q = L.filter(o => inc ? o.a > 0 : o.a < 0).length, yt = Object.keys(byM).filter(x => x.slice(0, 4) === m.slice(0, 4) && x <= m).reduce((a, x) => a + val(x), 0);
-  const lk = by ? look(id, last || { k: kind }) : { b: '', i: inc ? 'banknote' : CICON[id] || 'tag', c: c.c }, P = tile(lk, 'l'); $('cc-top').style.setProperty('--pc', lk.c); $('cc-h').textContent = by ? id : c.n;
-  $('cc-p').innerHTML = by ? pen(P) : P;
+  const lk = by ? look(id, last || { k: kind }) : look(ccCat(k), catO(kind, catId(ccCat(k))[1])), P = tile(lk, 'l'); $('cc-top').style.setProperty('--pc', lk.c); $('cc-h').textContent = by ? id : c.n;
+  $('cc-p').innerHTML = pen(P, '', !by);
   $('cc-v').textContent = kc(v); $('cc-v').className = inc ? 'inc' : '';
   $('cc-n').textContent = (by && c.n ? c.n + ' · ' : '') + `${mon(+m.slice(5) - 1)} ${m.slice(0, 4)}` + (avg && v && m !== today().slice(0, 7) && (!by || have.filter(x => val(x)).length >= 3) ? ' · ' + tr(v >= avg ? '{0}% above your average month' : '{0}% below your average month', Math.abs(Math.round((v / avg - 1) * 100))) : '');
   $('cc-ch').innerHTML = ROW.map((x, i) => `<button type="button" data-m="${x}" aria-pressed="${x === m}" aria-label="${mon(+x.slice(5) - 1)} ${x.slice(0, 4)}: ${kc(V[i])}"><span><i style="height:${V[i] ? Math.max(V[i] / mx * 100, 2) : 0}%;background:${lk.c}"></i></span>${mon(+x.slice(5) - 1)[0]}</button>`).join('');
@@ -1302,25 +1315,29 @@ $('cc-go').onclick = () => { $('cc').close(); $('mt').close(); st.m = ccM || st.
 
 // ---------- выбор логотипа, иконки и цвета. Меняется по нажатию: сначала на экране, потом в базе (слиянием, без чтения), как цвет счёта
 let lkN = '', lkO = null, lkT = 'b';
-$('cc-p').onclick = e => { if (e.target.closest('button')) openLook(ccK.slice(2), all.find(o => o.n === ccK.slice(2) && o.k === (ccK[0] === 'p' ? 'inc' : 'exp'))); };
+$('cc-p').onclick = e => { if (!e.target.closest('button')) return; if ('ci'.includes(ccK[0])) { const n = ccCat(ccK); openLook(n, catO(...catId(n))); } else openLook(ccK.slice(2), all.find(o => o.n === ccK.slice(2) && o.k === (ccK[0] === 'p' ? 'inc' : 'exp'))); };
 $('e-p').onclick = () => openLook(cur.n, cur);
 $('g-p').onclick = () => openLook(rg.n, { k: 'exp', c: rg.c });
-function openLook(n, o) { lkN = n; lkO = o || { k: 'exp', c: 'Other' }; lkT = look(n, lkO).b ? 'b' : 'i'; $('lk-q').value = ''; $('lk-n').textContent = lkO.t || n; drawLook(); $('lk').showModal(); lookTo(); }
+const IGR = [['Food and drink', 'utensils coffee pizza croissant cake ice-cream-cone beer wine'], ['Shopping', 'shopping-basket shopping-cart shopping-bag store package gift shirt gem'], ['Around the house', 'house building-2 sofa lamp hammer key zap droplet wifi smartphone'], ['Transport and travel', 'bus train-front car bike fuel plane globe tree-palm mountain umbrella'], ['Health and beauty', 'heart-pulse pill dumbbell scissors sparkles'], ['Free time', 'ticket clapperboard music gamepad-2 camera palette book-open'], ['Study and work', 'graduation-cap briefcase laptop pencil'], ['Money', 'banknote wallet credit-card piggy-bank landmark receipt trending-up chart-line arrow-left-right'], ['People and pets', 'user users baby paw-print']];
+// всё, что не попало в группы, — в «Другое», чтобы новая иконка не потерялась
+const icoGroups = () => { const left = new Set(Object.keys(Brands.ICONS)), G = IGR.map(([n, s]) => [n, s.split(' ').filter(i => left.delete(i))]); return [...G, ['Other', [...left]]].filter(([, L]) => L.length); };
+function openLook(n, o) { lkN = n; lkO = o || { k: 'exp', c: 'Other' }; lkT = canLogo(lkO) && look(n, lkO).b ? 'b' : 'i'; $('lk-bar').hidden = !canLogo(lkO); $('lk-h').textContent = tr(canLogo(lkO) ? 'Logo, icon and colour' : 'Icon and colour'); $('lk-q').value = ''; $('lk-n').textContent = lkO.t || n; drawLook(); $('lk').showModal(); lookTo(); }
 // показать в сетке выбранное
 const lookTo = () => { const g = $('lk-g'), b = g.querySelector('[aria-pressed=true]'); g.scrollTop = b ? b.offsetTop - g.offsetTop - (g.clientHeight - b.offsetHeight) / 2 : 0; };
 function drawLook() {
-  const x = look(lkN, lkO), w = looks(lkN), q = Brands.norm($('lk-q').value), logo = lkT === 'b', auto = !w.v && !w.c;
-  $('lk-p').innerHTML = tile(x, 'l'); $('lk-s').textContent = x.b ? tr('Logo of {0}', Brands.LIST[x.b][0]) : auto && lkO.k !== 'goal' ? tr('Icon of the category') : ''; $('lk-r').hidden = auto;
-  for (const b of $('lk-t').children) b.setAttribute('aria-pressed', b.dataset.t === lkT); $('lk-q').style.visibility = logo ? '' : 'hidden';
-  const key = lkT + q; if ($('lk-g').dataset.key !== key) { $('lk-g').dataset.key = key; // сетка перерисовывается, только когда меняется её состав
+  const x = look(lkN, lkO), w = looks(lkN), q = Brands.norm($('lk-q').value), logo = lkT === 'b', auto = !w.v && (!w.c || !!lkO.own);
+  $('lk-p').innerHTML = tile(x, 'l'); $('lk-s').textContent = x.b ? tr('Logo of {0}', Brands.LIST[x.b][0]) : lkO.k === 'cat' ? tr('Those without a logo of their own get this icon too.') : auto && lkO.k !== 'goal' ? tr('Icon of the category') : ''; $('lk-r').hidden = auto;
+  for (const b of $('lk-t').children) b.setAttribute('aria-pressed', b.dataset.t === lkT); $('lk-g').classList.toggle('icn', !logo); $('lk-q').style.visibility = logo ? '' : 'hidden';
+  const key = lkT + q + LANG; if ($('lk-g').dataset.key !== key) { $('lk-g').dataset.key = key; // сетка перерисовывается, только когда меняется её состав
     $('lk-g').innerHTML = logo ? Object.entries(Brands.LIST).filter(([, b]) => !q || Brands.norm(b[0]).includes(q) || b[2].includes(q)).sort((a, b) => a[1][0].localeCompare(b[1][0], 'cs')).map(([id, b]) => `<button type="button" data-v="b:${id}" title="${esc(b[0])}" aria-label="${esc(b[0])}"><img class="pc h" src="logos/${id}.webp" alt="" loading="lazy" style="--pc:${b[1]}"></button>`).join('') || `<p class="note">${tr('No such logo yet. Pick an icon instead.')}</p>`
-      : Object.keys(Brands.ICONS).map(i => `<button type="button" data-v="i:${i}" aria-label="${i.replace(/-/g, ' ')}">${svgI(i)}</button>`).join(''); }
+      : icoGroups().map(([n, L]) => `<h4>${tr(n)}</h4>` + L.map(i => `<button type="button" data-v="i:${i}" aria-label="${i.replace(/-/g, ' ')}">${svgI(i)}</button>`).join('')).join(''); }
   const v = x.b ? 'b:' + x.b : 'i:' + x.i; for (const b of $('lk-g').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === v);
   $('lk-c').innerHTML = swatch(hex(w.c, ''), hex(x.base, '#8e959b'));
 }
 async function setLook(ch) {
-  const n = lkN, k = lc(n), next = { ...looks(n), ...ch }; lookNow[k] = next; drawLook(); let ok = 1;
-  try { await db.doc('settings/looks').update({ items: { [k]: next } }); } catch (e) { ok = failed(e); }
+  if (ch.v?.startsWith('b:') && !canLogo(lkO)) return;
+  const n = lkN, k = lc(n), ci = catId(n), next = { ...looks(n), ...ch }; lookNow[k] = next; drawLook(); let ok = 1;
+  try { await (ci ? db.doc('settings/cats').update({ [ci[0]]: { [ci[1]]: { i: next.v.slice(2), c: next.c } } }) : db.doc('settings/looks').update({ items: { [k]: next } })); } catch (e) { ok = failed(e); }
   if (lookNow[k] === next) delete lookNow[k]; if (!ok) { draw(); if (lkN === n) drawLook(); }
 }
 $('lk-t').onclick = e => { const b = e.target.closest('button'); if (b) { lkT = b.dataset.t; drawLook(); lookTo(); } };
@@ -1328,7 +1345,7 @@ $('lk-q').oninput = () => { drawLook(); $('lk-g').scrollTop = 0; };
 $('lk-g').onclick = e => { const b = e.target.closest('button'); if (b) setLook({ v: b.dataset.v }); };
 $('lk-c').onclick = e => { const b = e.target.closest('button'); if (b) setLook({ c: b.dataset.c }); };
 $('lk-c').onchange = e => { if (e.target.type === 'color') setLook({ c: e.target.value }); };
-$('lk-r').onclick = () => setLook({ v: '', c: '' });
+$('lk-r').onclick = () => setLook(lkO.own ? { v: '' } : { v: '', c: '' }); // у добавленной категории своего цвета по умолчанию нет, поэтому он остаётся
 
 // ---------- ближайшие 30 дней
 function drawUp() {
@@ -1352,9 +1369,9 @@ const goalMo = (g, more = 0) => Math.max(1, (+g.by.slice(0, 4) - +today().slice(
 const goalFrom = g => [Money.shift(g.h[0].d, -1), Money.shift(today(), -6)].sort()[0];
 // «Общий баланс» и «Накопления»: иконка и цвет хранятся там же, где у целей. Без своего цвета берём цвет темы
 const CARDS = { tot: ['Total balance', 'wallet', '#8fb5e3', 'var(--sv)'], sav: ['Savings', 'piggy-bank', '#9ccfa4', 'var(--in)'] }, cardO = k => ({ k: 'goal', t: tr(CARDS[k][0]), i: CARDS[k][1], c: CARDS[k][2] });
-const cardLook = k => { const x = look('card:' + k, cardO(k)); return x.b || hex(looks('card:' + k).c, '') ? x : { ...x, c: CARDS[k][3] }; };
+const cardLook = k => { const x = look('card:' + k, cardO(k)); return hex(looks('card:' + k).c, '') ? x : { ...x, c: CARDS[k][3] }; };
 const setBox = (id, tl, k) => { const x = cardLook(k); $(id).style.setProperty('--ac', x.c); $(tl).innerHTML = tile(x, 'm'); };
-const pen = (p, at = '') => `<button type="button" class="pb" ${at} aria-label="${esc(tr('Logo, icon and colour'))}">${p}<span class="pn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS.pencil}</svg></span></button>`;
+const pen = (p, at = '', only) => `<button type="button" class="pb" ${at} aria-label="${esc(tr(only ? 'Icon and colour' : 'Logo, icon and colour'))}">${p}<span class="pn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Brands.ICONS.pencil}</svg></span></button>`;
 function needM(M) { const own = LIVE.filter(x => x.own), cov = new Set(own.map(x => x.c)); return (Core.median(M.map(x => x.exp - [...cov].reduce((a, c) => a + (x.cats[c] || 0), 0))) || 0) + own.reduce((a, x) => a + x.v, 0); }
 // накопления по дням: отмеченные счета плюс отложенное на цели, которые лежат не на них
 function savHist() {
@@ -1428,13 +1445,13 @@ function forecast() {
 const MT = {
   tot() {
     const on = bals.filter(b => b.set).map(b => [b, czk(b)]).sort((a, b) => b[1] - a[1]), ch = hist.length > 20 ? chartBox(hist, 150, tr('Since {0}: {1}', hy(hist[0][0]), sign(hist.at(-1)[1] - hist[0][1])), 'var(--ac)') : null;
-    const x = cardLook('tot'); return { t: tr('Total balance'), p: pen(tile(x, 'l'), 'data-gl'), c: x.c, v: on.length ? kc(TOTAL) : '—', n: tr('Everything on accounts and in cash'), on: ch?.on,
+    const x = cardLook('tot'); return { t: tr('Total balance'), p: pen(tile(x, 'l'), 'data-gl', 1), c: x.c, v: on.length ? kc(TOTAL) : '—', n: tr('Everything on accounts and in cash'), on: ch?.on,
       html: (ch?.html || '') + mrow(tr('Free'), kc(SV.free), '', SV.free < 0 ? 'exp' : '') + mrow(tr('Set aside'), kc(SV.sav)) + `<h3>${tr('By account')}</h3>` + on.map(([b, v]) => trow(`<span style="--ac:${accCol(b.acc)}">${accPic(b.acc)}</span>`, accName(b.acc), pct(v, TOTAL), kc(v), `data-acc="${esc(b.acc)}"`)).join('') };
   },
   sav() {
     const H = SV.H, S = H.length > 1 && H.some(x => x[1] !== H[0][1]), ch = S ? chartBox(H, 150, tr('Since {0}: {1}', hy(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)') : null, A = bals.filter(b => b.set && savs().includes(b.acc)), pick = bals.filter(b => b.set || savs().includes(b.acc)), log = goals.flatMap(g => (g.h || []).map(x => ({ ...x, g }))).sort((a, b) => a.d !== b.d ? a.d < b.d ? 1 : -1 : (a.at || '') < (b.at || '') ? 1 : -1);
     const where = A.map(b => { const G = goals.filter(g => g.acc === b.acc), s = G.reduce((a, g) => a + (g.s || 0), 0), v = czk(b); return trow(`<span style="--ac:${accCol(b.acc)}">${accPic(b.acc)}</span>`, accName(b.acc), s > v + 1 ? tr('goals here add up to {0}, more than there is', kc(s)) : s ? tr('for goals: {0}', kc(s)) : '', kc(v), `data-acc="${esc(b.acc)}"`); }).join('') + goals.filter(g => !held(g) && g.s).map(g => trow(tile(goalLook(g)), g.n, tr('set aside for a goal'), kc(g.s), `data-g="${esc(g.id)}"`)).join('');
-    const x = cardLook('sav'); return { t: tr('Savings'), p: pen(tile(x, 'l'), 'data-gl'), c: x.c, v: kc(SV.sav), n: tr('Money for goals plus savings accounts'), on: ch?.on,
+    const x = cardLook('sav'); return { t: tr('Savings'), p: pen(tile(x, 'l'), 'data-gl', 1), c: x.c, v: kc(SV.sav), n: tr('Money for goals plus savings accounts'), on: ch?.on,
       html: (ch?.html || '') + (H.length ? mrow(tr('This month'), sign(back(H, today().slice(0, 7) + '-01'))) + (H.length > 90 ? mrow(tr('Last 90 days'), sign(H.at(-1)[1] - H.at(-91)[1])) : '') : '') + mrow(tr('Share of all money'), pct(SV.sav, TOTAL)) + (where ? `<h3>${tr('What it is made of')}</h3>${where}` : '')
         + (!pick.length ? '' : `<h3>${tr('Savings accounts')}</h3><p class="note">${tr('Mark the accounts where you keep savings. They count in full.')}</p><div class="pills" style="margin-top:8px">${pick.map(b => `<button type="button" data-sav="${esc(b.acc)}" aria-pressed="${savs().includes(b.acc)}" style="--ac:${accCol(b.acc)}">${accPic(b.acc, 's')}${esc(accName(b.acc))}</button>`).join('')}</div>`)
         + (log.length ? `<h3>${tr('Top-ups')}</h3>` + log.slice(0, 20).map(x => mrow(esc(x.g.n), sign(x.v), x.o ? tr('was there already') : hy(x.d), x.o ? '' : x.v > 0 ? 'inc' : 'exp')).join('') : '') };
@@ -1482,7 +1499,7 @@ const MT = {
     const x = goalLook(g), left = goalLeft(g), h = goalH(g), own = h.filter(y => !y.o), T = today(), age = own.length ? Money.gapDays(own.reduce((a, y) => y.d < a ? y.d : a, T), T) : 0, pace = age >= 28 ? own.filter(y => y.d > Money.shift(T, -90)).reduce((a, y) => a + y.v, 0) / Math.min(age, 90) * 30.42 : 0;
     const H = []; if (g.h?.length) { const D = {}, from = goalFrom(g); for (const y of own) D[y.d] = (D[y.d] || 0) + y.v; let v = g.s || 0; for (let d = T; d >= from && H.length < 366; d = Money.shift(d, -1)) { H.unshift([d, r2(v)]); v -= D[d] || 0; } }
     const S = H.length > 1 && H.some(y => y[1] !== H[0][1]), ch = S ? chartBox(H, 110, tr('Since {0}: {1}', hy(H[0][0]), sign(H.at(-1)[1] - H[0][1])), 'var(--ac)') : null;
-    return { t: g.n, c: x.c, p: pen(tile(x, 'l'), 'data-gl'), v: kc(g.s || 0), n: tr('of {0}', kc(g.t)) + ' · ' + goalP(g) + '%', on: ch?.on,
+    return { t: g.n, c: x.c, p: pen(tile(x, 'l'), 'data-gl', 1), v: kc(g.s || 0), n: tr('of {0}', kc(g.t)) + ' · ' + goalP(g) + '%', on: ch?.on,
       html: `<span class="gb"><i style="width:${goalP(g)}%"></i></span><div class="acts" style="margin:14px 0 10px"><button type="button" class="btn go" data-ga="1">${tr('Add money')}</button>${g.s ? `<button type="button" class="btn" data-ga="-1">${tr('Take out')}</button>` : ''}<button type="button" class="btn txt" data-ge>${tr('Edit')}</button></div>`
         + (left ? mrow(tr('Still need'), kc(left)) + (g.by ? mrow(tr('To make it by {0}', hy(g.by)), tr('{0} a month', kc(left / goalMo(g)))) : '') + (pace > 0 ? mrow(tr('At your pace'), left / pace > 120 ? tr('over 10 years') : my(Money.shift(T, Math.round(left / pace * 30.42))), tr('{0} a month', kc(pace))) : '') : mrow(tr('Goal'), tr('reached'), '', 'inc')) + (held(g) ? mrow(tr('Kept in'), esc(accName(g.acc))) : '')
         + (ch?.html || '') + (h.length ? `<h3>${tr('Top-ups')}</h3>` + h.map((y, i) => [y, i]).reverse().map(([y, i]) => `<div class="mr"><span>${y.o ? tr('was there already') : hy(y.d)}</span><b class="${y.o ? '' : y.v > 0 ? 'inc' : 'exp'}">${sign(y.v)}</b>${g.h ? `<button type="button" class="ic" data-hx="${i}" aria-label="${esc(tr('Delete'))}: ${esc(sign(y.v))}"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>` : ''}</div>`).join('') : `<p class="note">${tr('Top-ups will be listed here.')}</p>`) };
