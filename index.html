@@ -163,6 +163,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
  <div class="cf"><div><h2>Theme</h2><p class="note">Light, dark, or matching your device.</p></div><div class="seg" id="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div></div>
  <div class="cf"><div><h2>Accounts</h2><p class="note">Banks and wallets that make up the total. Click one to set its balance or colour, or to remove it.</p></div><button class="btn" id="b-na" type="button">Add account</button></div>
  <div class="pills" id="banks" role="group" aria-label="Accounts" style="margin-top:12px"></div>
+ <div class="cf cf2"><div><h2>Auto import</h2><p class="note">Bank letters about payments will become transactions by themselves. You can get the letters ready now.</p></div><button class="btn" id="b-ai" type="button">How to set up</button></div>
  <div class="cf cf2"><div><h2>Names and categories</h2><p class="note">Who you pay and who pays you: names, logos, categories.</p></div><button class="btn" id="b-set" type="button">Edit</button></div>
  <div class="cf cf2"><div><h2>Account</h2><p class="note" id="me"></p></div><button class="btn" id="b-out" type="button">Sign out</button></div>
  <div class="cf cf2"><div><h2>Data</h2><p class="note">All transactions as a CSV file for Excel or Google Sheets.</p></div><button class="btn" id="b-csv" type="button" hidden>Export all as CSV</button></div>
@@ -266,6 +267,9 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 .bc.add{flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:64px;box-shadow:none;border:1px dashed var(--rule);color:var(--soft)}.bc.add:hover{color:var(--ink)}.bc.add svg{width:20px;height:20px;flex:none}
 .bc.hm .l{font-size:14px;line-height:1.3;color:var(--soft)}.bc.hm b{font-size:25px;line-height:1.25;font-weight:300;margin-top:10px;font-variant-numeric:proportional-nums}.vd{display:flex;align-items:center;gap:7px;font-size:13px;margin-top:2px}.vd i{width:7px;height:7px;border-radius:50%;flex:none}
 #kpi .inc dd{color:var(--in)}#kpi .exp dd{color:var(--out)}#kpi div dt{color:var(--soft)}.bc.big .hd{margin-bottom:8px}.dn{font-size:38px;font-weight:300;font-style:normal;font-variant-numeric:proportional-nums}
+/* автоимпорт: шаги для выбранного банка */
+#ai{width:min(600px,calc(100vw - 20px))}#ai-b{margin-top:12px}#ai h3{display:flex;align-items:center;gap:10px;margin:24px 0 8px;font-size:15px;color:var(--ink)}#ai h3 i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--hi);font-style:normal;font-size:12.5px}
+#ai ul{list-style:none;margin:0;padding:0 0 0 34px;display:grid;gap:9px}#ai li{position:relative;font-size:14.5px;line-height:1.45;text-wrap:pretty}#ai li:before{content:"";position:absolute;left:-15px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--mute)}#ai li b{font-weight:500}#ai .off{opacity:.62}#ai-s>.note{margin-top:18px;text-wrap:pretty}@media(max-width:560px){#ai ul{padding-left:15px}#ai li:before{left:-13px}}
 /* окно показателя или цели */
 #mt-top{--pc:var(--ac)}#mt-b{margin-top:4px}#mt-b h3{margin:22px 0 4px}#mt-b>.note{margin-top:14px;text-wrap:pretty}#mt-b .mc+.note{margin:4px 0 8px;min-height:20px}.mc{position:relative;margin-top:14px;touch-action:pan-y}.mc svg{display:block;width:100%;overflow:visible}
 .mr{display:flex;align-items:center;gap:12px;padding:9px 0;min-height:42px;border-bottom:1px solid var(--hair)}.mr>span{flex:1}.mr small{display:block;font-size:12px;color:var(--soft)}.mr b{flex:none;max-width:58%;text-align:right}.mr .ic{margin:-6px -8px -6px -4px}
@@ -390,6 +394,8 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
  <div id="lk-g"></div>
  <h3 id="lk-ch">Colour</h3><div class="sws" id="lk-c" role="radiogroup" aria-labelledby="lk-ch"></div>
  <div class="acts"><button class="btn go" type="button" data-x>Done</button><button class="btn txt" type="button" id="lk-r">Choose automatically</button></div></dialog>
+<dialog id="ai" aria-labelledby="ai-h"><div class="dh"><h2 id="ai-h">Auto import from bank letters</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+ <div class="pills" id="ai-b" role="group" aria-label="Choose a bank"></div><div id="ai-s"></div></dialog>
 <dialog id="mt" aria-labelledby="mt-h"><div id="mt-top"><span id="mt-p"></span><div><h2 id="mt-h"></h2><p class="note" id="mt-n"></p><span id="mt-v"></span></div><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div id="mt-b"></div></dialog>
 <dialog id="gd" aria-labelledby="gd-h"><form method="dialog" id="gd-f"><div class="dh"><h2 id="gd-h">New goal</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <label>Name<input id="gd-n" maxlength="40" autocomplete="off" placeholder="Safety cushion"></label>
@@ -407,11 +413,11 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=7"></script>
-<script src="core.js?v=7"></script>
-<script src="money.js?v=7"></script>
-<script src="brands.js?v=7"></script>
-<script src="lang.js?v=7"></script>
+<script src="platform.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="money.js?v=8"></script>
+<script src="brands.js?v=8"></script>
+<script src="lang.js?v=8"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -506,7 +512,8 @@ const RU = L10N.ru = {
   'Too many questions for now. Try again later.': 'Слишком много вопросов подряд. Попробуй позже.', 'Something went wrong. Try again.': 'Что-то пошло не так. Попробуй ещё раз.', 'Photo of a receipt': 'Фото чека', 'Reading the receipt…': 'Читаю чек…', 'Check it and press Add.': 'Проверь и нажми «Добавить».',
   'Could not read the receipt. Type it instead.': 'Не получилось прочитать чек. Впиши вручную.', 'Receipt': 'Чек', 'By month': 'По месяцам', 'Show transactions': 'Показать операции', 'This month': 'Этот месяц', 'Average month': 'Средний месяц', 'This year': 'С начала года',
   'Purchases': 'Покупок', 'Average payment': 'Средний чек', 'Who paid, last 12 months': 'Кто платил, за 12 месяцев', 'Where, last 12 months': 'Где, за 12 месяцев', '{0}% above your average month': 'на {0}% больше среднего месяца', '{0}% below your average month': 'на {0}% меньше среднего месяца',
-  '{0} of the month': '{0} от всего месяца', 'Nothing that day.': 'В этот день ничего не было.', 'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
+  '{0} of the month': '{0} от всего месяца', 'Nothing that day.': 'В этот день ничего не было.', 'Auto import': 'Автоимпорт', 'Bank letters about payments will become transactions by themselves. You can get the letters ready now.': 'Письма банка о платежах сами станут операциями. Подготовить письма можно уже сейчас.', 'How to set up': 'Как настроить', 'Auto import from bank letters': 'Автоимпорт из писем банка', 'Choose a bank': 'Выбери банк', 'On a computer, open {0}, click the profile icon at the top right and choose {1}.': 'На компьютере открой {0}, нажми на значок профиля справа вверху и выбери {1}.', 'Press {0} for incoming payments, outgoing payments and card payments.': 'Нажми {0} у входящих платежей, исходящих и платежей картой.', 'Turn on the balance too ({0}), once a day: the statement does not have it.': 'Включи и остаток ({0}) раз в день: в выписке его нет.', 'Choose e-mail as the way to get them. SMS is paid.': 'Способ доставки выбери e-mail. SMS платные.', 'Leave your address in the bank as it is: there is only one for all its letters. Set up forwarding instead.': 'Свой адрес в банке не меняй: он один для всех писем. Вместо этого настрой пересылку.', 'On a computer, open {0} and go to {1}.': 'На компьютере открой {0} и перейди в {1}.', 'Choose the account, type the new mailbox in {0} and press {1}.': 'Выбери счёт, впиши новый ящик в {0} и нажми {1}.', 'Open {0} and tick {1}. Leave the amounts empty and press {2} at the bottom.': 'Открой {0} и отметь: {1}. Суммы оставь пустыми и нажми {2} внизу.', 'Turn on {0} for every day too.': 'Включи и {0} на каждый день.', 'The separate {1} section has its own {0}: leave that one off, or one purchase will bring two letters.': 'В отдельном разделе {1} есть своя {0}: её не включай, иначе об одной покупке придёт два письма.', 'Press {0} and choose {1} over 1 Kč.': 'Нажми {0} и выбери {1} больше 1 Kč.', 'Type the new mailbox in {0} and press {1}.': 'Впиши новый ящик в поле {0} и нажми {1}.', 'A separate mailbox': 'Отдельный ящик', 'Create a new Google account with a new Gmail address, only for bank letters.': 'Создай новый аккаунт Google с новым адресом Gmail, только для писем банка.', 'Turn on two-step verification in it.': 'Включи в нём двухэтапную проверку.', 'One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.': 'Одного ящика хватит на все банки. В Aerarium входи как раньше, через свой обычный аккаунт.', 'Turn on letters in the bank': 'Письма в банке', 'Forward the letters to the new mailbox': 'Пересылка в новый ящик', 'In your main Gmail, open Settings → Forwarding and POP/IMAP, add the new mailbox and confirm it with the link that arrives there.': 'В основной почте Gmail открой Настройки → «Пересылка и POP/IMAP», добавь новый ящик и подтверди его по ссылке из письма.', 'Do not turn on forwarding for everything, or all your mail will go there.': 'Не включай пересылку для всей почты, иначе туда уйдут все письма.', 'When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.': 'Когда придёт первое письмо банка, открой его, нажми ⋮ → «Фильтровать похожие письма», создай фильтр и отметь «Переслать».', 'Connect to the app': 'Подключение к приложению', 'This step is not ready yet, it will appear here. Until then the letters collect in the new mailbox.': 'Этот шаг ещё не готов, он появится здесь. Пока письма просто копятся в новом ящике.', 'Names in the bank may differ a little.': 'Названия в банке могут немного отличаться.', 'Revolut does not seem to offer a letter for every payment. For now, import its statement as a CSV file.': 'Похоже, Revolut не присылает письма о каждой оплате. Пока загружай его выписку файлом CSV.',
+  'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
   'A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.': 'Обычная покупка за последние 90 дней против полугода до них. Причина может быть и в больших корзинах, не только в ценах.',
   'Add a goal, or mark an account as savings.': 'Добавь цель или отметь счёт как накопительный.', 'All money lasts': 'Всех денег хватит на', 'All your money by the dates of the goals': 'Сколько всего денег будет к датам целей', 'Almost enough': 'Почти хватает', 'As now': 'Как сейчас',
   'At the usual pace': 'В обычном темпе', 'At your pace': 'В твоём темпе', 'Best month': 'Лучший месяц', 'By account': 'По счетам', 'Can I manage all goals': 'Потяну ли все цели', 'Counted from your records of lent and borrowed money.': 'По твоим записям о том, кто кому сколько дал.',
@@ -1101,7 +1108,42 @@ $('s-body').onclick = async e => {
 
 // выписки
 let fresh = {}, freshBal = {};
-const openImp = () => { setTab('cfg'); $('im').scrollIntoView({ block: 'start' }); };
+const openImp = () => { openAdd(); $('im').scrollIntoView({ block: 'start' }); };
+
+// автоимпорт: как включить письма в каждом банке. Названия кнопок — как в самом банке, по-чешски
+const AI = {
+  cs: ['George', () => [
+    tr('On a computer, open {0}, click the profile icon at the top right and choose {1}.', czl('George'), czl('Informační zprávy')),
+    tr('Press {0} for incoming payments, outgoing payments and card payments.', czl('Aktivovat')),
+    tr('Turn on the balance too ({0}), once a day: the statement does not have it.', czl('Zůstatek')),
+    tr('Choose e-mail as the way to get them. SMS is paid.'),
+    tr('Leave your address in the bank as it is: there is only one for all its letters. Set up forwarding instead.')], 1],
+  ob: ['ČSOB', () => [
+    tr('On a computer, open {0} and go to {1}.', czl('Internetbanking'), czl('Nastavení → Moje info → Účty a platby')),
+    tr('Choose the account, type the new mailbox in {0} and press {1}.', czl('Telefonní číslo a e-mail'), czl('Uložit')),
+    tr('Open {0} and tick {1}. Leave the amounts empty and press {2} at the bottom.', czl('Zaúčtovaná platba'), ['E-mail', 'Tuzemská platba', 'Zahraniční platba', 'Platba kartou', 'Příchozí platba', 'Odchozí platba'].map(czl).join(', '), czl('Uložit')),
+    tr('Turn on {0} for every day too.', czl('Pravidelné informace o zůstatku')),
+    tr('The separate {1} section has its own {0}: leave that one off, or one purchase will bring two letters.', czl('Platba kartou'), czl('Karty'))]],
+  uc: ['UniCredit', () => [
+    tr('On a computer, open {0} and go to {1}.', czl('Online Banking'), czl('Nastavení → Notifikace')),
+    tr('Press {0} and choose {1} over 1 Kč.', czl('Vytvořit notifikace pro transakce'), czl('Všechny transakce')),
+    tr('Type the new mailbox in {0} and press {1}.', czl('Emailová adresa'), czl('Uložit'))]],
+  rv: ['Revolut'],
+}, czl = s => `<b lang="cs">${s}</b>`;
+let aiB = '';
+function drawAi() {
+  $('ai-b').innerHTML = Object.keys(AI).map(id => `<button type="button" data-b="${id}" aria-pressed="${id === aiB}"${acSt(id)}>${accPic(id, 's')}${esc(accName(id))}</button>`).join('');
+  const [, steps, fwd] = AI[aiB], S = !steps ? [] : [
+    [tr('A separate mailbox'), [tr('Create a new Google account with a new Gmail address, only for bank letters.'), tr('Turn on two-step verification in it.'), tr('One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.')]],
+    [tr('Turn on letters in the bank'), steps()],
+    fwd && [tr('Forward the letters to the new mailbox'), [tr('In your main Gmail, open Settings → Forwarding and POP/IMAP, add the new mailbox and confirm it with the link that arrives there.'), tr('Do not turn on forwarding for everything, or all your mail will go there.'), tr('When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.')]],
+    [tr('Connect to the app'), [tr('This step is not ready yet, it will appear here. Until then the letters collect in the new mailbox.')], 1],
+  ].filter(Boolean);
+  $('ai-s').innerHTML = S.map(([h, L, off], i) => `<div${off ? ' class="off"' : ''}><h3><i>${i + 1}</i>${h}</h3><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')
+    + (steps ? `<p class="note">${tr('Names in the bank may differ a little.')}</p>` : `<p class="note">${tr('Revolut does not seem to offer a letter for every payment. For now, import its statement as a CSV file.')}</p><div class="acts"><button type="button" class="btn go" data-imp>${tr('Import a statement')}</button></div>`);
+}
+$('b-ai').onclick = () => { aiB ||= banks().find(id => AI[id]) || 'cs'; drawAi(); $('ai').showModal(); $('ai').scrollTop = 0; };
+$('ai').addEventListener('click', e => { const b = e.target.closest('[data-b],[data-imp]'); if (!b) return; if (b.dataset.b) { aiB = b.dataset.b; drawAi(); $('ai-b').querySelector(`[data-b="${aiB}"]`).focus(); } else { $('ai').close(); openImp(); } });
 $('lead').onclick = e => { if (e.target.id === 'b-imp2') openImp(); };
 async function read(files) {
   const out = []; fresh = {}; freshBal = {}; let n = 0;

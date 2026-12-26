@@ -83,7 +83,7 @@ globalThis.Core = (() => {
         const L = String(r[at('detaily transakce 1')] ?? '').split(/\r?\n/).map(sp).filter(Boolean), m = L.length > 1 && L.at(-1).match(/^(.+?)\s*\((\d\d)\.(\d\d)\.(\d{4})\)$/);
         const atm = m && /bankomat/i.test(m[1]), who = g('příjemce'), acc = g('číslo účtu protistrany');
         // У продавца после названия страна и город: «Tesco Praha Novy Smich-CZE-Praha 5»
-        t = { d, a, n: atm ? 'ATM withdrawal' : (m ? who.replace(/-[A-Z]{3}-.*$/, '') : who) || 'Bank transfer', t: atm ? 'Výběr hotovosti' : m ? 'Platba kartou' : 'Převod', x: 'UniCredit' };
+        t = { d, a, n: atm ? (a > 0 ? 'Cash deposit' : 'ATM withdrawal') : (m ? who.replace(/-[A-Z]{3}-.*$/, '') : who) || 'Bank transfer', t: atm ? (a > 0 ? 'Vklad hotovosti' : 'Výběr hotovosti') : m ? 'Platba kartou' : 'Převod', x: 'UniCredit' };
         if (m) t.p = `${m[4]}-${m[3]}-${m[2]}`;
         const note = atm ? who : m ? '' : L.slice(1).join(' ') || (!who && acc ? acc + (g('kód banky protistrany') ? '/' + g('kód banky protistrany') : '') : '');
         if (note) t.s = note.slice(0, 120);
@@ -95,7 +95,7 @@ globalThis.Core = (() => {
         if (!m && msg) t.s = msg.slice(0, 120);
         key = ['ob', d, a.toFixed(2), num(g('zůstatek')).toFixed(2)].join('|');
       } else {
-        t = { d, a, n: g('název protiúčtu') || (/hotovost/i.test(g('typ transakce')) ? 'ATM withdrawal' : g('typ transakce') || 'Transaction'), t: g('typ transakce'), b: g('kategorie'), x: 'ČS' };
+        t = { d, a, n: g('název protiúčtu') || (/hotovost/i.test(g('typ transakce')) ? (a > 0 ? 'Cash deposit' : 'ATM withdrawal') : g('typ transakce') || 'Transaction'), t: g('typ transakce'), b: g('kategorie'), x: 'ČS' };
         const vs = g('variabilní symbol').padStart(8, '0').match(/^(\d\d)(\d\d)(20\d\d)$/); if (vs && /kartou/i.test(t.t) && +vs[2] <= 12) t.p = `${vs[3]}-${vs[2]}-${vs[1]}`; // день покупки
         if (g('poznámka')) t.s = g('poznámka').slice(0, 120);
         key = ['cs', d, a.toFixed(2), low(g('název protiúčtu')), g('variabilní symbol').replace(/^0+/, ''), low(t.t)].join('|');
@@ -151,7 +151,7 @@ globalThis.Core = (() => {
     const me = (R.people || []).some(p => hay.includes(low(p)));
     let k = t.k, c = t.c || '', by = own ? '' : 'auto';
     if (!k) {
-      if (/vklad na kartu|výběr hotovosti/i.test(t.t)) k = 'move';
+      if (/vklad (na kartu|hotovosti)|výběr (hotovosti|z bankomatu)|hotovostní (vklad|výběr)/i.test(t.t)) k = 'move';
       else if (t.a > 0) k = find(R.inc, 's') ? 'inc' : /kartou|refund/i.test(t.t) ? 'exp' : me || (sp(t.n).split(' ').length === 2 && !firm.test(t.n)) ? 'debt' : find(R.rules, 'c') ? 'exp' : 'inc'; // деньги от продавца — это возврат
       else k = me ? 'debt' : 'exp';
     }
