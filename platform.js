@@ -89,6 +89,18 @@
       doc: path => docApi(F.doc(fs, root + path)),
       // Пачка записей одним запросом (до 500 операций): b.set(db.doc(path), data), потом b.commit()
       batch: () => { const b = F.writeBatch(fs); return { set: (d, data) => { b.set(d.ref, data); }, commit: () => write(b.commit()) }; },
+      // Ящик автоимпорта: скрипт из почты (letters.gs) кладёт сюда письма банков, приложение разбирает их и удаляет. Доступ — в firestore.rules
+      inbox: key => {
+        const r = F.doc(fs, 'inbox/' + key), c = F.collection(r, 'mail'), { projectId, apiKey } = fs.app.options;
+        return {
+          url: `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/inbox/${key}/mail?key=${apiKey}&documentId=`,
+          // Здесь нужен ответ самого сервера: без него неизвестно, примет ли база письма
+          open: () => Promise.race([F.setDoc(r, { uid: u.uid }), new Promise((_, no) => setTimeout(no, 10000, new Error('No answer from the server')))]),
+          close: async () => { for (const x of (await F.getDocs(c)).docs) await F.deleteDoc(x.ref); await F.deleteDoc(r); },
+          onSnapshot: (next, fail) => F.onSnapshot(F.query(c, F.limit(300)), s => next(s.docs.map(x => ({ ...x.data(), id: x.id }))), fail),
+          drop: id => write(F.deleteDoc(F.doc(c, id))),
+        };
+      },
       collection: name => { const c = F.collection(fs, root + name); return { ...queryApi(c), doc: id => docApi(id ? F.doc(c, id) : F.doc(c)) }; },
     };
   });

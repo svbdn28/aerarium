@@ -1,0 +1,31 @@
+rules_version = '2';
+// Правила базы. Публикуются вручную: консоль Firebase → Firestore Database → Rules
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Свои данные видит и меняет только их владелец
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Почтовый ящик автоимпорта: inbox/{ключ}/mail/{письмо}. Ключ — длинный и случайный, его знают приложение и скрипт в почте
+    match /inbox/{key} {
+      function mine() { return request.auth != null && get(/databases/$(db)/documents/inbox/$(key)).data.uid == request.auth.uid; }
+
+      allow create: if request.auth != null && key.size() >= 40
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
+      allow get, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+
+      match /mail/{id} {
+        // Скрипт входа не имеет, поэтому может только положить короткое письмо в уже заведённый ящик
+        allow create: if exists(/databases/$(db)/documents/inbox/$(key))
+          && request.resource.data.keys().hasOnly(['s', 'x', 'f', 'at', 'ok']) && request.resource.data.keys().hasAll(['s', 'x', 'f', 'at', 'ok'])
+          && request.resource.data.s is string && request.resource.data.s.size() <= 300
+          && request.resource.data.x is string && request.resource.data.x.size() <= 4000
+          && request.resource.data.f is string && request.resource.data.f.size() <= 300
+          && request.resource.data.at is string && request.resource.data.at.size() <= 40
+          && request.resource.data.ok is bool;
+        allow read, delete: if mine();
+      }
+    }
+  }
+}

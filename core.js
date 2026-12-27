@@ -142,6 +142,54 @@ globalThis.Core = (() => {
     for (const s of [';', ',', '\t']) { const rows = csv(text, s), r = fromRows(rows, has) || revolut(rows, has); if (r && Object.keys(r.tx).length) return r; }
     return null;
   }
+  // ---------- письма банков
+  // Письмо об оплате или об остатке. from — адрес, x — текст без разметки, at — когда пришло (ISO), rate(валюта) — крон за единицу.
+  // Ответ: {acc, id, t — операция, bal:{v,d} — остаток}; {wait} — пока нет курса; null — такой вид письма ещё не знаем
+  const MAILS = [[/@(?:[\w-]+\.)*csas\.cz$/i, 'cs', 'ČS'], [/@(?:[\w-]+\.)*csob\.cz$/i, 'ob', 'ČSOB']];
+  const DAY = '(\\d{1,2}\\. ?\\d{1,2}\\. ?\\d{4})', SUM = '([+\\-−]?\\d[\\d ]*(?:,\\d{1,2})?) ?(Kč|[A-Z]{3})';
+  const PAID = new RegExp(`platbu kartou(?: \\d+)? ve výši ${SUM} ze dne ${DAY} u (.+?)\\.(?= Na účtu| Česká spořitelna|$)`), LEFT = new RegExp(`Na účtu \\d+ je k dispozici ${SUM}`);
+  const HAVE = [new RegExp(`zůstatek na Vašem účtu \\d+ k ${DAY} (\\d{1,2}):\\d\\d je ${SUM}`), new RegExp(`dne ${DAY} (\\d{1,2}):[\\d:]+ je na Vašem účtu číslo \\d+ následující zůstatek.*?Aktuální zůstatek ${SUM}`)]; // у ČSOB берём проведённый остаток: и письма, и выписка там о проведённых платежах
+  const unit = c => c === 'Kč' ? 'CZK' : c, cur = (acc, c) => acc + (c === 'CZK' ? '' : ':' + c);
+  const dayN = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5;
+  function letter({ from, x, at }, rate) {
+    const s = sp(x), who = MAILS.find(m => m[0].test(sp(from))); if (!who) return null;
+    let m = s.match(PAID);
+    if (m) {
+      const v = num(m[1]), pc = unit(m[2]), d = day(m[3]), n = sp(m[4]), l = s.match(LEFT), ac = l ? unit(l[2]) : 'CZK'; if (!d || !v || !n) return null;
+      if (!rate(pc) || !rate(ac)) return { wait: pc };
+      // заплатили не в валюте счёта: сколько спишет банк, станет известно из выписки, пока — по курсу
+      const a = -Math.round((pc === ac ? v : v * rate(pc) / rate(ac)) * 100) / 100, t = { d, a, n, t: 'Platba kartou', x: who[2], at, ml: 1 }, acc = cur(who[1], ac);
+      if (pc !== ac) { t.est = 1; t.s = `${m[1]} ${m[2]}`; }
+      const bal = l && { v: num(l[1]), d };
+      return { acc, id: 'm' + hash([acc, d, v.toFixed(2), pc, low(n), bal ? bal.v.toFixed(2) : at].join('|')), t: abroad(t, ac), bal };
+    }
+    m = HAVE.map(r => s.match(r)).find(Boolean); if (!m) return null;
+    // остаток посреди ночи — это итог прошедшего дня
+    const d = day(m[1]), v = num(m[3]), c = unit(m[4]); if (!d || !isFinite(v)) return null; if (!rate(c)) return { wait: c };
+    return { acc: cur(who[1], c), bal: { v, d: +m[2] < 6 ? new Date((dayN(d) - 1) * 864e5).toISOString().slice(0, 10) : d } };
+  }
+  // Письмо и строка выписки — об одной оплате? Письмо приходит сразу, а в выписке она появляется через день-другой, другим числом
+  // и иногда с другой суммой (валюта, заправка). Каждому письму — не больше одной строки, самые похожие пары — первыми.
+  // L, T — списки [id, операция]; ответ: by — id из выписки → письмо, got — письма с парой, lost — письма, которых в выписке нет, хотя пора бы
+  const plain = {}, nm = n => plain[n] ??= low(tidy(n)).normalize('NFD').replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  const alike = (a, b) => { a = nm(a); b = nm(b); const w = a.split(' ')[0]; return !!a && !!b && (a === b || a.startsWith(b) || b.startsWith(a) || w.length > 3 && w === b.split(' ')[0]); };
+  function pair(L, T) {
+    const by = new Map(), got = new Set(), lost = new Set(), C = [], days = {}, seen = {}, acc = t => t.x + '|' + (t.cu || 'CZK'), val = t => t.cu && t.cu !== 'CZK' ? t.f : t.a;
+    if (!L.length) return { by, got, lost };
+    for (const x of T) { const t = x[1], k = acc(t); if (t.x === 'cash') continue; (days[k + '|' + dayN(t.p || t.d)] ||= []).push(x); (seen[k] ||= new Set()).add(dayN(t.d)); }
+    for (const l of L) {
+      const t = l[1], k = acc(t), v = val(t), d0 = dayN(t.d);
+      for (let g = -1; g <= 10; g++) for (const b of days[k + '|' + (d0 + g)] || []) {
+        const p = !!b[1].p, w = val(b[1]), off = Math.abs(w - v) / Math.abs(v), eq = Math.abs(w - v) < 0.005, same = alike(t.n, b[1].n);
+        if (w * v <= 0 || p && g > 1) continue; // в p — день самой покупки, он совпадает с письмом
+        if (eq ? !same && g : !same || !(t.est ? off < 0.08 : p && !g)) continue;
+        C.push([(p ? Math.abs(g) : 1 + Math.abs(g - 2) / 10) + (same ? 0 : 20) + (eq ? 0 : 40 + off), l, b[0]]);
+      }
+    }
+    for (const [, l, id] of C.sort((a, b) => a[0] - b[0])) if (!got.has(l[0]) && !by.has(id)) { by.set(id, l); got.add(l[0]); }
+    for (const [id, t] of L) if (!got.has(id)) { const D = [...seen[acc(t)] || []], d0 = dayN(t.d); if (D.some(d => d >= d0 && d <= d0 + 7) && D.some(d => d > d0 + 10)) lost.add(id); }
+    return { by, got, lost };
+  }
   // Новое имя из банка: убрать приставки терминалов (TM *, NYX*, SumUp *), номера касс, «s.r.o.»
   function tidy(n) {
     let s = sp(n).replace(/^[A-Z][A-Za-z]{1,7}\s?\*\s*(?=\S{3})/, '').replace(/^QRK(?=[A-Z])/, '').replace(/\*[\w-]+$/, '')
@@ -170,7 +218,7 @@ globalThis.Core = (() => {
     const bn = own ? (t.n || t.s || 'Untitled') : hit ? hit.m : tidy(t.n), one = names?.raw.get(rk), nm0 = one || names?.base.get(low(bn)) || bn;
     // правило по сумме: один продавец, разные подписки (Apple 499 — Claude, Apple 99 — Apple Music)
     const cu = t.cu || 'CZK', v = Math.abs(cu === 'CZK' ? t.a : t.f), ar = t.a < 0 && (names?.amt || []).find(x => x?.n && (x.cu || 'CZK') === cu && (low(x.n) === low(nm0) || low(x.n) === low(bn)) && v >= x.lo - 0.005 && v <= x.hi + 0.005), name = ar?.t || nm0;
-    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu, f: t.f, r: t.r, ex: t.ex, p: t.p, rl: t.rl, atm: !own && (!t.t || ATM.test(t.t)) };
+    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu, f: t.f, r: t.r, ex: t.ex, p: t.p, rl: t.rl, ml: t.ml, atm: !own && (!t.t || ATM.test(t.t)) };
     const auto = { k, c }, put = (v, w) => { o.k = v.k; o.c = v.k === 'exp' ? v.c || 'Other' : v.k === 'inc' ? v.c || REST : ''; o.by = w; };
     const r = !t.fix && shops?.get(side(t.a) + low(name)); if (r) put(r, 'shop');
     o.base = r ? { k: o.k, c: o.c } : auto;
@@ -236,5 +284,5 @@ globalThis.Core = (() => {
     }
     return r;
   }
-  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, fromRows, revolut, sort, quick, median, month };
+  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, fromRows, revolut, letter, pair, sort, quick, median, month };
 })();
