@@ -116,5 +116,32 @@ globalThis.Money = (() => {
     }
     return tot.map((v, i) => [shift(start, i), Math.round(v)]);
   }
-  return { history, bill, billDues, CUR, BANKS, bankOf, bankId, curOf, accOf, amt, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, pricier, dues };
+  // ---------- прогноз остатка по дням
+  const quant = (a, q) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), i = (s.length - 1) * q, l = Math.floor(i); return s[l] + (s[Math.min(l + 1, s.length - 1)] - s[l]) * (i - l); };
+  // Регулярные доходы. Раз в неделю или две: промежутки между выплатами почти одинаковые. Раз в месяц: один плательщик примерно в одни и те же числа хотя бы в трёх из четырёх последних месяцев.
+  // Месяц считаем от последней выплаты, а не по календарю: иначе зарплата 31-го и 1-го — это две в одном месяце и ни одной в другом
+  function incomes(ops, today) {
+    const G = {}, out = [], val = o => o.e ?? o.a; for (const o of ops) if (o.k === 'inc' && o.of === undefined && val(o) > 0 && o.d <= today) (G[o.n] ||= []).push(o);
+    for (const [n, L] of Object.entries(G)) {
+      const D = [...new Set(L.map(o => o.d))].sort(), last = D.at(-1), o = L.find(o => o.d === last), Y = {}, off = [], age = gapDays(last, today); if (D.length < 3 || age > 70) continue;
+      const add = (V, wait, at, max) => { let i = 1; while (gapDays(at(i), today) > max) i++; out.push({ key: key(n), n, v: quant(V, .5), lo: quant(V, .2), hi: quant(V, .8), last, o, wait: Math.max(0, Math.round(wait)), late: at(i) <= today, next: at(i), at: j => at(i + j) }); }; // опоздало больше чем на max дней: эту выплату уже не ждём
+      const R = D.slice(-9), gaps = R.slice(1).map((d, i) => gapDays(R[i], d)), g0 = quant(gaps, .5);
+      if (D.length >= 5 && g0 >= 6 && g0 <= 18) { if (quant(gaps.map(x => Math.abs(x - g0)), .8) <= 3 && age <= g0 * 2 + 5) add(R.slice(-6).map(d => L.reduce((a, o) => a + (o.d === d ? val(o) : 0), 0)), quant(gaps, .9) - g0, i => shift(last, Math.round(g0 * i)), 5); continue; }
+      for (const o of L) { const g = gapDays(o.d, last), k = Math.round(g / 30.44); if (k > 11) continue; Y[k] = (Y[k] || 0) + val(o); if (k < 6) off.push(k * 30.44 - g); }
+      const K = Object.keys(Y).map(Number), mid = quant(off, .5); if (K.length < 3 || K.filter(k => k < 4).length < 3 || quant(off.map(x => Math.abs(x - mid)), .5) > 4.5) continue;
+      const d0 = shift(last, Math.round(mid)); add(K.filter(k => k < 6).map(k => Y[k]), quant(off, .9) - mid, i => inMonth(addMonth(d0.slice(0, 7), i), +d0.slice(8)), 10);
+    }
+    return out.sort((a, b) => b.v - a.v);
+  }
+  // S — обычные траты по дням за последние месяцы, старые первыми; due — платежи {d, v}; inc — доходы из incomes.
+  // v — середина, lo — осторожная линия: траты больше обычных, доходы меньше и позже
+  function ahead({ from, today, n, S, due, inc }) {
+    const end = shift(today, n), R = S.slice(-90), avg = R.reduce((a, v) => a + v, 0) / (R.length || 1), cum = [0], get = [], days = [{ d: today, v: from, lo: from }], sum = (L, d) => L.reduce((a, x) => a + (x.d <= d ? x.v : 0), 0);
+    for (const v of S) cum.push(cum.at(-1) + v);
+    for (const x of inc) for (let j = 0, d; (d = x.at(j)) <= end; j++) { const e = d <= today ? shift(today, 1) : d; get.push({ x, d: e, v: x.v, n: x.n, low: { d: shift(e, x.wait), v: x.lo } }); }
+    for (let k = 1; k <= n; k++) { const d = shift(today, k), base = from - sum(due, d), B = cum.slice(k).map((v, i) => v - cum[i]), big = Math.max(avg * k, quant(B, .8), quant(B.slice(-90), .8)); days.push({ d, v: base - avg * k + sum(get, d), lo: base - big + sum(get.map(x => x.low), d) }); }
+    const least = f => days.reduce((a, x) => x[f] < a[f] ? x : a);
+    return { days, avg, get, min: least('v'), low: least('lo') };
+  }
+  return { incomes, ahead, history, bill, billDues, CUR, BANKS, bankOf, bankId, curOf, accOf, amt, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, pricier, dues };
 })();
