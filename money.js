@@ -93,10 +93,11 @@ globalThis.Money = (() => {
   }
   // Обязательный платёж «до N числа»: оплачен ли этот месяц, просрочен ли, когда следующий.
   // Узнаём по категории; у платежа без своей категории — по имени или близкой сумме, иначе его «оплатит» любая трата из Other
+  // old — прежняя сумма: по ней считаются месяцы до old.m включительно, чтобы оплаченный месяц не стал неоплаченным после правки
   function bill(b, ops, today) {
-    const ym = today.slice(0, 7), day = b.day || 1, is = o => b.c !== 'Other' ? o.c === b.c : key(o.n).includes(key(b.n)) || o.c === 'Other' && Math.abs(o.a + b.a) <= b.a * 0.1;
-    const mine = m => ops.filter(o => o.k === 'exp' && o.a < 0 && o.d.slice(0, 7) === m && is(o));
-    const paid = m => mine(m).reduce((s, o) => s - (o.e ?? o.a), 0) >= b.a * 0.9 - 0.5, d0 = inMonth(ym, day), ok = paid(ym);
+    const ym = today.slice(0, 7), day = b.day || 1, at = m => b.old && m <= b.old.m ? b.old.a : b.a, is = (o, a) => b.c !== 'Other' ? o.c === b.c : key(o.n).includes(key(b.n)) || o.c === 'Other' && Math.abs(o.a + a) <= a * 0.1;
+    const mine = m => ops.filter(o => o.k === 'exp' && o.a < 0 && o.d.slice(0, 7) === m && is(o, at(m)));
+    const paid = m => mine(m).reduce((s, o) => s - (o.e ?? o.a), 0) >= at(m) * 0.9 - 0.5, d0 = inMonth(ym, day), ok = paid(ym);
     return { paid: ok ? mine(ym).map(o => o.d).sort().at(-1) : null, late: !ok && d0 < today, due: ok ? inMonth(addMonth(ym, 1), day) : d0 };
   }
   function billDues(b, x, today, n) {
