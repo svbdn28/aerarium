@@ -255,7 +255,7 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 #cc-ch button>span{display:flex;align-items:flex-end;justify-content:center}#cc-ch i{width:min(60%,14px);border-radius:2px 2px 0 0;opacity:.45}
 #cc-ch [aria-pressed=true]{color:var(--ink);background:var(--sheen)}#cc-ch [aria-pressed=true] i,#cc-ch button:hover i{opacity:1}
 #cc-st,.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 0}#cc-st dt{font-size:12px;color:var(--soft)}#cc-st dd{margin:0;font-size:17px}
-#cc-sh .row{grid-template-columns:minmax(0,1fr) auto}#cc-sh .row.lg{grid-template-columns:36px minmax(0,1fr) auto}#cc-sh .row small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cc-sh .row strong.inc{color:var(--in)}
+#cc-sw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:24px 0 6px}#cc-sw[hidden]{display:none}#cc-sh .off{color:var(--soft)}#cc-sh .row{grid-template-columns:minmax(0,1fr) auto}#cc-sh .row.lg{grid-template-columns:36px minmax(0,1fr) auto}#cc-sh .row small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cc-sh .row strong.inc{color:var(--in)}
 #cc-x{display:grid;gap:5px;margin-top:16px}#cc-x label{font-size:12px;color:var(--soft)}#cc-x select{max-width:320px}#cc-x .note{margin:0;font-size:12px}#cc-cat{color:var(--cc,inherit)}[data-th=light] #cc-cat{color:color-mix(in srgb,var(--cc) 52%,#1d1f21)}
 /* накопления */
 #sv{padding-bottom:30px}#sv .sh{margin-top:34px}.ax{position:relative;height:18px;font-size:12px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
@@ -288,7 +288,7 @@ dialog .sl{gap:8px;margin:16px 0 6px}.sl input{min-height:30px;padding:0;border:
 }
 </style>
 <style>
-#cfg{padding-bottom:30px}#cfg h1{padding-top:clamp(22px,3.4vw,40px)}.cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.cf2{margin-top:38px}#cfg .cf:first-of-type{margin-top:22px}.cf+.cf{margin-top:26px}#lang{width:auto;field-sizing:content;min-width:150px;max-width:100%;font-size:14px;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238e959b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+#cfg{padding-bottom:30px}#cfg h1{padding-top:clamp(22px,3.4vw,40px)}.cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.cf>div:first-child{flex:1 1 120px;min-width:0}.cf2{margin-top:38px}#cfg .cf:first-of-type{margin-top:22px}.cf+.cf{margin-top:26px}.cf>select{flex:none;width:auto;field-sizing:content;min-width:150px;max-width:min(50vw,250px);text-overflow:ellipsis;font-size:14px;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238e959b' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 #find{grid-template-columns:minmax(0,1fr)}
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#chips .sep{flex:none;width:1px;align-self:stretch;margin:4px 4px;background:var(--line)}#chips .note{align-self:center}
 #fbar{display:flex;align-items:flex-end;gap:10px;margin-top:12px}#fby{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;max-width:620px;border-bottom:1px solid var(--line)}
@@ -384,8 +384,8 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
  <p class="note" id="cl-f"><button type="button" class="btn txt" id="cl-copy">Copy for an AI chat</button></p></dialog>
 
 <dialog id="cc" aria-labelledby="cc-h"><div id="cc-top"><span id="cc-p"></span><div><h2 id="cc-h"></h2><p class="note" id="cc-n"></p><span id="cc-v"></span></div><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
- <div id="cc-ch" role="group" aria-label="By month"></div><dl id="cc-st"></dl><div id="cc-x" hidden><label for="cc-cat">Category</label><select id="cc-cat"></select><p class="note">For all of its transactions, past and future.</p></div><h3 id="cc-th"></h3><div id="cc-sh"></div>
- <div class="acts" style="justify-content:flex-end"><button class="btn go" type="button" id="cc-go">Show transactions</button></div></dialog>
+ <div id="cc-ch" role="group" aria-label="By month"></div><dl id="cc-st"></dl><div id="cc-x" hidden><label for="cc-cat">Category</label><select id="cc-cat"></select><p class="note">For all of its transactions, past and future.</p></div><div id="cc-sw" hidden><div class="seg" id="cc-sg" role="group"><button type="button" data-l="t"></button><button type="button" data-l="w"></button></div><span class="note" id="cc-sn" role="status"></span></div><h3 id="cc-th"></h3><div id="cc-sh"></div>
+ <div class="acts" style="justify-content:flex-end"><button class="btn go" type="button" id="cc-go">Open in Transactions</button></div></dialog>
 
 <dialog id="set" aria-labelledby="s-h"><div id="s-top"><div class="dh"><h2 id="s-h">Names and categories</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <div class="pills" id="s-tabs"><button type="button" data-t="-">Paid to</button><button type="button" data-t="+">Received from</button><button type="button" data-t="c">Categories</button></div>
@@ -416,11 +416,11 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=16"></script>
-<script src="core.js?v=16"></script>
-<script src="money.js?v=16"></script>
-<script src="brands.js?v=16"></script>
-<script src="lang.js?v=16"></script>
+<script src="platform.js?v=17"></script>
+<script src="core.js?v=17"></script>
+<script src="money.js?v=17"></script>
+<script src="brands.js?v=17"></script>
+<script src="lang.js?v=17"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -516,7 +516,7 @@ const RU = L10N.ru = {
   'Ask about your money': 'Спроси о своих деньгах', 'Ask AI about your money': 'Спросить ИИ о своих деньгах', 'Ask': 'Спросить', 'Stop': 'Стоп', 'Thinking…': 'Думаю…', 'AI is not available here.': 'ИИ здесь недоступен.',
   'Too many questions for now. Try again later.': 'Слишком много вопросов подряд. Попробуй позже.', 'Something went wrong. Try again.': 'Что-то пошло не так. Попробуй ещё раз.', 'Photo of a receipt': 'Фото чека', 'Reading the receipt…': 'Читаю чек…', 'Check it and press Add.': 'Проверь и нажми «Добавить».',
   'Could not read the receipt. Type it instead.': 'Не получилось прочитать чек. Впиши вручную.', 'Receipt': 'Чек', 'By month': 'По месяцам', 'Show transactions': 'Показать операции', 'This month': 'Этот месяц', 'Average month': 'Средний месяц', 'This year': 'С начала года',
-  'Purchases': 'Покупок', 'Average payment': 'Средний чек', 'Who paid, last 12 months': 'Кто платил, за 12 месяцев', 'Where, last 12 months': 'Где, за 12 месяцев', '{0}% above your average month': 'на {0}% больше среднего месяца', '{0}% below your average month': 'на {0}% меньше среднего месяца',
+  'Purchases': 'Покупок', 'Average payment': 'Средний чек', 'Open in Transactions': 'Открыть в «Операциях»', 'Who paid': 'Кто платил', 'Where': 'Где', 'last 12 months': 'за 12 месяцев', 'Show all {0}': 'Показать все {0}', 'Nothing this month.': 'В этом месяце ничего не было.', '{0}% above your average month': 'на {0}% больше среднего месяца', '{0}% below your average month': 'на {0}% меньше среднего месяца',
   '{0} of the month': '{0} от всего месяца', 'Nothing that day.': 'В этот день ничего не было.', 'Auto import': 'Автоимпорт', 'How to set up': 'Как настроить', 'Auto import from bank letters': 'Автоимпорт из писем банка', 'Choose a bank': 'Выбери банк', 'On a computer, open {0}, click the profile icon at the top right and choose {1}.': 'На компьютере открой {0}, нажми на значок профиля справа вверху и выбери {1}.', 'Press {0} for incoming payments, outgoing payments and card payments.': 'Нажми {0} у входящих платежей, исходящих и платежей картой.', 'Choose e-mail as the way to get them. SMS is paid.': 'Способ доставки выбери e-mail. SMS платные.', 'Leave your address in the bank as it is: there is only one for all its letters. Set up forwarding instead.': 'Свой адрес в банке не меняй: он один для всех писем. Вместо этого настрой пересылку.', 'On a computer, open {0} and go to {1}.': 'На компьютере открой {0} и перейди в {1}.', 'Choose the account, type the new mailbox in {0} and press {1}.': 'Выбери счёт, впиши новый ящик в {0} и нажми {1}.', 'Open {0} and tick {1}. Leave the amounts empty and press {2} at the bottom.': 'Открой {0} и отметь: {1}. Суммы оставь пустыми и нажми {2} внизу.', 'Turn on {0} for every day too.': 'Включи и {0} на каждый день.', 'The separate {1} section has its own {0}: leave that one off, or one purchase will bring two letters.': 'В отдельном разделе {1} есть своя {0}: её не включай, иначе об одной покупке придёт два письма.', 'Press {0} and choose {1} over 1 Kč.': 'Нажми {0} и выбери {1} больше 1 Kč.', 'Type the new mailbox in {0} and press {1}.': 'Впиши новый ящик в поле {0} и нажми {1}.', 'A separate mailbox': 'Отдельный ящик', 'Create a new Google account with a new Gmail address, only for bank letters.': 'Создай новый аккаунт Google с новым адресом Gmail, только для писем банка.', 'Turn on two-step verification in it.': 'Включи в нём двухэтапную проверку.', 'One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.': 'Одного ящика хватит на все банки. В Aerarium входи как раньше, через свой обычный аккаунт.', 'Turn on letters in the bank': 'Письма в банке', 'Forward the letters to the new mailbox': 'Пересылка в новый ящик', 'In your main Gmail, open Settings → Forwarding and POP/IMAP, type the new mailbox in the forwarding field and save. Google sends a letter there: click the link in it.': 'В основной почте Gmail открой Настройки → «Пересылка и POP/IMAP», впиши новый ящик в поле пересылки и сохрани. Туда придёт письмо от Google: нажми на ссылку в нём.', 'Then check that forwarding of all mail is off, or everything will go there. A filter will pick the bank letters.': 'Потом проверь, что пересылка всей почты выключена, иначе туда уйдут все письма. Письма банка отберёт фильтр.', 'When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.': 'Когда придёт первое письмо банка, открой его, нажми ⋮ → «Фильтровать похожие письма», создай фильтр и отметь «Переслать».', 'Connect to the app': 'Подключение к приложению', 'Revolut does not seem to offer a letter for every payment. For now, import its statement as a CSV file.': 'Похоже, Revolut не присылает письма о каждой оплате. Пока загружай его выписку файлом CSV.',
   'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
   'A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.': 'Обычная покупка за последние 90 дней против полугода до них. Причина может быть и в больших корзинах, не только в ценах.',
@@ -1437,7 +1437,8 @@ function drawFlow() {
 $('flow').onclick = e => { const g = e.target.closest('[data-k]'); if (g) card(g.dataset.k); };
 
 // ---------- карточка категории или источника дохода
-let ccK = '', ccM = '';
+// ccL — что внизу карточки категории: t — операции выбранного месяца, w — где или кто за год; ccA — у какой карточки и месяца список раскрыт целиком
+let ccK = '', ccM = '', ccL = 't', ccA = '';
 const ccCat = k => k[0] === 'i' ? 'cat:inc:' + (INC[k.slice(2)] ? k.slice(2) : REST) : 'cat:exp:' + (EXP[k.slice(2)] ? k.slice(2) : 'Other');
 function card(k, mm = st.m) {
   ccK = k; ccM = mm; const t = k[0], id = k.slice(2), by = t === 'm' || t === 'p', inc = t === 'i' || t === 'p', kind = inc ? 'inc' : 'exp', m = mm;
@@ -1457,14 +1458,18 @@ function card(k, mm = st.m) {
     $('cc-cat').innerHTML = odd + Object.entries(inc ? INC : EXP).map(([x, z]) => op(kind + ':' + x, z.n, now === kind + ':' + x)).join('') + `<optgroup label="${tr('Not counted')}">${op('debt:', tr('Debt'), b.k === 'debt')}${op('move:', tr('Transfer'), b.k === 'move')}</optgroup>`;
     $('cc-cat').style.setProperty('--cc', c.c); $('cc-x').firstElementChild.textContent = tr('Category');
   }
-  $('cc-th').textContent = tr(by ? (inc ? 'Latest payments' : 'Latest purchases') : inc ? 'Who paid, last 12 months' : 'Where, last 12 months');
+  $('cc-sw').hidden = by; $('cc-th').hidden = !by; $('cc-th').textContent = tr(inc ? 'Latest payments' : 'Latest purchases');
+  if (!by) { const [a, b] = $('cc-sg').children; a.textContent = tr('Transactions'); b.textContent = tr(inc ? 'Who paid' : 'Where'); a.setAttribute('aria-pressed', ccL === 't'); b.setAttribute('aria-pressed', ccL === 'w'); $('cc-sn').textContent = ccL === 't' ? `${mon(+m.slice(5) - 1)} ${m.slice(0, 4)} · ${nops(L.length)}` : tr('last 12 months'); }
   if (by) $('cc-sh').innerHTML = ops.slice(0, 8).map(o => `<button type="button" class="row" data-id="${esc(o.id)}"><b>${human(o.d)}${o.d.slice(0, 4) !== today().slice(0, 4) ? ' ' + o.d.slice(0, 4) : ''}<small>${esc([acct(o), o.s].filter(Boolean).join(' · '))}</small></b><strong class="${o.a > 0 ? 'inc' : ''}">${exact(o.a)}</strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
+  else if (ccL === 't') { const cut = L.length > 12 && ccA !== k + m ? 10 : L.length;
+    $('cc-sh').innerHTML = L.slice(0, cut).map(o => trow(pic(o.n, o), o.n, `${human(o.d)} · ${acct(o, o.cu !== BASE)}${extra(o)}${o.s && o.s !== o.n ? ' · ' + o.s : ''}`, o.e === 0 && o.a < 0 ? `<s>${exact(o.a)}</s>` : exact(o.a), `data-id="${esc(o.id)}"`, o.e === 0 && o.a < 0 ? 'off' : o.a > 0 ? 'inc' : '')).join('') + (cut < L.length ? `<button type="button" class="btn txt" data-all>${tr('Show all {0}', L.length)}</button>` : '') || `<p class="note">${tr('Nothing this month.')}</p>`; }
   else { const g = {}; for (const x of ROW) for (const o of mine(x)) { const z = g[o.n] ||= { v: 0, q: 0, o }; z.v += inc ? o.a : -(o.e ?? o.a); z.q++; }
     $('cc-sh').innerHTML = Object.entries(g).sort((a, b) => b[1].v - a[1].v).slice(0, 8).map(([n, z]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, z.o)}<b>${esc(n)}</b><strong>${kc(z.v)}<small>${z.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`; }
   if (!$('cc').open) { $('cc').showModal(); $('cc').scrollTop = 0; }
 }
 $('cc-ch').onclick = e => { const b = e.target.closest('button'); if (!b) return; card(ccK, b.dataset.m); };
-$('cc-sh').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) openOp(b.dataset.id); else { card((ccK[0] === 'i' ? 'p:' : 'm:') + b.dataset.s, ccM); $('cc').scrollTop = 0; } };
+$('cc-sh').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) openOp(b.dataset.id); else if ('all' in b.dataset) { ccA = ccK + ccM; card(ccK, ccM); $('cc-sh').children[10]?.focus({ preventScroll: true }); } else { card((ccK[0] === 'i' ? 'p:' : 'm:') + b.dataset.s, ccM); $('cc').scrollTop = 0; } };
+$('cc-sg').onclick = e => { const b = e.target.closest('button'); if (b) { ccL = b.dataset.l; card(ccK, ccM); } };
 $('cc-cat').onchange = async e => { const n = ccK.slice(2), i = e.target.value.indexOf(':'), v = { k: e.target.value.slice(0, i), c: e.target.value.slice(i + 1) }; let b; if (await save(async () => { b = await setShop(n, ccK[0] === 'p' ? 1 : -1, v); })) toast(tr('“{0}” is now always {1}', n, cat(v).n), b); };
 $('cc-go').onclick = () => { $('cc').close(); $('mt').close(); st.m = ccM || st.m; const by = 'mp'.includes(ccK[0]); st.t = 'ip'.includes(ccK[0]) ? 'inc' : 'exp'; st.f = by ? '' : ccK; st.mf = by ? ccK.slice(2) : ''; st.fk = by ? 'm' : 'c'; st.s = $('search').value = ''; st.day = ''; keep(); draw(); setTab('ops'); };
 
