@@ -3,7 +3,7 @@
 const CACHE = 'aerarium-v4';
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/'; // та же версия, что в platform.js
 const SHELL = [
-  './', 'index.html', 'core.js', 'money.js', 'brands.js', 'lang.js', 'platform.js', 'firebase-config.js', 'commissioner.woff2',
+  './', 'index.html', 'core.js', 'money.js', 'brands.js', 'qr.js', 'lang.js', 'platform.js', 'firebase-config.js', 'commissioner.woff2',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   SDK + 'firebase-app.js', SDK + 'firebase-auth.js', SDK + 'firebase-firestore.js',
 ];

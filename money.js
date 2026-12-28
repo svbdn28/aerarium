@@ -19,7 +19,9 @@ globalThis.Money = (() => {
   const key = s => String(s).toLowerCase();
 
   // Какие счета и на сколько меняет операция. Взнос и снятие в банке двигают и кошелёк, перевод между своими счетами — нет
+  // split — моя доля в счёте, который оплатил друг: это трата, но ни один счёт не меняется
   function legs(o) {
+    if (o.x === 'split') return [];
     const c = o.cu || 'CZK';
     if (bankOf(o.x)) return o.k === 'move' && o.atm ? [[accOf(o), amt(o)], ['cash:' + c, -amt(o)]] : [[accOf(o), amt(o)]];
     if (o.ex) return [['cash:' + o.ex.fc, -o.ex.fa], ['cash:' + o.ex.tc, o.ex.ta]];
@@ -55,7 +57,7 @@ globalThis.Money = (() => {
 
   // Раз в месяц, одна и та же сумма или близкая. Еда и кафе не в счёт
   function recurring(ops, today, cover) {
-    const G = {}, out = []; for (const o of [...ops].sort((a, b) => a.d < b.d ? -1 : 1)) if (o.k === 'exp' && o.a < 0 && o.x !== 'cash' && !['Groceries', 'Restaurants'].includes(o.c)) (G[o.n + '|' + (o.cu || 'CZK')] ||= []).push(o);
+    const G = {}, out = []; for (const o of [...ops].sort((a, b) => a.d < b.d ? -1 : 1)) if (o.k === 'exp' && o.a < 0 && o.x !== 'cash' && o.x !== 'split' && !['Groceries', 'Restaurants'].includes(o.c)) (G[o.n + '|' + (o.cu || 'CZK')] ||= []).push(o);
     for (const L of Object.values(G)) {
       const S = [], n = L[0].n, cu = L[0].cu || 'CZK', far = (a, b) => Math.max(a / b, b / a), val = o => -amt(o);
       for (const o of L) { const v = val(o), s = S.filter(s => far(v, val(s.at(-1))) <= 1.45 && gapDays(s.at(-1).d, o.d) >= 10).sort((p, q) => far(v, val(p.at(-1))) - far(v, val(q.at(-1))))[0]; s ? s.push(o) : S.push([o]); }
@@ -76,7 +78,7 @@ globalThis.Money = (() => {
   // Где стало дороже: обычная покупка за 90 дней против полугода до них. Подписки — по их новой цене
   function pricier(ops, live, today, least = 10) {
     const mid = a => { const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; }, G = {}, out = [], reg = new Set(live.map(x => x.n));
-    const L = ops.filter(o => o.k === 'exp' && o.a < 0 && o.x !== 'cash' && !o.rf && o.of === undefined && o.d <= today), end = L.reduce((a, o) => o.d > a ? o.d : a, ''); if (!end) return out;
+    const L = ops.filter(o => o.k === 'exp' && o.a < 0 && o.x !== 'cash' && o.x !== 'split' && !o.rf && o.of === undefined && o.d <= today), end = L.reduce((a, o) => o.d > a ? o.d : a, ''); if (!end) return out;
     for (const x of live) if (!x.own && !x.off && x.chg && x.v > x.chg.from * 1.03) out.push({ n: x.n, c: x.c, from: x.chg.from, to: x.v, q: 1, extra: x.v - x.chg.from, sub: x.chg.since });
     for (const o of L) if (!reg.has(o.n)) { const g = gapDays(o.d, end); if (g < 270) { const z = G[o.n] ||= { c: o.c, a: [], b: [] }; (g < 90 ? z.a : z.b).push(-o.a); } }
     for (const [n, z] of Object.entries(G)) if (z.a.length >= 4 && z.b.length >= 6) { const from = mid(z.b), to = mid(z.a), q = Math.round(z.a.length / 3); if (to >= from * 1.1 && to - from >= least) out.push({ n, c: z.c, from, to, q, extra: (to - from) * z.a.length / 3 }); }
