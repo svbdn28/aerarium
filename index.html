@@ -198,10 +198,11 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.acts .txt{margin-left:auto}
 #e-scope{margin-top:12px;padding:3px 0 3px 12px;border-left:1px solid var(--b2)}
 .ex .nx{display:none}
-.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:14px}.sum .v{text-align:right;white-space:nowrap}.sum :is(input.v,select){width:128px;text-align:right}.sum .w{grid-column:1/-1}.sum .t{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;font-size:17px}.sum .sub{font-size:13px;color:var(--soft);margin-top:-6px}
 .bl{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:8px;align-items:center;min-height:38px;border-bottom:1px solid var(--line)}
 .three{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.7fr);gap:0 10px}
-button.bl{width:100%;padding:8px 0;border-width:0 0 1px;background:none;text-align:left;grid-template-columns:minmax(0,1fr) auto 14px;min-height:46px}button.bl:hover{background:var(--hov)}button.bl svg{color:var(--mute)}#bf-al{color:var(--soft);font-size:13px}
+/* можно тратить: запас, лишнее и покупка одной полосой */
+#pl .dn{display:block;margin-top:6px;line-height:1.2}#l-bar{margin-top:14px}#l-bar>div{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;background:var(--hi)}#l-bar i{display:block;flex:none;background:var(--c)}#l-bar p{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:7px;font-size:12px;color:var(--soft)}#l-bar p i{width:8px;height:8px;border-radius:50%;margin-right:6px;display:inline-block}#l-k{display:flex}#l-k button{flex:1}#l-pr{margin-top:6px;min-height:40px;text-wrap:pretty}#l-pr:empty{display:none}#pl h3{margin-bottom:6px}#l-fw{margin-top:8px}#l-c{margin-top:10px;text-wrap:pretty}
+#bf-al{color:var(--soft);font-size:13px}
 .cur{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px}
 #drop{display:grid;place-items:center;text-align:center;gap:2px;border:1px dashed var(--b2);border-radius:9px;padding:26px 16px;margin-top:16px;cursor:pointer}#drop:hover,#drop.on{background:var(--up)}#drop input{position:absolute;opacity:0;width:1px;min-height:1px;height:1px}#drop:focus-within{outline:1.5px solid var(--fx)}
 #res p{margin-top:12px}
@@ -369,12 +370,11 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
  <label>Date<input id="x-d" type="date"></label>
  <div class="acts"><button class="btn go" id="x-ok">Save</button></div></form></dialog>
 
-<dialog id="pl" aria-labelledby="l-h"><div class="dh"><h2 id="l-h">Safe to spend</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" style="margin-top:4px">What you can spend a day if no new money comes in.</p>
- <div class="sum"><span>Accounts and cash in Kč</span><span class="v" id="l-m"></span><label class="ck w"><input type="checkbox" id="l-fx"><span>Count other currencies too</span></label>
- <span>Cushion I never touch</span><input class="v" id="l-r" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Cushion I never touch"><span>Bills due</span><span id="l-b" class="v exp"></span><span class="sub w" id="l-bl"></span>
- <span>Make it last</span><select class="v" id="l-n" aria-label="Period"><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="m">to month end</option></select><span class="t w"><span>A day</span><span id="l-v"></span></span></div>
- <h3>Bills I add myself</h3><div id="l-l"></div>
- <div class="acts"><button class="btn" id="l-add" type="button">Add bill</button><button class="btn go" type="button" data-x>Done</button></div></dialog>
+<dialog id="pl" aria-labelledby="l-h"><div class="dh"><h2 id="l-h">Safe to spend</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><b class="dn" id="l-v"></b><p class="note" id="l-n"></p>
+ <div id="l-in"><div id="l-bar" aria-hidden="true"></div>
+ <label>Can I afford it? Price, Kč<input id="l-p" inputmode="decimal" autocomplete="off" placeholder="5 000"></label><p class="note" id="l-pr" role="status"></p>
+ <h3 id="l-kh">Keep untouched</h3><div class="seg" id="l-k" role="group" aria-labelledby="l-kh"></div>
+ <h3>How it is counted</h3><div id="l-l"></div><label class="ck" id="l-fw"><input type="checkbox" id="l-fx"><span>Count other currencies too</span></label><p class="note" id="l-c"></p></div></dialog>
 
 <dialog id="bf" aria-labelledby="bf-h"><form method="dialog" id="bf-f"><div class="dh"><h2 id="bf-h"></h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
  <label>Name<input id="bf-n" placeholder="Rent" maxlength="40" autocomplete="off"></label><div class="two"><label><span id="bf-al"></span><input id="bf-a" inputmode="decimal" autocomplete="off"></label><label>Due by day<input id="bf-d" inputmode="numeric" placeholder="1" autocomplete="off"></label></div><label>Last payment, if it ends<input id="bf-u" type="date"></label>
@@ -383,7 +383,7 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 <dialog id="rg" aria-labelledby="g-h"><div class="dh"><h2><button type="button" class="pb" id="g-p" aria-label="Logo, icon and colour"></button><span id="g-h"></span><span id="g-v"></span></h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" id="g-n" style="margin-top:4px"></p><div id="g-l" style="margin-top:12px"></div>
  <div class="acts"><button class="btn" type="button" id="g-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM3 4.5h18v4H3zM10 12.5h4"/></svg><span>Move to archive</span></button><button class="btn" type="button" id="g-ed" hidden>Edit</button></div></dialog>
 
-<dialog id="ar" aria-labelledby="ar-h"><div class="dh"><h2 id="ar-h">Archive</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" style="margin-top:4px">Archived payments are left out of the upcoming ones and of safe to spend.</p>
+<dialog id="ar" aria-labelledby="ar-h"><div class="dh"><h2 id="ar-h">Archive</h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><p class="note" style="margin-top:4px">Archived payments are left out of the upcoming ones.</p>
  <div id="ar-l" style="margin-top:12px"></div></dialog>
 
 <dialog id="ad" aria-labelledby="ad-h"><div id="ad-hd"><h2 id="ad-h"><span class="ad-a">Add</span><span class="ad-i">Import a statement</span></h2><button class="x" type="button" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
@@ -522,12 +522,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=23"></script>
-<script src="core.js?v=23"></script>
-<script src="money.js?v=23"></script>
-<script src="brands.js?v=23"></script>
-<script src="qr.js?v=23"></script>
-<script src="lang.js?v=23"></script>
+<script src="platform.js?v=24"></script>
+<script src="core.js?v=24"></script>
+<script src="money.js?v=24"></script>
+<script src="brands.js?v=24"></script>
+<script src="qr.js?v=24"></script>
+<script src="lang.js?v=24"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -567,9 +567,9 @@ const RU = L10N.ru = {
   'CSV from George (Česká spořitelna) or ČSOB. Drop both at once, any period. Duplicates are skipped.': 'CSV из George (Česká spořitelna) или ČSOB. Можно оба сразу, за любой период. Повторы пропускаются.',
   'Choose files': 'Выбрать файлы', 'or drop them here': 'или перетащи сюда', 'Exchange currency': 'Обмен валюты', 'Moves cash between currencies. It does not count as spending or income.': 'Перекладывает наличные из одной валюты в другую. Это не трата и не доход.',
   'I gave': 'Отдал', 'I got': 'Получил', 'Amount given': 'Сколько отдал', 'Currency given': 'Какую валюту отдал', 'Amount received': 'Сколько получил', 'Currency received': 'Какую валюту получил',
-  'What you can spend a day if no new money comes in.': 'Сколько можно тратить в день, если новых денег не будет.', 'Accounts and cash in Kč': 'Счета и наличные, Kč',
-  'Cushion I never touch': 'Запас, который не трогаю', 'Bills due': 'К оплате', 'Make it last': 'Растянуть на', 'Period': 'Срок', '14 days': '14 дней', '30 days': '30 дней', '60 days': '60 дней',
-  'to month end': 'до конца месяца', 'A day': 'В день', 'Bills I add myself': 'Мои обязательные платежи', 'Name': 'Название', 'Rent': 'Аренда', 'Amount, Kč': 'Сумма, Kč', 'Due by day': 'Оплатить до',
+ 
+  'Period': 'Срок',
+  'Name': 'Название', 'Rent': 'Аренда', 'Amount, Kč': 'Сумма, Kč', 'Due by day': 'Оплатить до',
   'Last payment, if it ends': 'Последний платёж, если закончится', 'Add bill': 'Добавить платёж', 'Done': 'Готово', 'Paid to': 'Кому плачу', 'Received from': 'От кого получаю',
   'Categories': 'Категории', 'Search by name or bank text': 'Поиск по имени или тексту банка', 'Search counterparties': 'Поиск контрагентов',
   'Groceries': 'Продукты', 'Eating out': 'Кафе и рестораны', 'Health': 'Здоровье', 'Transport': 'Транспорт', 'Online shopping': 'Онлайн-покупки', 'Clothes': 'Одежда', 'Home': 'Дом', 'Entertainment': 'Развлечения',
@@ -588,8 +588,8 @@ const RU = L10N.ru = {
   '{0}: {1} went out without a record between {2}.': '{0}: {1} ушло без записи между {2}.', '{0}: {1} came in without a record between {2}.': '{0}: {1} пришло без записи между {2}.',
   ' Add what you remember below, or close the rest in one go.': ' Добавь ниже, что помнишь, или закрой остаток одной записью.', 'Record {0} as Other': 'Записать {0} как «Другое»', 'Record {0} as income': 'Записать {0} как доход',
   'Not seen since {0}': 'Не было с {0}', 'Up from {0} on {1}': 'Было {0}, выросло {1}', 'Down from {0} on {1}': 'Было {0}, снизилось {1}', 'Stopped?': 'Прекратился?', 'next {0}': 'следующий {0}', '{0} a month': '{0} в месяц',
-  'Paid {0}': 'Оплачено {0}', 'Not paid yet': 'Ещё не оплачено', 'Not in statements yet': 'В выписках пока нет', 'expected {0}': 'ожидался {0}', 'Due by {0}': 'Оплатить до {0}', 'Overdue since {0}': 'Просрочено с {0}', 'Needs {0} first': 'Сначала нужен остаток: {0}', ' and ': ' и ', 'Short by {0} for {1}': 'Не хватает {0} на {1}', 'a day for {0}': 'в день на {0}',
-  ', rent not included yet': ', без аренды', 'None in this period.': 'В этот срок ничего.', 'due by the {0}': 'до {0} числа', ', until {0}': ', по {0}', 'Remove {0}': 'Удалить {0}', 'None yet. Rent is worth adding.': 'Пока нет. Стоит добавить аренду.',
+  'Paid {0}': 'Оплачено {0}', 'Not paid yet': 'Ещё не оплачено', 'Not in statements yet': 'В выписках пока нет', 'expected {0}': 'ожидался {0}', 'Due by {0}': 'Оплатить до {0}', 'Overdue since {0}': 'Просрочено с {0}', 'Needs {0} first': 'Сначала нужен остаток: {0}', ' and ': ' и ',
+  'Remove {0}': 'Удалить {0}', 'None yet. Rent is worth adding.': 'Пока нет. Стоит добавить аренду.',
   'In the wallet now, {0}': 'Сейчас в кошельке, {0}',
   'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.': 'Пересчитай и введи сумму. Если нет — поставь 0. Дальше приложение само прибавляет и вычитает то, что ты записываешь, и при следующем пересчёте покажет, чего не хватает.',
   '{0} statements carry the balance, so each import updates this on its own.': 'В выписках {0} есть остаток, поэтому он обновляется сам при каждом импорте.',
@@ -598,7 +598,7 @@ const RU = L10N.ru = {
   'Unlogged cash': 'Неучтённые наличные', 'Unlogged cash income': 'Неучтённый доход наличными', 'Recorded {0}': 'Записано {0}', 'Added {0}': 'Добавлено: {0}',
   'Currency exchange': 'Обмен валюты', 'Exchanged {0} for {1}': 'Обменял {0} на {1}', 'Added {0}, {1} a month': 'Добавлено: {0}, {1} в месяц', 'Bill removed': 'Платёж удалён',
   'Expected around {0}, not seen since {1}. If you cancelled it, move it to the archive.': 'Ожидался около {0}, не было с {1}. Если подписка отменена, убери платёж в архив.', 'Next one around {0}. {1} over the last 12 months.': 'Следующий около {0}. {1} за последние 12 месяцев.',
-  'refunded': 'возвращён', 'Archive': 'Архив', 'Move to archive': 'В архив', 'Archived {0}': 'В архиве: {0}', 'Restored {0}': 'Возвращено: {0}', 'Restore': 'Вернуть', 'last on {0}': 'последний раз {0}', 'added by you': 'добавлен вручную', 'Empty for now. Open a payment and move it here.': 'Пока пусто. Открой платёж и нажми «В архив».', 'Archived payments are left out of the upcoming ones and of safe to spend.': 'Платежи из архива не попадают в ближайшие и не уменьшают «Можно тратить».', 'Added {0}, {1}': 'Добавлено: {0}, {1}',
+  'refunded': 'возвращён', 'Archive': 'Архив', 'Move to archive': 'В архив', 'Archived {0}': 'В архиве: {0}', 'Restored {0}': 'Возвращено: {0}', 'Restore': 'Вернуть', 'last on {0}': 'последний раз {0}', 'added by you': 'добавлен вручную', 'Empty for now. Open a payment and move it here.': 'Пока пусто. Открой платёж и нажми «В архив».', 'Added {0}, {1}': 'Добавлено: {0}, {1}',
   '{0}, cash.': '{0}, наличные.', '{0}, {1}, bank text: {2}.': '{0}, {1}, текст банка: {2}.', 'Category set by you.': 'Категорию выбрал ты.', 'Category from your rule.': 'Категория по твоему правилу.', 'Category set automatically.': 'Категория определена автоматически.',
   'Category from the rule for this amount.': 'Категория по правилу для этой суммы.', ' Refund for {0}.': ' Возврат за {0}.', ' Refunded later.': ' Позже вернули.', 'Amount in {0}': 'Сумма в {0}', 'Every “{0}” transaction ({1} now) and future ones': 'Все операции «{0}» (сейчас {1}) и будущие',
   'Now shown as “{0}”': 'Теперь показывается как «{0}»', '“{0}” is now always {1}': '«{0}» теперь всегда {1}', 'Saved': 'Сохранено', 'Back to the automatic category': 'Категория снова автоматическая', 'Deleted {0}, {1}': 'Удалено: {0}, {1}',
@@ -629,7 +629,7 @@ const RU = L10N.ru = {
   'Too many questions for now. Try again later.': 'Слишком много вопросов подряд. Попробуй позже.', 'Something went wrong. Try again.': 'Что-то пошло не так. Попробуй ещё раз.', 'Photo of a receipt': 'Фото чека', 'Reading the receipt…': 'Читаю чек…', 'Check it and press Add.': 'Проверь и нажми «Добавить».',
   'Could not read the receipt. Type it instead.': 'Не получилось прочитать чек. Впиши вручную.', 'Receipt': 'Чек', 'By month': 'По месяцам', 'Show transactions': 'Показать операции', 'This month': 'Этот месяц', 'Average month': 'Средний месяц', 'This year': 'С начала года',
   'Purchases': 'Покупок', 'Average payment': 'Средний чек', 'Open in Transactions': 'Открыть в «Операциях»', 'By payer': 'По плательщикам', 'By merchant': 'По продавцам', 'last 12 months': 'за 12 месяцев', 'Show all {0}': 'Показать все {0}', 'Nothing this month.': 'В этом месяце ничего не было.', '{0}% above your average month': 'на {0}% больше среднего месяца', '{0}% below your average month': 'на {0}% меньше среднего месяца',
-  '{0} of the month': '{0} от всего месяца', 'Nothing that day.': 'В этот день ничего не было.', 'Auto import': 'Автоимпорт', 'Choose a bank': 'Выбери банк', 'On a computer, open {0}, click the profile icon at the top right and choose {1}.': 'На компьютере открой {0}, нажми на значок профиля справа вверху и выбери {1}.', 'Press {0} for incoming payments, outgoing payments and card payments.': 'Нажми {0} у входящих платежей, исходящих и платежей картой.', 'Choose e-mail as the way to get them. SMS is paid.': 'Способ доставки выбери e-mail. SMS платные.', 'Leave your address in the bank as it is: there is only one for all its letters. Set up forwarding instead.': 'Свой адрес в банке не меняй: он один для всех писем. Вместо этого настрой пересылку.', 'On a computer, open {0} and go to {1}.': 'На компьютере открой {0} и перейди в {1}.', 'Choose the account, type the new mailbox in {0} and press {1}.': 'Выбери счёт, впиши новый ящик в {0} и нажми {1}.', 'Open {0} and tick {1}. Leave the amounts empty and press {2} at the bottom.': 'Открой {0} и отметь: {1}. Суммы оставь пустыми и нажми {2} внизу.', 'Turn on {0} for every day too.': 'Включи и {0} на каждый день.', 'The separate {1} section has its own {0}: leave that one off, or one purchase will bring two letters.': 'В отдельном разделе {1} есть своя {0}: её не включай, иначе об одной покупке придёт два письма.', 'Press {0} and choose {1} over 1 Kč.': 'Нажми {0} и выбери {1} больше 1 Kč.', 'Type the new mailbox in {0} and press {1}.': 'Впиши новый ящик в поле {0} и нажми {1}.', 'A separate mailbox': 'Отдельный ящик', 'Create a new Google account with a new Gmail address, only for bank letters.': 'Создай новый аккаунт Google с новым адресом Gmail, только для писем банка.', 'Turn on two-step verification in it.': 'Включи в нём двухэтапную проверку.', 'One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.': 'Одного ящика хватит на все банки. В Aerarium входи как раньше, через свой обычный аккаунт.', 'Turn on letters in the bank': 'Письма в банке', 'Forward the letters to the new mailbox': 'Пересылка в новый ящик', 'In your main Gmail, open Settings → Forwarding and POP/IMAP, type the new mailbox in the forwarding field and save. Google sends a letter there: click the link in it.': 'В основной почте Gmail открой Настройки → «Пересылка и POP/IMAP», впиши новый ящик в поле пересылки и сохрани. Туда придёт письмо от Google: нажми на ссылку в нём.', 'Then check that forwarding of all mail is off, or everything will go there. A filter will pick the bank letters.': 'Потом проверь, что пересылка всей почты выключена, иначе туда уйдут все письма. Письма банка отберёт фильтр.', 'When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.': 'Когда придёт первое письмо банка, открой его, нажми ⋮ → «Фильтровать похожие письма», создай фильтр и отметь «Переслать».', 'Connect to the app': 'Подключение к приложению', 'Revolut does not seem to offer a letter for every payment. For now, import its statement as a CSV file.': 'Похоже, Revolut не присылает письма о каждой оплате. Пока загружай его выписку файлом CSV.',
+  '{0} of the month': '{0} от всего месяца', 'Nothing that day.': 'В этот день ничего не было.', 'Auto import': 'Автоимпорт', 'Choose a bank': 'Выбери банк', 'On a computer, open {0}, click the profile icon at the top right and choose {1}.': 'На компьютере открой {0}, нажми на значок профиля справа вверху и выбери {1}.', 'Press {0} for incoming payments, outgoing payments and card payments.': 'Нажми {0} у входящих платежей, исходящих и платежей картой.', 'Choose e-mail as the way to get them. SMS is paid.': 'Способ доставки выбери e-mail. SMS платные.', 'Leave your address in the bank as it is: there is only one for all its letters. Set up forwarding instead.': 'Свой адрес в банке не меняй: он один для всех писем. Вместо этого настрой пересылку.', 'On a computer, open {0} and go to {1}.': 'На компьютере открой {0} и перейди в {1}.', 'Choose the account, type the new mailbox in {0} and press {1}.': 'Выбери счёт, впиши новый ящик в {0} и нажми {1}.', 'Open {0} and tick {1}. Leave the amounts empty and press {2} at the bottom.': 'Открой {0} и отметь: {1}. Суммы оставь пустыми и нажми {2} внизу.', 'Turn on {0} for every day too.': 'Включи и {0} на каждый день.', 'The separate {1} section has its own {0}: leave that one off, or one purchase will bring two letters.': 'В отдельном разделе {1} есть своя {0}: её не включай, иначе об одной покупке придёт два письма.', 'Press {0} and choose {1} over 1 Kč.': 'Нажми {0} и выбери {1} больше 1 Kč.', 'Type the new mailbox in {0} and press {1}.': 'Впиши новый ящик в поле {0} и нажми {1}.', 'A separate mailbox': 'Отдельный ящик', 'Create a new Google account with a new Gmail address, only for bank letters.': 'Создай новый аккаунт Google с новым адресом Gmail, только для писем банка.', 'Turn on two-step verification in it.': 'Включи в нём двухэтапную проверку.', 'One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.': 'Одного ящика хватит на все банки. В Aerarium входи как раньше, через свой обычный аккаунт.', 'Turn on letters in the bank': 'Письма в банке', 'Forward the letters to the new mailbox': 'Пересылка в новый ящик', 'In your main Gmail, open Settings → Forwarding and POP/IMAP, type the new mailbox in the forwarding field and save. Google sends a letter there: click the link in it.': 'В основной почте Gmail открой Настройки → «Пересылка и POP/IMAP», впиши новый ящик в поле пересылки и сохрани. Туда придёт письмо от Google: нажми на ссылку в нём.', 'Then check that forwarding of all mail is off, or everything will go there. A filter will pick the bank letters.': 'Потом проверь, что пересылка всей почты выключена, иначе туда уйдут все письма. Письма банка отберёт фильтр.', 'When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.': 'Когда придёт первое письмо банка, открой его, нажми ⋮ → «Фильтровать похожие письма», создай фильтр и отметь «Переслать».', 'Connect to the app': 'Подключение к приложению',
   'To spare': 'Запас', 'Records': 'Записи', '20% and more is good, 10 to 20% is fine. Debts and transfers do not count.': '20% и больше — хорошо, от 10 до 20% — нормально. Долги и переводы не считаются.', 'A month': 'В месяц', 'A year': 'В год',
   'A usual purchase in the last 90 days against the half-year before. It can mean bigger baskets, not only prices.': 'Обычная покупка за последние 90 дней против полугода до них. Причина может быть и в больших корзинах, не только в ценах.',
   'Add a goal, or mark an account as savings.': 'Добавь цель или отметь счёт как накопительный.', 'All money lasts': 'Всех денег хватит на', 'All your money by the dates of the goals': 'Сколько всего денег будет к датам целей', 'Almost enough': 'Почти хватает', 'As now': 'Как сейчас',
@@ -660,7 +660,7 @@ const RU = L10N.ru = {
   'Since {0}, by your records.': 'С {0}, по записям.', 'Needs a few full months of data.': 'Нужно несколько полных месяцев данных.', 'All': 'Всё', 'View': 'Вид', 'Typical month': 'Обычный месяц', 'A day on average': 'В среднем за день', 'Since January': 'С начала года',
   'Top payers': 'Топ плательщиков', '{0}: income {1}': '{0}: доходы {1}', '{0}: spending {1}': '{0}: траты {1}', 'Income is close to a typical month.': 'Доходы примерно как в обычный месяц.',
   'Income is {0}% above a typical month ({1}).': 'Доходы на {0}% выше обычного месяца ({1}).', 'Income is {0}% below a typical month ({1}).': 'Доходы на {0}% ниже обычного месяца ({1}).', 'The data did not load': 'Данные не загрузились', 'Reload the page.': 'Перезагрузи страницу.', 'Choose month': 'Выбрать месяц', 'Previous year': 'Предыдущий год', 'Next year': 'Следующий год', 'Ask AI': 'Спросить ИИ', 'Or ask your own question': 'Или задай свой вопрос', 'Copy for an AI chat': 'Скопировать для чата с ИИ', 'Copied. Paste it into a chat with an AI.': 'Скопировано. Вставь в чат с ИИ.', 'Month review': 'Разбор месяца', 'What changed in {0} and why': '{0}: что изменилось и почему', 'Where to save': 'Где сэкономить', 'Categories and habits worth trimming': 'Категории и привычки, которые стоит урезать', 'Subscriptions': 'Подписки', 'What repeats every month': 'Что списывается каждый месяц', 'Until month end': 'До конца месяца', 'Will the money last': 'Хватит ли денег', 'Compare months': 'Сравнить месяцы', '{0} versus the month before': '{0} против предыдущего', 'Savings, cushion, fixed costs': 'Накопления, подушка, постоянные траты', 'Year': 'Год', '12 months': '12 месяцев', 'Bank statement': 'Выписка из банка', 'Edit': 'Изменить',
-  'Search settings': 'Поиск по настройкам', 'General': 'Общие', 'Profile': 'Профиль', 'As on your device': 'Как на устройстве', 'Names and logos': 'Имена и логотипы', 'How shops and people are shown': 'Как показаны магазины и люди', 'Names, icons and colours': 'Названия, иконки и цвета', 'Import and export': 'Импорт и экспорт', 'A CSV file from your bank': 'Файл CSV из банка', 'Export transactions': 'Выгрузка операций', 'CSV for Excel or Google Sheets': 'CSV для Excel или Google Таблиц', 'Everything in one JSON file': 'Всё одним файлом JSON', 'Not connected yet': 'Пока не подключено', 'New bill': 'Новый платёж', 'Edit bill': 'Изменить платёж', 'Saved. {0} counts from next month: this one is already paid.': 'Сохранено. {0} считается со следующего месяца: этот уже оплачен.', 'Export': 'Экспорт', 'or drop them here: CSV from George (Česká spořitelna), ČSOB, UniCredit or Revolut, any period, duplicates are skipped.': 'или перетащи сюда: CSV из George (Česká spořitelna), ČSOB, UniCredit или Revolut, за любой период, повторы пропускаются.', 'A receipt photo works too.': 'Фото чека тоже подойдёт.', 'No transactions yet.': 'Операций пока нет.'
+  'Search settings': 'Поиск по настройкам', 'General': 'Общие', 'Profile': 'Профиль', 'As on your device': 'Как на устройстве', 'Names and logos': 'Имена и логотипы', 'How shops and people are shown': 'Как показаны магазины и люди', 'Names, icons and colours': 'Названия, иконки и цвета', 'Import and export': 'Импорт и экспорт', 'A CSV file from your bank': 'Файл CSV из банка', 'Export transactions': 'Выгрузка операций', 'CSV for Excel or Google Sheets': 'CSV для Excel или Google Таблиц', 'Everything in one JSON file': 'Всё одним файлом JSON', 'Not connected yet': 'Пока не подключено', 'New bill': 'Новый платёж', 'Edit bill': 'Изменить платёж', 'Saved. {0} counts from next month: this one is already paid.': 'Сохранено. {0} считается со следующего месяца: этот уже оплачен.', 'Export': 'Экспорт', 'or drop them here: CSV from George (Česká spořitelna), ČSOB, UniCredit or Revolut, any period, duplicates are skipped.': 'или перетащи сюда: CSV из George (Česká spořitelna), ČSOB, UniCredit или Revolut, за любой период, повторы пропускаются.', 'A receipt photo works too.': 'Фото чека тоже подойдёт.', 'No transactions yet.': 'Операций пока нет.', 'Can I afford it? Price, Kč': 'Могу ли я это купить? Цена, Kč', 'Keep untouched': 'Не трогать', 'How it is counted': 'Как это посчитано', '{0} short of a reserve for {1}': 'до запаса на {1} не хватает {0}', 'on top of a reserve for {0}': 'сверх запаса на {0}', 'You have now': 'Есть сейчас', 'Reserve for {0}': 'Запас на {0}', 'Usual month: {0} of spending and {1} of bills': 'Обычный месяц: {0} на траты и {1} на обязательные платежи', 'Usual month: {0}': 'Обычный месяц: {0}', 'New income is not counted. The usual month is worked out from {0}.': 'Новые доходы не учитываются. Обычный месяц посчитан за {0}.', 'Reserve': 'Запас', 'Purchase': 'Покупка', 'Not enough: {0} short.': 'Не хватит: нужно ещё {0}.', 'Yes, {0} stays on top of the reserve.': 'Да, сверх запаса останется {0}.', 'Only by taking {0} from the reserve.': 'Только если взять {0} из запаса.', 'Without income the rest lasts {0} at your usual pace.': 'Без доходов остального хватит на {0} обычной жизни.', 'Archived payments are left out of the upcoming ones.': 'Платежи из архива не попадают в ближайшие.'
 };
 const tr = (s, ...a) => { const D = L10N[LANG], x = D && D[s] != null ? D[s] : s.replace(/#.*$/, ''); return a.length ? x.replace(/\{(\d)\}/g, (_, i) => a[i]) : x; };
 const PL = { op: { en: ['transaction', 'transactions'], cs: ['transakce', 'transakce', 'transakcí'], uk: ['операція', 'операції', 'операцій'], ru: ['операция', 'операции', 'операций'] },
@@ -700,7 +700,7 @@ function build() {
   if (!TH0 && raw.settings.plan?.theme && raw.settings.plan.theme !== getTheme()) { TH0 = raw.settings.plan.theme; setTheme(TH0); relang(); }
   const bs = raw.settings.plan?.base, b0 = BASE; BASE = Money.CUR[bs] && rateOf(bs) ? bs : 'CZK'; if (BASE !== b0) relang();
   for (const c in need) delete need[c];
-  trips = raw.settings.trips?.list || []; folks = raw.settings.people?.list || []; splits = raw.settings.people?.splits || [];
+  goals = raw.settings.goals?.list || []; trips = raw.settings.trips?.list || []; folks = raw.settings.people?.list || []; splits = raw.settings.people?.splits || [];
   const r = raw.settings.rules || {}, own = raw.settings.cats || {};
   R = { ...r, rules: r.rules || [], inc: r.inc || [], people: r.people || [] };
   shops = new Map((raw.settings.shops?.list || []).map(x => [x.s + String(x.n).toLowerCase(), x]));
@@ -761,8 +761,8 @@ document.addEventListener('error', e => { const t = e.target; if (t.matches?.('i
 const last12 = () => { const [y, m] = [today().slice(0, 7), Object.keys(byM).sort().at(-1) || ''].sort()[1].split('-').map(Number); return Array.from({ length: 12 }, (_, i) => { const z = new Date(y, m - 12 + i, 1); return `${z.getFullYear()}-${p2(z.getMonth() + 1)}`; }); };
 function draw() {
   if (!ready) return;
-  build(); filters(); money(); drawMail();
-  const now = today().slice(0, 7), ms = Object.keys(byM).sort();
+  build(); filters();
+  const now = today().slice(0, 7), ms = Object.keys(byM).sort(); FULL = ms.filter(x => x !== now && full(x)); money(); drawMail();
   if (!st.m) st.m = byM[now] && full(now) ? now : [...ms].reverse().find(m => byM[m].some(o => o.k === 'exp')) || now;
   const m = st.m, L = byM[m] || [], T = Core.month(L), open = m === now, left = T.inc - T.exp;
   const others = ms.filter(x => x !== m && x !== now && full(x)).map(x => Core.month(byM[x])), usual = Core.median(others.map(x => x.exp)), usualIn = Core.median(others.map(x => x.inc));
@@ -789,7 +789,7 @@ function draw() {
   if (st.yv === 'r' && !R12.includes(m)) st.yv = 'y'; const yr = st.yv !== 'r', row = yr ? Array.from({ length: 12 }, (_, i) => `${yy}-${p2(i + 1)}`) : R12;
   for (const b of $('span').children) b.setAttribute('aria-pressed', b.dataset.s === (yr ? 'y' : 'r'));
   $('ynav').style.visibility = yr ? '' : 'hidden'; $('yl').textContent = yy; const [yp, yn] = $('ynav').querySelectorAll('.yb'); yp.disabled = !ms.some(x => +x.slice(0, 4) < yy); yn.disabled = yy >= +now.slice(0, 4);
-  ROW = row; FULL = ms.filter(x => x !== now && full(x)); CUR = { m, T, L, vw };
+  ROW = row; CUR = { m, T, L, vw };
   const V = row.map(x => Core.month(byM[x] || [])), mx = Math.max(...V.map(v => vw === 'exp' ? v.exp : vw === 'inc' ? v.inc : Math.max(v.exp, v.inc)), few(1000));
   // в одном виде столбик сложен из категорий (или источников дохода), самая большая — внизу
   const part = vw === 'inc' ? 'src' : 'cats', pal = vw === 'inc' ? INC : EXP, ord = Object.keys(V.reduce((a, x) => { for (const [k, y] of Object.entries(x[part])) a[k] = (a[k] || 0) + y; return a; }, {})).sort((a, b) => V.reduce((s, x) => s + (x[part][b] || 0), 0) - V.reduce((s, x) => s + (x[part][a] || 0), 0));
@@ -1031,15 +1031,29 @@ function money() {
     const chg = !x.own && !x.off && x.chg ? `<span class="ch${up ? ' hot' : ''}">${esc(tr(up ? 'Up from {0} on {1}' : 'Down from {0} on {1}', kc(x.chg.from), human(x.chg.since)))}</span>` : '';
     return `<button type="button" class="op${pd ? ' pd' : ''}" data-i="${i}">${pic(x.n, { k: 'exp', c: x.c })}<span>${esc(x.n)}</span><span class="c${x.own && x.late ? ' hot' : ''}">${pd ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5l2.7 2.7L10 3.5"/></svg>' : ''}${esc(st)}${chg}</span><span class="s">${x.off ? tr('Stopped?') : nx ? tr(wait ? 'expected {0}' : 'next {0}', human(nx)) : ''}</span><strong class="${x.off ? 'off' : ''}">${kc(x.v)}</strong></button>`; };
   $('regs').innerHTML = regs.map(row).join('') || `<p class="note">${tr('None yet. Rent is worth adding.')}</p>`; $('reg').hidden = false; $('reg-s').textContent = live.length ? tr('{0} a month', kc(live.reduce((s, x) => s + x.v, 0))) : '';
-  // сколько можно тратить
-  const base = ids.filter(id => cu(id) === BASE), rsv = r2((plan.reserve || 0) * rateB(plan.rcu || 'CZK')), miss = base.filter(id => !bals.find(b => b.acc === id)?.set), N = plan.days === 'm' ? +Money.inMonth(T.slice(0, 7), 31).slice(8) - +T.slice(8) + 1 : +plan.days || 30;
-  const have = on.filter(b => base.includes(b.acc) || plan.fx).reduce((s, b) => s + b.v * rateB(cu(b.acc)), 0), due = live.flatMap(x => (x.own ? Money.billDues(x, x, T, N) : Money.dues(x, T, N)).map(d => ({ d, n: x.n, v: x.v }))).sort((a, b) => a.d < b.d ? -1 : 1), bills = due.reduce((s, x) => s + x.v, 0), free = have - rsv - bills, per = free / N;
-  const rent = live.some(x => x.c === 'Rent');
-  $('s-v').textContent = miss.length ? '—' : kc(Math.max(0, per)); $('s-v').className = !miss.length && per <= 0 ? 'exp' : '';
-  $('s-n').textContent = miss.length ? needs(miss) : per <= 0 ? tr('Short by {0} for {1}', kc(-free), days(N)) : tr('a day for {0}', days(N)) + (rent ? '' : tr(', rent not included yet'));
-  $('l-m').textContent = kc(have); $('l-b').textContent = '−' + kc(bills); $('l-bl').textContent = due.map(x => `${x.n} ${kc(x.v)}, ${human(x.d)}`).join(' · ') || tr('None in this period.'); $('l-v').textContent = miss.length ? '—' : kc(Math.max(0, per)); $('l-fx').checked = !!plan.fx; $('l-n').value = String(plan.days || 30); if (document.activeElement !== $('l-r')) $('l-r').value = rsv || '';
-  $('l-l').innerHTML = (plan.bills || []).filter(b => !hide.has('bill:' + b.id)).map(b => `<button type="button" class="bl" data-b="${esc(b.id)}"><span>${esc(tr(b.n))} <span class="note">${tr('due by the {0}', LANG !== 'en' ? b.day : b.day + (b.day % 10 === 1 && b.day !== 11 ? 'st' : b.day % 10 === 2 && b.day !== 12 ? 'nd' : b.day % 10 === 3 && b.day !== 13 ? 'rd' : 'th'))}${b.until ? tr(', until {0}', human(b.until) + ' ' + b.until.slice(0, 4)) : ''}</span></span><span>${kx(b.a, b.cu || 'CZK')}</span>${CHEV}</button>`).join('') || `<p class="note">${tr('None yet. Rent is worth adding.')}</p>`;
-  LIVE = live; drawHist();
+  LIVE = live; drawHist(); drawSafe();
+}
+// ---------- можно тратить: всё, что есть, минус отложенное на цели и запас — столько обычных месяцев, сколько выбрано. Новые доходы не считаем
+let SF = null;
+function drawSafe() {
+  const mine = b => Money.curOf(b.acc) === BASE, A = bals.filter(b => !savs().includes(b.acc)), fx = plan.fx || !A.some(mine), miss = A.filter(b => mine(b) && !b.set).map(b => b.acc), on = A.filter(b => b.set && (fx || mine(b)));
+  const M = FULL.slice(-12).map(m => Core.month(byM[m])), need = M.length ? needM(M) : 0, ok = !miss.length && on.length && need > 0, n = [1, 2, 3].includes(plan.keep) ? plan.keep : 1;
+  const have = on.reduce((s, b) => s + czk(b), 0), aside = goals.reduce((a, g) => a + (held(g) ? 0 : gb(g, g.s || 0)), 0), money = have - aside, v = money - need * n, mo = pl(n, 'mon'); SF = ok ? { need, n, money, v, floor: need * n } : null;
+  $('s-v').textContent = $('l-v').textContent = ok ? kc(Math.max(0, v)) : '—'; $('s-v').className = ok && v < 0 ? 'exp' : ''; $('l-v').className = 'dn ' + $('s-v').className;
+  $('s-n').textContent = $('l-n').textContent = miss.length ? needs(miss) : !on.length ? tr('Set amount') : !ok ? tr('Needs a month of transactions first.') : v < 0 ? tr('{0} short of a reserve for {1}', kc(-v), mo) : tr('on top of a reserve for {0}', mo);
+  $('l-in').hidden = !ok; if (!ok) return;
+  put($('l-k'), [1, 2, 3].map(x => `<button type="button" data-k="${x}" aria-pressed="${x === n}">${pl(x, 'mon')}</button>`).join(''));
+  const bills = LIVE.filter(x => x.own).reduce((a, x) => a + x.v, 0);
+  $('l-l').innerHTML = mrow(tr('You have now'), kc(have), esc(on.map(b => accName(b.acc)).join(' · '))) + (aside > 0 ? mrow(tr('Set aside for goals'), '−' + kc(aside)) : '')
+    + mrow(tr('Reserve for {0}', mo), '−' + kc(need * n), bills ? tr('Usual month: {0} of spending and {1} of bills', kc(need - bills), kc(bills)) : tr('Usual month: {0}', kc(need)));
+  $('l-fw').hidden = !A.some(mine) || !A.some(b => b.set && b.v && !mine(b)); $('l-fx').checked = !!plan.fx; $('l-c').textContent = tr('New income is not counted. The usual month is worked out from {0}.', pl(M.length, 'mon')); drawBuy();
+}
+// «могу ли я это купить»: что останется после покупки
+function drawBuy() {
+  if (!SF) return; const { money, v, need, floor } = SF, p = Math.max(0, Core.num($('l-p').value) || 0), left = money - p, T = Math.max(money, floor, 1), W = x => Math.max(0, x) / T * 100;
+  const S = [['var(--mid)', Math.min(Math.max(0, left), floor), 'Reserve'], ['var(--in)', left - floor, 'Safe to spend'], ['var(--out)', Math.min(p, Math.max(0, money)), 'Purchase']].filter(x => x[1] > 0);
+  $('l-bar').innerHTML = `<div>${S.map(([c, x]) => `<i style="--c:${c};width:${W(x).toFixed(2)}%"></i>`).join('')}</div><p>${S.map(([c, , t]) => `<span><i style="--c:${c}"></i>${tr(t)}</span>`).join('')}</p>`;
+  $('l-pr').className = 'note' + (p > Math.max(0, v) ? ' exp' : ''); $('l-pr').textContent = !p ? '' : left < 0 ? tr('Not enough: {0} short.', kc(-left)) : (p <= v ? tr('Yes, {0} stays on top of the reserve.', kc(v - p)) : tr('Only by taking {0} from the reserve.', kc(Math.min(p, p - v)))) + ' ' + tr('Without income the rest lasts {0} at your usual pace.', tr('{0} months', dec(left / need)));
 }
 for (const b of document.querySelectorAll('[data-x][type=button]')) if (b.closest('dialog') && !b.closest('#s-body')) b.addEventListener('click', () => b.closest('dialog').close());
 // клик по затемнённому фону закрывает окно; нажатие внутри и отпускание снаружи — нет
@@ -1133,10 +1147,9 @@ $('x-f').onsubmit = async e => {
   $('xc').close(); const ref = db?.collection('manual').doc(); if (await save(async () => { await ref.set({ d: $('x-d').value, a: 0, n: tr('Currency exchange'), k: 'move', ex: { fc, fa, tc, ta }, at: new Date().toISOString() }); for (const c of [fc, tc]) await remember(c); })) toast(tr('Exchanged {0} for {1}', cash(fa, fc), cash(ta, tc)), () => ref.delete());
 };
 // план и регулярные
-$('safe').onclick = () => { money(); $('pl').showModal(); $('pl').scrollTop = 0; };
+$('safe').onclick = () => { $('l-p').value = ''; money(); $('pl').showModal(); $('pl').scrollTop = 0; };
 const setPlan = async (ch, msg) => { let b; if (await save(async () => { b = await tweak('plan', d => ({ ...d, ...(typeof ch === 'function' ? ch(d) : ch) })); }) && msg) toast(msg, b); };
-$('l-fx').onchange = e => setPlan({ fx: e.target.checked }); $('l-n').onchange = e => setPlan({ days: e.target.value === 'm' ? 'm' : +e.target.value }); $('l-r').onchange = e => { const v = Core.num(e.target.value); setPlan({ reserve: v > 0 ? v : 0, rcu: BASE }); };
-$('l-l').onclick = e => { const b = e.target.closest('[data-b]'); if (b) openBill(b.dataset.b); };
+$('l-fx').onchange = e => setPlan({ fx: e.target.checked }); $('l-p').oninput = drawBuy; $('l-k').onclick = e => { const b = e.target.closest('button'); if (b) setPlan({ keep: +b.dataset.k }); };
 // свой платёж: одно окно и для нового, и для правки
 let bid = '';
 function openBill(id = '') {
@@ -1144,7 +1157,7 @@ function openBill(id = '') {
   $('bf-n').value = b ? tr(b.n) : ''; $('bf-a').value = b ? String(b.a) : ''; $('bf-d').value = b ? b.day || 1 : ''; $('bf-u').value = b?.until || ''; $('bf').showModal(); $('bf').scrollTop = 0;
   if (matchMedia('(hover:hover)').matches) $(b ? 'bf-a' : 'bf-n').select();
 }
-$('b-bf').onclick = $('l-add').onclick = () => openBill();
+$('b-bf').onclick = () => openBill();
 $('bf-f').onsubmit = async e => {
   e.preventDefault(); const id = bid, n = $('bf-n').value.trim(), a = Core.num($('bf-a').value), day = Math.round(Core.num($('bf-d').value || '1')), until = $('bf-u').value, ym = today().slice(0, 7);
   if (!n) return $('bf-n').focus(); if (!(a > 0)) return $('bf-a').focus(); if (!(day >= 1 && day <= 31)) return $('bf-d').focus(); $('bf').close(); const end = until ? { until } : {};
@@ -1372,21 +1385,20 @@ const AI = {
     tr('On a computer, open {0} and go to {1}.', czl('Online Banking'), czl('Nastavení → Notifikace')),
     tr('Press {0} and choose {1} over 1 Kč.', czl('Vytvořit notifikace pro transakce'), czl('Všechny transakce')),
     tr('Type the new mailbox in {0} and press {1}.', czl('Emailová adresa'), czl('Uložit'))]],
-  rv: ['Revolut'],
 }, czl = s => `<b lang="cs">${s}</b>`;
 let aiB = '';
 function drawAi() {
   $('ai-b').innerHTML = Object.keys(AI).map(id => `<button type="button" data-b="${id}" aria-pressed="${id === aiB}"${acSt(id)}>${accPic(id, 's')}${esc(bankName(id))}</button>`).join('');
-  const [, steps, fwd] = AI[aiB], S = !steps ? [] : [
+  const [, steps, fwd] = AI[aiB], S = [
     [tr('A separate mailbox'), [tr('Create a new Google account with a new Gmail address, only for bank letters.'), tr('Turn on two-step verification in it.'), tr('One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.')]],
     [tr('Turn on letters in the bank'), steps()],
     fwd && [tr('Forward the letters to the new mailbox'), [tr('In your main Gmail, open Settings → Forwarding and POP/IMAP, type the new mailbox in the forwarding field and save. Google sends a letter there: click the link in it.'), tr('Then check that forwarding of all mail is off, or everything will go there. A filter will pick the bank letters.'), tr('When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.')]],
     [tr('Connect to the app'), 0],
   ].filter(Boolean);
-  $('ai-s').innerHTML = !S.length ? '' : `<div class="ais">${S.map(([h, L], i) => `<div><h3><i>${i + 1}</i>${h}</h3>${L ? `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>` : `<div id="ai-4">${mailH = mailStep()}</div>`}</div>`).join('')}</div>`;
-  $('ai-s').innerHTML += (steps ? `<p class="note">${tr('What the app understands now: {0}. Other letters will wait here until it learns them. Names in the bank may differ a little.', tr({ cs: 'card payments and the balance', ob: 'the balance' }[aiB] || 'nothing from this bank yet'))}</p>` : `<p class="note">${tr('Revolut does not seem to offer a letter for every payment. For now, import its statement as a CSV file.')}</p><div class="acts"><button type="button" class="btn go" data-imp>${tr('Import a statement')}</button></div>`);
+  $('ai-s').innerHTML = `<div class="ais">${S.map(([h, L], i) => `<div><h3><i>${i + 1}</i>${h}</h3>${L ? `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>` : `<div id="ai-4">${mailH = mailStep()}</div>`}</div>`).join('')}</div>
+    <p class="note">${tr('What the app understands now: {0}. Other letters will wait here until it learns them. Names in the bank may differ a little.', tr({ cs: 'card payments and the balance', ob: 'the balance' }[aiB] || 'nothing from this bank yet'))}</p>`;
 }
-$('ai').addEventListener('click', e => { const b = e.target.closest('[data-b],[data-imp],[data-m]'); if (!b) return; if (b.dataset.m) mailDo(b); else if (b.dataset.b) { aiB = b.dataset.b; drawAi(); $('ai-b').querySelector(`[data-b="${aiB}"]`).focus(); } else openImp(); });
+$('ai').addEventListener('click', e => { const b = e.target.closest('[data-b],[data-m]'); if (!b) return; if (b.dataset.m) mailDo(b); else if (b.dataset.b) { aiB = b.dataset.b; drawAi(); $('ai-b').querySelector(`[data-b="${aiB}"]`).focus(); } });
 $('lead').onclick = e => { if (e.target.id === 'b-imp2') openImp(); };
 // F — операции по месяцам: { '2026-12': { id: операция } }; документ месяца дополняется, а не заменяется
 async function putTx(F) { for (const m of Object.keys(F).sort()) { const ref = db.doc('bank/' + m), s = await ref.get(); if (s.exists) await ref.update({ tx: F[m] }); else await ref.set({ tx: F[m] }); } }
@@ -1510,7 +1522,7 @@ const CFI = {
   base: { i: 'coins', c: '#dcc07e', t: 'Main currency', d: 'Totals, charts and spending are shown in it. Each payment is converted at the rate of its own day, balances at today’s rate.', s: () => `${curName(BASE)} · ${BASE}`, w: 'exchange rate курс kurz' },
   me: { i: 'user', c: '#9aa6b2', t: 'Profile', s: () => meT, btn: () => cfBtn('out', 'Sign out'), ks: ['Sign out'], w: 'account email login log out аккаунт почта выход вход обліковий запис пошта вихід účet přihlášení' },
   accs: { i: 'wallet', c: '#8fb5e3', t: 'Accounts', d: 'Banks and wallets that make up the total. Click one to set its balance or colour, or to remove it.', s: () => bals.map(b => accName(b.acc)).join(' · '), ks: ['Add account', 'Cash'], w: 'bank card карта картка karta' },
-  safe: { i: 'calculator', c: '#9ccfa4', t: 'Safe to spend', s: () => { const v = $('s-v').textContent, n = $('s-n').textContent; return v === '—' ? n || tr('What you can spend a day if no new money comes in.') : `${v} ${n}`; }, ks: ['What you can spend a day if no new money comes in.'], w: 'reserve bills rent budget резерв аренда бюджет оренда rezerva nájem rozpočet', go: () => $('safe').click() },
+  safe: { i: 'calculator', c: '#9ccfa4', t: 'Safe to spend', s: () => { const v = $('s-v').textContent, n = $('s-n').textContent; return v === '—' ? n : `${v} ${n}`; }, ks: ['Can I afford it? Price, Kč', 'Keep untouched', 'Reserve'], w: 'cushion budget buy подушка бюджет покупка купівля polštář rozpočet nákup', go: () => $('safe').click() },
   names: { i: 'store', c: '#e0a98a', t: 'Names and logos', s: () => tr('How shops and people are shown'), ks: ['Paid to', 'Received from'], w: 'merchant payer rename merge icon colour магазин контрагент переименовать объединить иконка цвет перейменувати об’єднати колір obchod přejmenovat sloučit ikona barva' },
   cats: { i: 'tag', c: '#cf9dbd', t: 'Categories', s: () => tr('Names, icons and colours'), ks: ['Add category', 'Spending', 'Income'], w: 'иконка іконка ikona' },
   ai: { i: 'mail', c: '#85b7d6', t: 'Auto import', d: 'Bank letters about payments become transactions by themselves, a few minutes after you pay.', s: () => mailSt(), w: 'email gmail sync george csob unicredit синхронизация почта письма пошта листи synchronizace dopisy' },
@@ -1792,7 +1804,6 @@ function savHist() {
 const back = (H, d) => H.length ? H.at(-1)[1] - (H.filter(x => x[0] < d).at(-1) || H[0])[1] : 0;
 let HEALTH = [], SV = {}, gid = '';
 function drawSave() {
-  goals = raw.settings.goals?.list || [];
   const T = today(), M = FULL.slice(-12).map(x => ({ m: x, ...Core.month(byM[x]) })), tot = TOTAL, need = needM(M), known = bals.some(b => b.set), I = M.reduce((a, x) => a + x.inc, 0), E = M.reduce((a, x) => a + x.exp, 0), keepM = M.length ? (I - E) / M.length : 0;
   const sav = bals.filter(b => b.set && savs().includes(b.acc)).reduce((a, b) => a + czk(b), 0) + goals.reduce((a, g) => a + (held(g) ? 0 : gb(g, g.s || 0)), 0), H = savHist();
   SV = { M, need, sav, H, keepM, I, E, free: tot - sav };
@@ -2482,7 +2493,7 @@ function facts() {
     `Spending categories (id = name): ${Object.entries(EXP).map(([k, c]) => `${k} = ${c.n}`).join('; ')}.`, `Income sources: ${Object.entries(INC).map(([k, c]) => `${k} = ${c.n}`).join('; ')}.`,
     `Monthly totals (refunds already netted; debts and transfers excluded):`, ...rows,
     `Balances now: ${bals.filter(b => b.set).map(b => `${accName(b.acc)} ${b.v} ${Money.curOf(b.acc)}`).join('; ')}. Total about ${kc(TOTAL)}.`,
-    `Regular payments: ${LIVE.map(x => `${x.n} ${kc(x.v)}`).join('; ') || 'none'}.`, `Savings: ${kc(SV.sav || 0)}. Goals: ${goals.map(g => `${g.n} ${g.s || 0}/${g.t} ${gcu(g)}${g.by ? ' by ' + g.by : ''}`).join('; ') || 'none'}.`].join('\n');
+    `Regular payments: ${LIVE.map(x => `${x.n} ${kc(x.v)}`).join('; ') || 'none'}.`, ...(SF ? [`Safe to spend: ${kc(Math.max(0, SF.v))}, on top of a reserve for ${SF.n} usual month${SF.n > 1 ? 's' : ''} (${kc(SF.need)} each), new income not counted.`] : []), `Savings: ${kc(SV.sav || 0)}. Goals: ${goals.map(g => `${g.n} ${g.s || 0}/${g.t} ${gcu(g)}${g.by ? ' by ' + g.by : ''}`).join('; ') || 'none'}.`].join('\n');
 }
 const lang = () => ({ ru: 'Russian', cs: 'Czech', uk: 'Ukrainian' }[LANG] || 'English');
 const FIND = { name: 'find', description: 'Exact search over all transactions. Returns count, total (spending as a positive number for kind exp), totals by month, top counterparties and up to 30 latest matching rows. Use it for any sum, count or list instead of estimating.',
