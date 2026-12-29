@@ -95,12 +95,25 @@ globalThis.Money = (() => {
   // Узнаём по категории; у платежа без своей категории — по имени или близкой сумме, иначе его «оплатит» любая трата из Other
   // old — прежняя сумма: по ней считаются месяцы до old.m включительно, чтобы оплаченный месяц не стал неоплаченным после правки
   function bill(b, ops, today) {
+    if (b.on) return yearly(b, ops, today);
     const ym = today.slice(0, 7), day = b.day || 1, at = m => b.old && m <= b.old.m ? b.old.a : b.a, is = (o, a) => b.c !== 'Other' ? o.c === b.c : key(o.n).includes(key(b.n)) || o.c === 'Other' && Math.abs(o.a + a) <= a * 0.1;
     const mine = m => ops.filter(o => o.k === 'exp' && o.a < 0 && o.d.slice(0, 7) === m && is(o, at(m)));
     const paid = m => mine(m).reduce((s, o) => s - (o.e ?? o.a), 0) >= at(m) * 0.9 - 0.5, d0 = inMonth(ym, day), ok = paid(ym);
     return { paid: ok ? mine(ym).map(o => o.d).sort().at(-1) : null, late: !ok && d0 < today, due: ok ? inMonth(addMonth(ym, 1), day) : d0 };
   }
+  // Платёж раз в год: on — дата ближайшего, дальше тот же день каждый год. Имя ищем в пределах двух месяцев от срока. Без имени — только ровно ту же сумму и не дальше недели: иначе похожая покупка спрятала бы ещё не оплаченный платёж.
+  // Через два месяца после срока ждём уже следующий год, даже если оплату не нашли
+  const onYear = (d, n) => inMonth(`${+d.slice(0, 4) + n}-${d.slice(5, 7)}`, +d.slice(8)), perMonth = x => x.on ? x.v / 12 : x.v;
+  function yearly(b, ops, today) {
+    const nm = key(b.n), same = n => n.includes(nm) || n.length > 3 && nm.includes(n);
+    const is = (o, g) => { const v = -(o.e ?? o.a); return g <= 60 && v >= b.a / 2 && same(key(o.n)) || g <= 7 && !['Groceries', 'Restaurants'].includes(o.c) && Math.abs(v - b.a) < .5; };
+    const L = ops.filter(o => o.k === 'exp' && o.a < 0 && o.d <= today), near = d => L.filter(o => is(o, Math.abs(gapDays(o.d, d)))).sort((p, q) => p.d < q.d ? 1 : -1);
+    let k = Math.max(0, +today.slice(0, 4) - +b.on.slice(0, 4) - 1); while (shift(onYear(b.on, k), 60) < today) k++;
+    const d = onYear(b.on, k), hit = near(d)[0], H = new Map(); for (let i = k; i > k - 6; i--) for (const o of near(onYear(b.on, i))) H.set(o.id, o);
+    return { paid: hit ? hit.d : null, late: !hit && d < today, due: hit ? onYear(b.on, k + 1) : d, hits: [...H.values()] };
+  }
   function billDues(b, x, today, n) {
+    if (b.on) { const end = shift(today, n), r = [x.late ? today : x.due]; for (let i = 1, d; (d = onYear(b.on, +x.due.slice(0, 4) - +b.on.slice(0, 4) + i)) <= end; i++) r.push(d); return r.filter(d => d <= end && !(b.until && d > b.until)); }
     const end = shift(today, n), r = [], day = b.day || 1, ym = today.slice(0, 7);
     if (!x.paid) r.push(x.late ? today : x.due);
     for (let m = addMonth(ym, 1); m <= end.slice(0, 7); m = addMonth(m, 1)) r.push(inMonth(m, day));
@@ -144,5 +157,5 @@ globalThis.Money = (() => {
     const least = f => days.reduce((a, x) => x[f] < a[f] ? x : a);
     return { days, avg, get, min: least('v'), low: least('lo') };
   }
-  return { incomes, ahead, history, bill, billDues, CUR, BANKS, bankOf, bankId, curOf, accOf, amt, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, pricier, dues };
+  return { incomes, ahead, history, bill, billDues, perMonth, CUR, BANKS, bankOf, bankId, curOf, accOf, amt, shift, gapDays, inMonth, addMonth, legs, after, balance, refunds, recurring, pricier, dues };
 })();
