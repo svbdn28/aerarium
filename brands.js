@@ -57,6 +57,7 @@ globalThis.Brands = (() => {
     mplus: ['Medicine', '#9aa0a6', 'medicine,wearmedicine'],
     bilakrava: ['Bílá kráva', '#9aa0a6', 'bila krava'],
     tegernseer: ['Tegernseer Tal', '#8fb552', 'tegernseer tal,tegernseer'],
+    goodwinelover: ['Good Wine Lover', '#a8344c', 'good wine lover,goodwinelover,good winelover,gwl'],
     kulturgut: ['KulturGut', '#a6cce6', 'kulturgut'],
     vanocebrno: ['Vánoce Brno', '#8fb4cc', 'vanoce brno,vanoce v brne,brnenske vanoce,vanocni trhy brno'],
     kubik: ['Kubík potraviny', '#1f5fae', 'kubik potraviny,potraviny kubik,kubik'],
