@@ -106,26 +106,32 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
  <div id="sum"><div class="mh"><h1 id="h">Loading…</h1><div class="seg" id="view" role="group" aria-label="View"><button type="button" data-v="all">All</button><button type="button" data-v="exp">Spending</button><button type="button" data-v="inc">Income</button></div></div><p id="lead"></p><dl id="kpi"></dl></div>
  <div id="ch"><div id="yrow"><div id="ynav"><button type="button" class="yb" data-y="-1" aria-label="Previous year"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"/></svg></button><b id="yl"></b><button type="button" class="yb" data-y="1" aria-label="Next year"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div><button type="button" class="btn" id="b-yr" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>Year in review</span></button><div class="seg" id="span" role="group" aria-label="Period"><button type="button" data-s="y">Year</button><button type="button" data-s="r">12 months</button></div></div><div id="plot"><div id="grid" aria-hidden="true"></div><div id="bars" role="group" aria-label="Income and spending by month"></div></div></div>
 </div></section>
-<section id="calf" class="band" hidden><div class="in"><div><div class="hh"><h2 id="cal-h">Spending by day</h2><button type="button" class="info" data-src="cal-n" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button></div><div id="cal"></div><p class="note src" id="cal-n"></p></div><div><h2 id="flow-h">Where the money went</h2><div id="flow"></div></div></div></section>
+<section id="calf" class="band" hidden><div class="in"><div class="bx"><div class="hh"><h2 id="cal-h">Spending by day</h2><button type="button" class="info" data-src="cal-n" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button></div><div id="cal"></div><p class="note src" id="cal-n"></p></div><div class="bx" id="b-flow"><h2 id="flow-h">Where the money went</h2><div id="flow"></div></div></div></section>
 
 <style>
-#mid{padding-block:34px 4px}#mid .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 64px;align-items:start}
+/* блоки главной: рамка как у карточек сверху; в одном ряду одной высоты */
+.bx{padding:16px 20px 18px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 7%,transparent),transparent 62%)}.bx>h2{min-height:36px;display:flex;align-items:center}#calf .hh{min-height:36px}#b-exp,#b-top{--ac:var(--out)}#b-inc,#b-pay{--ac:var(--in)}#calf .bx{--ac:var(--sv)}#b-flow{display:flex;flex-direction:column}
+#mid{padding-block:12px 4px}#mid .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row{display:grid;border:0;background:none;padding:8px;margin-inline:-8px;width:calc(100% + 16px);text-align:left;border-radius:6px;grid-template-columns:30px minmax(0,1fr) auto;gap:5px 12px;align-items:center;min-height:46px}.row>.pc.m{grid-row:1/3}
 button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{background:var(--up)}
 .row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row strong{white-space:nowrap}.row strong small{display:inline-block;min-width:38px;text-align:right;color:var(--soft);font-size:13px;margin-left:8px}
 .row.lg{grid-template-columns:36px minmax(0,1fr) auto;min-height:52px}.row em{grid-column:2/-1;position:relative;height:2px;background:var(--line);display:block}
 .row em i{position:absolute;inset:0 auto 0 0}.row em u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--tk)}
-#cats,#shops,#src{margin-top:6px}#mid .hh{justify-content:flex-start;min-height:36px}#mid .hh .seg{margin-left:auto}#side>div+div{margin-top:30px}#mid.v-exp #b-inc,#mid.v-inc #b-exp{display:none}#mid.v-inc #side{display:contents}#mid.v-inc #side>div+div,#mid.v-exp #side>div+div{margin-top:0}#tick,#debt{margin-top:8px}
-@media(max-width:760px){#mid .in{grid-template-columns:minmax(0,1fr)}}
+#cats,#shops,#pays,#src{margin-top:6px}#mid .hh{justify-content:flex-start;min-height:36px}#mid .hh .seg{margin-left:auto}#mid.v-exp :is(#b-inc,#b-pay),#mid.v-inc :is(#b-exp,#b-top){display:none}#tick,#debt{margin-top:8px}
+/* список и круг занимают одинаковое место, иначе при переключении прыгает вся страница: --n строк на широком экране, --k на телефоне */
+#cats,#src{min-height:calc(var(--n,8)*46px)}:is(#cats,#src):has(.pie){display:grid;align-items:center}.row.mo>.pc{grid-row:1}.row.mo b{color:var(--soft)}.row.mo b svg{margin-left:7px;vertical-align:-1px}
+@media(max-width:760px){#mid .in{grid-template-columns:minmax(0,1fr)}#cats,#src{min-height:calc(var(--k,0)*46px)}}@media(max-width:560px){.bx{padding:12px 14px 14px}}
 /* круг: доли категорий; название, сумма и доля куска — в середине */
-.pie{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:16px auto 6px}.pie svg{display:block;width:100%;height:100%}.pie circle[data-h]{fill:none;stroke:var(--c);stroke-width:18.5;cursor:pointer;outline:0;transition:opacity .12s,stroke-width .12s;-webkit-tap-highlight-color:transparent}.pie circle[data-h].on{stroke-width:20.5}
+.pie{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:auto}.pie svg{display:block;width:100%;height:100%}.pie circle[data-h]{fill:none;stroke:var(--c);stroke-width:18.5;cursor:pointer;outline:0;transition:opacity .12s,stroke-width .12s;-webkit-tap-highlight-color:transparent}.pie circle[data-h].on{stroke-width:20.5}
 .pie .ic0{fill:none;stroke:#17181a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:opacity .12s}.pie.hot :is(circle[data-h],.ic0):not(.on){opacity:.28}
 .pie-c{position:absolute;inset:22%;display:grid;align-content:center;justify-items:center;text-align:center;border-radius:50%;pointer-events:none;font-size:14px;line-height:1.4;color:var(--soft)}.pie-c span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie-c b{font-size:26px;font-weight:300;line-height:1.35;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
 .pie-c svg{display:none;width:14px;height:14px;margin-top:4px}.pie.tap .pie-c{pointer-events:auto;cursor:pointer}.pie.tap .pie-c svg{display:block}
 </style>
 <section id="mid" class="band" hidden><div class="in">
- <div id="b-exp"><div class="hh"><h2>Spending</h2><button type="button" class="info" data-src="tick" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="exp" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="cats"></div><p id="tick" class="note src">The small tick marks a typical month.</p></div>
- <div id="side"><div id="b-inc"><div class="hh"><h2>Income</h2><button type="button" class="info" data-src="debt" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="inc" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="src"></div><p id="debt" class="note src"></p></div><div id="b-top"><h2 id="top-h">Top merchants</h2><div id="shops"></div></div></div>
+ <div class="bx" id="b-exp"><div class="hh"><h2>Spending</h2><button type="button" class="info" data-src="tick" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="exp" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="cats"></div><p id="tick" class="note src">The small tick marks a typical month.</p></div>
+ <div class="bx" id="b-inc"><div class="hh"><h2>Income</h2><button type="button" class="info" data-src="debt" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="inc" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="src"></div><p id="debt" class="note src"></p></div>
+ <div class="bx" id="b-top"><h2>Top merchants</h2><div id="shops"></div></div>
+ <div class="bx" id="b-pay"><h2>Top payers</h2><div id="pays"></div></div>
 </div></section>
 
 <style>
@@ -170,7 +176,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
  <div class="gr" id="tp-l"></div></div></section></div>
 <div class="pane" id="pn-ppl" hidden><section class="band" aria-label="People"><div class="in">
  <div id="pp-e"><div><i class="pc" style="--pc:#dcc07e" data-i="utensils"></i><p>Your card paid for a dinner for four. Split the bill: friends get a debt, and only your share stays in your spending.</p></div><div><i class="pc" style="--pc:#9ccfa4" data-i="hand-coins"></i><p>A friend sends the money back: the debt goes down by itself when the bank letter or statement comes.</p></div><div><i class="pc" style="--pc:#85b7d6" data-i="smartphone"></i><p>Or show them a QR code: they scan it in their bank app, and the amount is already there.</p></div></div>
- <div id="pp-k" class="kp"></div><div id="pp-a"><button type="button" class="btn go" data-sn>Split a bill</button><button type="button" class="btn" data-pm>Gave or got money</button></div><div class="gr" id="pp-l"></div><div id="pp-sb"><div class="sh st"><h2>Split bills</h2></div><div id="pp-s"></div></div></div></section></div>
+ <div id="pp-k" class="kp"></div><div id="pp-a"><button type="button" class="btn go" data-sn>Split a bill</button><button type="button" class="btn" data-pm>Gave or got money</button></div><div class="gr" id="pp-l"></div><div id="pp-sb"><div class="sh st"><h2>Split bills</h2><input id="pp-q" type="search" autocomplete="off" placeholder="Shop, person or amount" aria-label="Search split bills"></div><div id="pp-s"></div></div></div></section></div>
 <div class="pane" id="pn-cfg" hidden>
 <section id="cfg" class="band" aria-label="Settings"><div class="in">
  <div id="cf-0"><input id="cf-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" enterkeyhint="search"><div id="cf-l" tabindex="-1"></div></div>
@@ -236,12 +242,12 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 /* история баланса */
 .mk{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink);pointer-events:none}
 /* календарь и поток */
-#calf{padding-top:30px}#calf .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px 56px;align-items:start}
-#cal{container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}#cal .wd{font-size:12px;color:var(--soft);text-align:center}
+#calf{padding-top:30px}#calf .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cal{container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}@media(max-width:400px){#cal{gap:3px}}#cal .wd{font-size:12px;color:var(--soft);text-align:center}
 .dy{display:grid;align-content:space-between;width:100%;min-height:44px;aspect-ratio:1/.82;padding:5px 6px;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--outf) var(--a),var(--up));text-align:left;line-height:1.2}
-#cal.inc .dy,#cal .dy.p{background:color-mix(in srgb,var(--inf) var(--a),var(--up))}.dy b{font-size:12px;color:var(--soft)}.dy span{font-size:12px;white-space:nowrap;overflow:hidden}.dy span i{font-style:normal}.dy .f{display:none}.dy small{font-size:9.5px;margin-left:1px;color:var(--soft)}@container (min-width:600px){.dy .s{display:none}.dy .f{display:inline}.dy span{font-size:12.5px}}@container (max-width:439px){.dy{padding:5px 3px 5px 4px}.dy small{display:none}}
+#cal.inc .dy,#cal .dy.p{background:color-mix(in srgb,var(--inf) var(--a),var(--up))}.dy b{font-size:12px;color:var(--soft)}.dy span{font-size:12px;white-space:nowrap;overflow:hidden}.dy span i{font-style:normal}.dy .f{display:none}.dy small{font-size:9.5px;margin-left:1px;color:var(--soft)}@container (min-width:600px){.dy .s{display:none}.dy .f{display:inline}.dy span{font-size:12.5px}}@container (max-width:439px){.dy{padding:5px 3px 5px 4px}.dy small{display:none}}@container (max-width:340px){.dy{padding:5px 0 5px 3px}.dy span{font-size:11.5px;letter-spacing:-.03em}}
 .dy.now{border-color:var(--mid)}.dy:disabled{opacity:.32;cursor:default}.dy:not(:disabled):hover{border-color:var(--b2)}#cal-n{margin-top:8px}
-#flow{margin-top:10px;min-height:60px}#flow svg{display:block;overflow:visible}#flow .bd{opacity:.3}#flow [data-k]{cursor:pointer}#flow g[data-k]:hover .bd,#flow .bd[data-k]:hover{opacity:.6}
+#flow{margin-block:auto;min-height:60px}#flow svg{display:block;overflow:visible}#flow .bd{opacity:.3}#flow [data-k]{cursor:pointer}#flow g[data-k]:hover .bd,#flow .bd[data-k]:hover{opacity:.6}
 #flow text{font-size:12.5px;fill:var(--ink)}#flow text.a{font-size:12px;fill:var(--soft)}
 /* платежи */
 #upb h2,#sv .sh{display:flex;justify-content:space-between;align-items:center;gap:12px}#upb h2 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}
@@ -492,7 +498,7 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 .pc.ini{font-style:normal;font-weight:500;font-size:calc(var(--s)*.38);letter-spacing:.01em}
 #pp-e{display:grid;gap:16px;padding:20px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);max-width:680px}#pp-e div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center}#pp-e p{text-wrap:pretty}#pp-e[hidden]{display:none}
 .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kp[hidden]{display:none}.kp div{padding:14px 18px 15px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 11%,transparent),transparent 62%)}.kp .inc{--ac:var(--in)}.kp .exp{--ac:var(--out)}.kp dt{font-size:13px;color:var(--soft)}.kp dd{margin:2px 0 0;font-size:clamp(20px,3.4vw,34px);line-height:1.25;font-weight:300;white-space:nowrap;font-variant-numeric:proportional-nums}.kp .inc dd{color:var(--in)}.kp .exp dd{color:var(--out)}
-.sh.st{margin-top:14px}:is(#pp-s,#sp-l,#sp-o) .row b{white-space:normal;overflow-wrap:anywhere}:is(#pp-s,#sp-l,#sp-o) .row small{display:block;font-size:12px;color:var(--soft);margin:0}:is(#pp-s,#sp-l,#sp-o) .row strong{text-align:right}
+.sh.st{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}#pp-q{flex:0 1 300px}@media(max-width:560px){#pp-q{flex:1 1 100%}}#pp-s{margin-top:6px}:is(#pp-s,#sp-l,#sp-o) .row b{white-space:normal;overflow-wrap:anywhere}:is(#pp-s,#sp-l,#sp-o) .row small{display:block;font-size:12px;color:var(--soft);margin:0}:is(#pp-s,#sp-l,#sp-o) .row strong{text-align:right}
 @media(max-width:560px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gr .bc{padding:12px}.tpc b,.fo b{font-size:20px}.gr .tpc{grid-column:1/-1}#sp-m,#pm-m{grid-template-columns:minmax(0,1fr)}#pp-a .btn{flex:1 1 auto;justify-content:center;padding-inline:10px}}:is(#sp,#pm) .pills button{max-width:100%;text-align:left}
 #hm-p{margin-top:6px}#hm .seg,#pm .seg,#fg .seg,#sp-g{display:flex}#hm .seg button,#pm .seg button,#fg .seg button,#sp-g button{flex:1}dialog .lb{margin:14px 0 6px;font-size:13px;color:var(--soft)}#hm-t,#pm-t,#fg-t{margin-top:8px;text-wrap:pretty}
 #sp-s{margin-top:6px}#sp-s input{flex:none;width:120px;text-align:right}#sp-t{margin-top:12px;text-wrap:pretty}#sp .pills .pc.s{margin-left:-4px}#sp .pills svg{width:14px;height:14px}#sp .pills .pc svg{width:56%;height:56%}#sp-x{margin-top:10px}
@@ -529,12 +535,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=26"></script>
-<script src="core.js?v=26"></script>
-<script src="money.js?v=26"></script>
-<script src="brands.js?v=26"></script>
-<script src="qr.js?v=26"></script>
-<script src="lang.js?v=26"></script>
+<script src="platform.js?v=27"></script>
+<script src="core.js?v=27"></script>
+<script src="money.js?v=27"></script>
+<script src="brands.js?v=27"></script>
+<script src="qr.js?v=27"></script>
+<script src="lang.js?v=27"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -667,7 +673,7 @@ const RU = L10N.ru = {
   'Since {0}, by your records.': 'С {0}, по записям.', 'Needs a few full months of data.': 'Нужно несколько полных месяцев данных.', 'All': 'Всё', 'View': 'Вид', 'Typical month': 'Обычный месяц', 'A day on average': 'В среднем за день', 'Since January': 'С начала года',
   'Top payers': 'Топ плательщиков', '{0}: income {1}': '{0}: доходы {1}', '{0}: spending {1}': '{0}: траты {1}', 'Income is close to a typical month.': 'Доходы примерно как в обычный месяц.',
   'Income is {0}% above a typical month ({1}).': 'Доходы на {0}% выше обычного месяца ({1}).', 'Income is {0}% below a typical month ({1}).': 'Доходы на {0}% ниже обычного месяца ({1}).', 'The data did not load': 'Данные не загрузились', 'Reload the page.': 'Перезагрузи страницу.', 'Choose month': 'Выбрать месяц', 'Previous year': 'Предыдущий год', 'Next year': 'Следующий год', 'Ask AI': 'Спросить ИИ', 'Or ask your own question': 'Или задай свой вопрос', 'Copy for an AI chat': 'Скопировать для чата с ИИ', 'Copied. Paste it into a chat with an AI.': 'Скопировано. Вставь в чат с ИИ.', 'Month review': 'Разбор месяца', 'What changed in {0} and why': '{0}: что изменилось и почему', 'Where to save': 'Где сэкономить', 'Categories and habits worth trimming': 'Категории и привычки, которые стоит урезать', 'Subscriptions': 'Подписки', 'What repeats every month': 'Что списывается каждый месяц', 'Until month end': 'До конца месяца', 'Will the money last': 'Хватит ли денег', 'Compare months': 'Сравнить месяцы', '{0} versus the month before': '{0} против предыдущего', 'Savings, cushion, fixed costs': 'Накопления, подушка, постоянные траты', 'Year': 'Год', '12 months': '12 месяцев', 'Bank statement': 'Выписка из банка', 'Edit': 'Изменить',
-  'Search settings': 'Поиск по настройкам', 'General': 'Общие', 'Profile': 'Профиль', 'As on your device': 'Как на устройстве', 'Names and logos': 'Имена и логотипы', 'How shops and people are shown': 'Как показаны магазины и люди', 'Names, icons and colours': 'Названия, иконки и цвета', 'Import and export': 'Импорт и экспорт', 'A CSV file from your bank': 'Файл CSV из банка', 'Export transactions': 'Выгрузка операций', 'CSV for Excel or Google Sheets': 'CSV для Excel или Google Таблиц', 'Everything in one JSON file': 'Всё одним файлом JSON', 'Not connected yet': 'Пока не подключено', 'New bill': 'Новый платёж', 'Edit bill': 'Изменить платёж', 'Saved. {0} counts from next month: this one is already paid.': 'Сохранено. {0} считается со следующего месяца: этот уже оплачен.', 'Export': 'Экспорт', 'or drop them here: CSV from George (Česká spořitelna), ČSOB, UniCredit or Revolut, any period, duplicates are skipped.': 'или перетащи сюда: CSV из George (Česká spořitelna), ČSOB, UniCredit или Revolut, за любой период, повторы пропускаются.', 'A receipt photo works too.': 'Фото чека тоже подойдёт.', 'No transactions yet.': 'Операций пока нет.', 'Can I afford it? Price, Kč': 'Могу ли я это купить? Цена, Kč', 'Keep untouched': 'Не трогать', 'How it is counted': 'Как это посчитано', '{0} short of a reserve for {1}': 'до запаса на {1} не хватает {0}', 'on top of a reserve for {0}': 'сверх запаса на {0}', 'You have now': 'Есть сейчас', 'Reserve for {0}': 'Запас на {0}', 'Usual month: {0} of spending and {1} of bills': 'Обычный месяц: {0} на траты и {1} на обязательные платежи', 'Usual month: {0}': 'Обычный месяц: {0}', 'New income is not counted. The usual month is worked out from {0}.': 'Новые доходы не учитываются. Обычный месяц посчитан за {0}.', 'Reserve': 'Запас', 'Purchase': 'Покупка', 'Not enough: {0} short.': 'Не хватит: нужно ещё {0}.', 'Yes, {0} stays on top of the reserve.': 'Да, сверх запаса останется {0}.', 'Only by taking {0} from the reserve.': 'Только если взять {0} из запаса.', 'Without income the rest lasts {0} at your usual pace.': 'Без доходов остального хватит на {0} обычной жизни.', 'Archived payments are left out of the upcoming ones.': 'Платежи из архива не попадают в ближайшие.', 'List': 'Список', 'Pie': 'Диаграмма'
+  'Search settings': 'Поиск по настройкам', 'General': 'Общие', 'Profile': 'Профиль', 'As on your device': 'Как на устройстве', 'Names and logos': 'Имена и логотипы', 'How shops and people are shown': 'Как показаны магазины и люди', 'Names, icons and colours': 'Названия, иконки и цвета', 'Import and export': 'Импорт и экспорт', 'A CSV file from your bank': 'Файл CSV из банка', 'Export transactions': 'Выгрузка операций', 'CSV for Excel or Google Sheets': 'CSV для Excel или Google Таблиц', 'Everything in one JSON file': 'Всё одним файлом JSON', 'Not connected yet': 'Пока не подключено', 'New bill': 'Новый платёж', 'Edit bill': 'Изменить платёж', 'Saved. {0} counts from next month: this one is already paid.': 'Сохранено. {0} считается со следующего месяца: этот уже оплачен.', 'Export': 'Экспорт', 'or drop them here: CSV from George (Česká spořitelna), ČSOB, UniCredit or Revolut, any period, duplicates are skipped.': 'или перетащи сюда: CSV из George (Česká spořitelna), ČSOB, UniCredit или Revolut, за любой период, повторы пропускаются.', 'A receipt photo works too.': 'Фото чека тоже подойдёт.', 'No transactions yet.': 'Операций пока нет.', 'Can I afford it? Price, Kč': 'Могу ли я это купить? Цена, Kč', 'Keep untouched': 'Не трогать', 'How it is counted': 'Как это посчитано', '{0} short of a reserve for {1}': 'до запаса на {1} не хватает {0}', 'on top of a reserve for {0}': 'сверх запаса на {0}', 'You have now': 'Есть сейчас', 'Reserve for {0}': 'Запас на {0}', 'Usual month: {0} of spending and {1} of bills': 'Обычный месяц: {0} на траты и {1} на обязательные платежи', 'Usual month: {0}': 'Обычный месяц: {0}', 'New income is not counted. The usual month is worked out from {0}.': 'Новые доходы не учитываются. Обычный месяц посчитан за {0}.', 'Reserve': 'Запас', 'Purchase': 'Покупка', 'Not enough: {0} short.': 'Не хватит: нужно ещё {0}.', 'Yes, {0} stays on top of the reserve.': 'Да, сверх запаса останется {0}.', 'Only by taking {0} from the reserve.': 'Только если взять {0} из запаса.', 'Without income the rest lasts {0} at your usual pace.': 'Без доходов остального хватит на {0} обычной жизни.', 'Archived payments are left out of the upcoming ones.': 'Платежи из архива не попадают в ближайшие.', 'List': 'Список', 'Pie': 'Диаграмма', 'Show less': 'Свернуть', 'Shop, person or amount': 'Магазин, человек или сумма', 'Search split bills': 'Поиск по общим счетам'
 };
 const tr = (s, ...a) => { const D = L10N[LANG], x = D && D[s] != null ? D[s] : s.replace(/#.*$/, ''); return a.length ? x.replace(/\{(\d)\}/g, (_, i) => a[i]) : x; };
 const PL = { op: { en: ['transaction', 'transactions'], cs: ['transakce', 'transakce', 'transakcí'], uk: ['операція', 'операції', 'операцій'], ru: ['операция', 'операции', 'операций'] },
@@ -694,8 +700,8 @@ function relang() {
   $('p-k').innerHTML = op('exp', tr('Expense#k')) + op('inc', tr('Income#k')) + op('out', tr('Lent / paid back')) + op('got', tr('Borrowed / got back'));
 }
 
-// PV — что показано кругом, а не списком: траты, доходы
-const PV = {}; for (const k of ['exp', 'inc']) try { PV[k] = localStorage.getItem('pie-' + k) === '1'; } catch {}
+// PV — что показано кругом, а не списком: траты, доходы; PA — чей список раскрыт целиком
+const PV = {}, PA = {}; for (const k of ['exp', 'inc']) try { PV[k] = localStorage.getItem('pie-' + k) === '1'; } catch {}
 let midNow = null, CUR = null, ROW = [], FULL = [], LIVE = [], TOTAL = 0, hist = [], goals = [], SAMPLE = null, counts = [], plan = {}, planNow = {}, bals = [], regs = [], arch = [], db = null, downloads = null, all = [], byM = {}, cardTo = {}, ready = 0, R = { rules: [], inc: [], people: [] }, shops = new Map(), names = null, EXP = {}, INC = {};
 const raw = { bank: {}, manual: {}, edits: {}, settings: {}, counts: {} };
 let V0 = 'all'; try { V0 = ['exp', 'inc'].includes(localStorage.getItem('view')) ? localStorage.getItem('view') : 'all'; } catch {}
@@ -814,29 +820,31 @@ function draw() {
   midNow = () => {
     const mt = `${mon(+m.slice(5) - 1)} ${m.slice(0, 4)}`;
     for (const g of document.querySelectorAll('[data-pv]')) { g.hidden = !(g.dataset.pv === 'exp' ? cs : sr).length; for (const b of g.children) b.setAttribute('aria-pressed', (b.dataset.w === 'p') === !!PV[g.dataset.pv]); }
-    $('cats').innerHTML = !cs.length ? `<p class="note">${tr('No spending yet.')}</p>` : PV.exp ? pie(cs.map(x => ({ k: 'c:' + x.c, v: x.v, ...pieC(EXP[x.c]) })), T.exp, mt) : cs.map(x => line(EXP[x.c], 'c:' + x.c, x.v, top, open ? 0 : x.u, T.exp)).join('');
+    const box = (id, k, A, tot, no) => { const n = A.length > 8 && !PA[k] ? 7 : A.length, R = A.slice(n), el = $(id), mo = (t, s, d) => `<button type="button" class="row mo" data-more aria-expanded="${!s}"><i class="pc m" style="--pc:var(--mute)">${svgP(DOTS)}</i><b>${t}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></b>${s}</button>`, rs = R.reduce((a, x) => a + x.v, 0);
+      el.style.setProperty('--n', Math.max(8, PA[k] && A.length > 8 ? A.length + 1 : 0)); el.style.setProperty('--k', Math.min(8, A.length));
+      el.innerHTML = !A.length ? `<p class="note">${tr(no)}</p>` : PV[k] ? pie(A.map(x => ({ k: x.k, v: x.v, ...pieC(x.o) })), tot, mt) : A.slice(0, n).map(x => line(x.o, x.k, x.v, k === 'exp' ? top : st1, open ? 0 : x.u || 0, tot)).join('') + (R.length ? mo(tr('{0} more', R.length), `<strong>${kc(rs)}<small>${Math.round(rs / tot * 100)}%</small></strong>`, 'M3 4.5l3 3 3-3') : n > 8 ? mo(tr('Show less'), '', 'M3 7.5l3-3 3 3') : ''); };
+    box('cats', 'exp', cs.map(x => ({ k: 'c:' + x.c, v: x.v, u: x.u, o: EXP[x.c] })), T.exp, 'No spending yet.'); box('src', 'inc', sr.map(([k, v]) => ({ k: 'i:' + k, v, o: INC[k] })), T.inc, 'No income yet.');
     $('tick').hidden = open || PV.exp || !cs.some(x => x.u);
-    $('src').innerHTML = !sr.length ? `<p class="note">${tr('No income yet.')}</p>` : PV.inc ? pie(sr.map(([k, v]) => ({ k: 'i:' + k, v, ...pieC(INC[k]) })), T.inc, mt) : sr.map(([k, v]) => line(INC[k], 'i:' + k, v, st1, 0, T.inc)).join('');
   };
   midNow();
   const sh = Object.entries(T.shops).sort((a, b) => b[1].v - a[1].v).slice(0, 6);
-  $('mid').classList.toggle('v-exp', vw === 'exp'); $('mid').classList.toggle('v-inc', vw === 'inc'); $('top-h').textContent = tr(vw === 'inc' ? 'Top payers' : 'Top merchants');
+  $('mid').classList.toggle('v-exp', vw === 'exp'); $('mid').classList.toggle('v-inc', vw === 'inc');
   const pay = {}; for (const o of L) if (o.k === 'inc') { const p = pay[o.n] ||= { v: 0, q: 0, c: o.c }; p.v += o.a; p.q++; }
-  if (vw === 'inc') $('shops').innerHTML = Object.entries(pay).sort((a, b) => b[1].v - a[1].v).slice(0, 6).map(([n, s]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, { k: 'inc', c: s.c })}<b>${esc(n)}</b><strong>${kc(s.v)}<small>${s.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
-  else $('shops').innerHTML = sh.map(([n, s]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, { k: 'exp', c: s.c })}<b>${esc(n)}</b><strong>${kc(s.v)}<small>${s.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
+  const tops = (A, k) => A.map(([n, s]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, { k, c: s.c })}<b>${esc(n)}</b><strong>${kc(s.v)}<small>${s.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
+  $('shops').innerHTML = tops(sh, 'exp'); $('pays').innerHTML = tops(Object.entries(pay).sort((a, b) => b[1].v - a[1].v).slice(0, 6), 'inc');
   $('debt').textContent = T.dIn || T.dOut ? tr('Debts and settling up with friends: {0} in, {1} out. Not counted above.', kc(T.dIn), kc(T.dOut)) : '';
   $('mid').hidden = !L.length; $('ch').hidden = !all.length; $('ops').hidden = !all.length; $('calf').hidden = !all.length;
   drawCal(m, L, vw); infos(); list(); applyTab(); if (st.tab === 'cfg') drawCfg(); drawUp(); drawTrips(); drawPpl(); drawYr(); drawSave(); paint(); if ($('cc').open && ccK) card(ccK, ccM); if ($('ed').open && cur) $('e-p').innerHTML = pic(cur.n, cur, 'h'); if ($('rg').open && rg) $('g-p').innerHTML = pic(rg.n, { k: 'exp', c: rg.c }, 'h');
   baseNote(); fxFill();
 }
 // круг: доли категорий. Мелкие собраны в один кусок, по отдельности они есть в списке
-const pieC = c => ({ n: c.n, c: c.c, p: Brands.ICONS[c.i] || Brands.ICONS.tag });
+const DOTS = '<path stroke-width="3" d="M5 12h.01M12 12h.01M19 12h.01"/>', pieC = c => ({ n: c.n, c: c.c, p: Brands.ICONS[c.i] || Brands.ICONS.tag });
 function pie(L, tot, cap) {
   L = L.filter(x => x.v > 0); const sum = L.reduce((a, x) => a + x.v, 0) || 1, F = L.filter((x, i) => i > 8 || x.v < sum * .02);
-  if (F.length > 1) L = [...L.filter(x => !F.includes(x)), { v: F.reduce((a, x) => a + x.v, 0), n: tr('Smaller ones'), c: 'var(--rest)', p: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>' }];
-  const gap = L.length > 1 ? .5 : 0; let s = 0, arcs = '', ics = '';
+  if (F.length > 1) L = [...L.filter(x => !F.includes(x)), { v: F.reduce((a, x) => a + x.v, 0), n: tr('Smaller ones'), c: 'var(--rest)', p: DOTS }];
+  const one = L.length < 2; let s = 0, arcs = '', ics = '';
   L.forEach((x, i) => { const w = x.v / sum * 100, a = (s + w / 2) / 50 * Math.PI, X = 50 + 39.5 * Math.sin(a), Y = 50 - 39.5 * Math.cos(a), T = [x.n, kc(x.v), Math.round(x.v / tot * 100) + '%'];
-    arcs += `<circle cx="50" cy="50" r="39.5" pathLength="100" ${gap ? `stroke-dasharray="${Math.max(w - gap, .4).toFixed(3)} 100" stroke-dashoffset="${(-s - gap / 2).toFixed(3)}" ` : ''}style="--c:${x.c}" tabindex="0" role="button" aria-label="${esc(T.join(', '))}" data-h="${i}" data-t="${esc(JSON.stringify(T))}" ${x.k ? `data-c="${esc(x.k)}"` : 'data-more'}/>`;
+    arcs += `<circle cx="50" cy="50" r="39.5" pathLength="100" ${one ? '' : `stroke-dasharray="${(w + .1).toFixed(3)} 100" stroke-dashoffset="${(-s).toFixed(3)}" `}style="--c:${x.c}" tabindex="0" role="button" aria-label="${esc(T.join(', '))}" data-h="${i}" data-t="${esc(JSON.stringify(T))}" ${x.k ? `data-c="${esc(x.k)}"` : 'data-more'}/>`;
     if (w >= 3) ics += `<g class="ic0" data-h="${i}" transform="translate(${(X - 3.6).toFixed(2)} ${(Y - 3.6).toFixed(2)}) scale(.3)">${x.p}</g>`; s += w; });
   const C = [cap, kc(tot), ''];
   return `<div class="pie"><svg viewBox="0 0 100 100" role="group" aria-label="${esc(cap + ', ' + kc(tot))}"><g transform="rotate(-90 50 50)">${arcs}</g>${ics}</svg><div class="pie-c" data-t="${esc(JSON.stringify(C))}" aria-hidden="true"><span>${esc(cap)}</span><b>${kc(tot)}</b><span></span>${CHEV}</div></div>`;
@@ -851,7 +859,8 @@ function pieSet(P, x, tap) {
 let pieTouch = false;
 function pieHot(e) {
   if (e.pointerType === 'touch') return; const P = e.currentTarget.querySelector('.pie'); if (!P || P.classList.contains('tap')) return;
-  pieSet(P, ['pointerleave', 'focusout'].includes(e.type) || e.type === 'focusin' && !e.target.matches(':focus-visible') ? null : e.target.closest('circle[data-h]'));
+  const x = e.target.closest('circle[data-h]'); if (e.type === 'pointerover' && !x && P.contains(e.target)) return; // над серединой и углами остаётся последний кусок, иначе мигает
+  pieSet(P, ['pointerleave', 'focusout'].includes(e.type) || e.type === 'focusin' && !e.target.matches(':focus-visible') ? null : x);
 }
 const acct = (o, brief) => o.x === 'cash' ? tr('Cash') : o.x === 'split' ? tr('{0} paid', folk(splits.find(s => s.id === o.sp)?.by)?.n || '—') : o.x + (o.cu === 'CZK' || brief ? '' : ', ' + ysig(o.cu)); // brief — валюта и так видна рядом, в сумме
 // курс операции: сколько основной валюты за единицу; у крон при другой основной валюте — наоборот, так привычнее
@@ -1552,7 +1561,8 @@ $('bars').onclick = e => { const b = e.target.closest('button'); if (b) { st.m =
 const byCat = e => {
   const P = e.target.closest('.pie'), k = e.currentTarget.id === 'src' ? 'inc' : 'exp'; let b = e.target.closest('[data-c],[data-more]');
   if (P) { const on = P.querySelector('circle.on'); if (!b && P.classList.contains('tap') && e.target.closest('.pie-c')) b = on; else if (b && pieTouch && !(on === b && P.classList.contains('tap'))) return pieSet(P, b, true); pieSet(P, null); }
-  if (b) 'more' in b.dataset ? setPie(k, false) : card(b.dataset.c);
+  if (!b) return; if (!('more' in b.dataset)) return card(b.dataset.c);
+  PA[k] = P ? true : !PA[k]; if (P) return setPie(k, false); const I = e.currentTarget; midNow(); I.querySelector('.mo')?.focus({ preventScroll: true });
 };
 // список или круг: выбор помнит это устройство
 function setPie(k, on) { PV[k] = on; try { localStorage.setItem('pie-' + k, on ? '1' : '0'); } catch {} midNow?.(); infos(); }
@@ -1562,7 +1572,7 @@ for (const id of ['cats', 'src']) { for (const t of ['pointerover', 'pointerleav
 document.addEventListener('pointerdown', e => { pieTouch = e.pointerType === 'touch'; for (const P of document.querySelectorAll('.pie.tap')) if (!P.contains(e.target)) pieSet(P, null); }, true);
 $('view').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === st.v) return; st.v = b.dataset.v; st.t = st.v === 'all' ? '' : st.v; st.f = st.mf = ''; try { localStorage.setItem('view', st.v); } catch {} keep(); draw(); b.focus(); };
 $('cats').onclick = byCat; $('src').onclick = byCat;
-$('shops').onclick = e => { const b = e.target.closest('button'); if (b) card((st.v === 'inc' ? 'p:' : 'm:') + b.dataset.s); };
+for (const [id, t] of [['shops', 'm:'], ['pays', 'p:']]) $(id).onclick = e => { const b = e.target.closest('button'); if (b) card(t + b.dataset.s); };
 $('search').oninput = e => { st.s = e.target.value; keep(); list(); }; $('flt').onchange = e => { st.f = e.target.value; keep(); draw(); };
 const table = () => all.map(o => ({ Date: o.d, Amount: o.a, Currency: o.cu, 'Original amount': Money.amt(o), Rate: o.cu === BASE || !o.a ? 1 : BASE === 'CZK' ? o.r : +(o.a / Money.amt(o)).toPrecision(8), Counterparty: o.n, 'Bank text': o.raw, Type: KINDS[o.k], Category: o.c ? cat(o).n : '', Account: acct(o), Note: o.s, 'Main currency': BASE }));
 addEventListener('claude:export', e => e.detail.setRows('#list', table()));
@@ -2297,8 +2307,15 @@ function drawPpl() {
   $('pp-k').innerHTML = [[tr('You are owed'), up, 'inc'], [tr('You owe'), dn, 'exp']].map(([a, v, c]) => `<div class="${v ? c : ''}"><dt>${a}</dt><dd>${kc(v)}</dd></div>`).join('');
   $('pp-l').innerHTML = B.map(({ p, v }) => `<button type="button" class="bc fo" data-h="${esc(p.id)}" style="--ac:${faceL(p).c}"><span class="hd">${face(p)}<span class="gn">${esc(p.n)}</span></span><b class="${v > 0 ? 'inc' : v < 0 ? 'exp' : ''}">${v ? kc(Math.abs(v)) : kc(0)}</b><span class="note">${owes(v)}</span></button>`).join('') + `<button type="button" class="bc add" data-hn>${PLUS}${tr('Add a person')}</button>`;
   $('pp-sb').hidden = !splits.length;
-  $('pp-s').innerHTML = [...splits].sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 12).map(s => spRow(s)).join('');
+  drawSp();
 }
+// общие счета: последние 12, а поиск идёт по всем — магазин, люди, категория, дата, сумма
+function drawSp() {
+  const q = gNorm($('pp-q').value).split(' ').filter(Boolean), hay = s => { const v = spSum(s), p = spPart(s, 'me'); return gNorm([s.n, spWho(s), s.by !== 'me' && folk(s.by)?.n, EXP[s.c]?.n, hy(s.d), s.d, kc(v), kc(p), Math.round(v), Math.round(p), v.toFixed(2), Number(s.a || 0).toFixed(2)].filter(Boolean).join(' ')); };
+  const L = [...splits].sort((a, b) => a.d < b.d ? 1 : -1).filter(s => { if (!q.length) return true; const t = hay(s); return q.every(w => t.includes(w)); });
+  $('pp-s').innerHTML = L.slice(0, q.length ? 100 : 12).map(s => spRow(s)).join('') || `<p class="note">${tr('Nothing found.')}</p>`;
+}
+$('pp-q').oninput = drawSp;
 const spWho = s => Object.keys(s.sh).filter(k => k !== 'me' && s.sh[k]).map(k => folk(k)?.n).filter(Boolean).join(', ');
 const spRow = (s, v) => { const o = spOp(s); return trow(o ? pic(o.n, o) : tile({ i: EXP[s.c]?.i || 'receipt', c: EXP[s.c]?.c || '#8e959b' }), s.n, [hy(s.d), s.by === 'me' ? spWho(s) : tr('{0} paid', folk(s.by)?.n || '—')].join(' · '), v === undefined ? kc(spSum(s)) + `<small>${tr('your share {0}', kc(spPart(s, 'me')))}</small>` : sign(v), `data-sp="${esc(s.id)}"`, v === undefined ? '' : v > 0 ? 'inc' : 'exp'); };
 MT.man = p => {
