@@ -109,8 +109,8 @@ i.pc.l{background:color-mix(in srgb,var(--pc) 34%,var(--dlg))}[data-th=light] i.
 <section id="calf" class="band" hidden><div class="in"><div class="bx"><div class="hh"><h2 id="cal-h">Spending by day</h2><button type="button" class="info" data-src="cal-n" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button></div><div id="cal"></div><p class="note src" id="cal-n"></p></div><div class="bx" id="b-flow"><h2 id="flow-h">Where the money went</h2><div id="flow"></div></div></div></section>
 
 <style>
-/* блоки главной: рамка как у карточек сверху; в одном ряду одной высоты */
-.bx{padding:16px 20px 18px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 7%,transparent),transparent 62%)}.bx>h2{min-height:36px;display:flex;align-items:center}#calf .hh{min-height:36px}#b-exp,#b-top{--ac:var(--out)}#b-inc,#b-pay{--ac:var(--in)}#calf .bx{--ac:var(--sv)}#b-flow{display:flex;flex-direction:column}
+/* блоки главной: рамка как у карточек сверху */
+.bx{padding:16px 20px 18px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac,transparent) 7%,transparent),transparent 62%)}.bx>h2{min-height:36px;display:flex;align-items:center}#calf .hh{min-height:36px}#b-exp,#b-top{--ac:var(--out)}#b-inc,#b-pay{--ac:var(--in)}#calf.v-exp .bx{--ac:var(--out)}#calf.v-inc .bx{--ac:var(--in)}#calf .bx,#mid .bx{display:flex;flex-direction:column}
 #mid{padding-block:12px 4px}#mid .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row{display:grid;border:0;background:none;padding:8px;margin-inline:-8px;width:calc(100% + 16px);text-align:left;border-radius:6px;grid-template-columns:30px minmax(0,1fr) auto;gap:5px 12px;align-items:center;min-height:46px}.row>.pc.m{grid-row:1/3}
 button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{background:var(--up)}
@@ -118,9 +118,10 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 .row.lg{grid-template-columns:36px minmax(0,1fr) auto;min-height:52px}.row em{grid-column:2/-1;position:relative;height:2px;background:var(--line);display:block}
 .row em i{position:absolute;inset:0 auto 0 0}.row em u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--tk)}
 #cats,#shops,#pays,#src{margin-top:6px}#mid .hh{justify-content:flex-start;min-height:36px}#mid .hh .seg{margin-left:auto}#mid.v-exp :is(#b-inc,#b-pay),#mid.v-inc :is(#b-exp,#b-top){display:none}#tick,#debt{margin-top:8px}
-/* список и круг занимают одинаковое место, иначе при переключении прыгает вся страница: --n строк на широком экране, --k на телефоне */
-#cats,#src{min-height:calc(var(--n,8)*46px)}:is(#cats,#src):has(.pie){display:grid;align-items:center}.row.mo>.pc{grid-row:1}.row.mo b{color:var(--soft)}.row.mo b svg{margin-left:7px;vertical-align:-1px}
-@media(max-width:760px){#mid .in{grid-template-columns:minmax(0,1fr)}#cats,#src{min-height:calc(var(--k,0)*46px)}}@media(max-width:560px){.bx{padding:12px 14px 14px}}
+/* две колонки: высоту подбирает midNow числом строк, остаток (меньше строки) расходится между строками; .rag — подогнать нечем, блок остаётся по содержимому */
+.cl{display:flex;flex-direction:column;gap:12px;min-width:0}.cl.rag{align-self:start}#b-exp,#b-top,#mid.v-inc .bx{flex:1 0 auto}#mid.v-inc #c1{order:2}:is(#cats,#src,#shops,#pays){flex:1 0 auto;display:grid;grid-auto-rows:minmax(min-content,1fr)}
+:is(#cats,#src):has(.pie){align-items:center;min-height:368px}.row.mo>.pc{grid-row:1}.row.mo b{color:var(--soft)}.row.mo b svg{margin-left:7px;vertical-align:-1px}
+@media(max-width:760px){#mid .in{grid-template-columns:minmax(0,1fr)}.cl{display:contents}#b-inc{order:2}#b-top{order:3}#b-pay{order:4}:is(#cats,#src):has(.pie){min-height:calc(var(--k,0)*46px)}}@media(max-width:560px){.bx{padding:12px 14px 14px}}
 /* круг: доли категорий; название, сумма и доля куска — в середине */
 .pie{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:auto}.pie svg{display:block;width:100%;height:100%}.pie circle[data-h]{fill:none;stroke:var(--c);stroke-width:18.5;cursor:pointer;outline:0;transition:opacity .12s,stroke-width .12s;-webkit-tap-highlight-color:transparent}.pie circle[data-h].on{stroke-width:20.5}
 .pie .ic0{fill:none;stroke:#17181a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:opacity .12s}.pie.hot :is(circle[data-h],.ic0):not(.on){opacity:.28}
@@ -128,11 +129,12 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 .pie-c svg{display:none;width:14px;height:14px;margin-top:4px}.pie.tap .pie-c{pointer-events:auto;cursor:pointer}.pie.tap .pie-c svg{display:block}
 </style>
 <section id="mid" class="band" hidden><div class="in">
- <div class="bx" id="b-exp"><div class="hh"><h2>Spending</h2><button type="button" class="info" data-src="tick" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="exp" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="cats"></div><p id="tick" class="note src">The small tick marks a typical month.</p></div>
- <div class="bx" id="b-inc"><div class="hh"><h2>Income</h2><button type="button" class="info" data-src="debt" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="inc" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="src"></div><p id="debt" class="note src"></p></div>
- <div class="bx" id="b-top"><h2>Top merchants</h2><div id="shops"></div></div>
- <div class="bx" id="b-pay"><h2>Top payers</h2><div id="pays"></div></div>
+ <div class="cl" id="c1"><div class="bx" id="b-exp"><div class="hh"><h2>Spending</h2><button type="button" class="info" data-src="tick" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="exp" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="cats"></div><p id="tick" class="note src">The small tick marks a typical month.</p></div>
+ <div class="bx" id="b-pay"><h2>Top payers</h2><div id="pays"></div></div></div>
+ <div class="cl" id="c2"><div class="bx" id="b-inc"><div class="hh"><h2>Income</h2><button type="button" class="info" data-src="debt" aria-label="More information"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></svg></button><div class="seg" data-pv="inc" role="group" aria-label="View"><button type="button" data-w="l">List</button><button type="button" data-w="p">Pie</button></div></div><div id="src"></div><p id="debt" class="note src"></p></div>
+ <div class="bx" id="b-top"><h2>Top merchants</h2><div id="shops"></div></div></div>
 </div></section>
+<div id="hold" aria-hidden="true"></div>
 
 <style>
 #reg{padding-block:34px 0}#reg h2{display:flex;justify-content:space-between;gap:12px}#reg h2 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}#regs{margin-top:6px}.rb .btn,#g-no{display:inline-flex;align-items:center;gap:8px}.rb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}#ar-n{color:var(--soft)}#ar-n:empty{display:none}#ar .bl{grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;min-height:54px}#ar .bl .note{display:block}#ar .bl:last-child{border:0}#regs .op .c{white-space:normal;color:var(--soft)}#regs .op .hot{color:var(--out)}#regs .ch{display:block}@media(max-width:700px){#regs .op .s{max-width:42vw;align-self:start}}
@@ -173,6 +175,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 <div class="pane" id="pn-trip" hidden><section class="band" aria-label="Trips"><div class="in"><p class="note" id="tp-e">Give a trip its dates, and everything spent on those days adds up by itself, in any currency. Tickets and rooms paid in advance can be added too.</p><div id="tp-h"></div>
  <div id="tp-m" hidden>
   <div class="mpg"><div id="tp-vw"><div id="tp-v" role="img"><svg id="tp-sv" preserveAspectRatio="none" aria-hidden="true"><g id="tp-g"></g></svg><div id="tp-n" aria-hidden="true"></div><div id="tp-b"></div><div id="tp-t" hidden></div></div><div id="tp-c"><button type="button" id="tp-w"></button><span><button type="button" id="tp-i" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><button type="button" id="tp-o" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button></span></div></div><div><div id="tp-r"></div><p class="note">The brighter the country, the more was spent there.</p><div id="tp-x"></div></div></div></div>
+ <input id="tp-q" type="search" autocomplete="off" placeholder="Name, place or month" aria-label="Search trips" hidden>
  <div class="gr" id="tp-l"></div></div></section></div>
 <div class="pane" id="pn-ppl" hidden><section class="band" aria-label="People"><div class="in">
  <div id="pp-e"><div><i class="pc" style="--pc:#dcc07e" data-i="utensils"></i><p>Your card paid for a dinner for four. Split the bill: friends get a debt, and only your share stays in your spending.</p></div><div><i class="pc" style="--pc:#9ccfa4" data-i="hand-coins"></i><p>A friend sends the money back: the debt goes down by itself when the bank letter or statement comes.</p></div><div><i class="pc" style="--pc:#85b7d6" data-i="smartphone"></i><p>Or show them a QR code: they scan it in their bank app, and the amount is already there.</p></div></div>
@@ -243,11 +246,11 @@ dialog .ck,#p-bw{display:flex;align-items:center;gap:10px;min-height:36px;margin
 .mk{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink);pointer-events:none}
 /* календарь и поток */
 #calf{padding-top:30px}#calf .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#cal{container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}@media(max-width:400px){#cal{gap:3px}}#cal .wd{font-size:12px;color:var(--soft);text-align:center}
-.dy{display:grid;align-content:space-between;width:100%;min-height:44px;aspect-ratio:1/.82;padding:5px 6px;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--outf) var(--a),var(--up));text-align:left;line-height:1.2}
+#cal{flex:1 0 auto;grid-template-rows:auto;grid-auto-rows:1fr;container-type:inline-size;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}@media(max-width:400px){#cal{gap:3px}}#cal .wd{font-size:12px;color:var(--soft);text-align:center}
+.dy{display:grid;align-content:space-between;align-self:stretch;width:100%;min-height:44px;aspect-ratio:1/.82;padding:5px 6px;border:1px solid transparent;border-radius:7px;background:color-mix(in srgb,var(--outf) var(--a),var(--up));text-align:left;line-height:1.2}
 #cal.inc .dy,#cal .dy.p{background:color-mix(in srgb,var(--inf) var(--a),var(--up))}.dy b{font-size:12px;color:var(--soft)}.dy span{font-size:12px;white-space:nowrap;overflow:hidden}.dy span i{font-style:normal}.dy .f{display:none}.dy small{font-size:9.5px;margin-left:1px;color:var(--soft)}@container (min-width:600px){.dy .s{display:none}.dy .f{display:inline}.dy span{font-size:12.5px}}@container (max-width:439px){.dy{padding:5px 3px 5px 4px}.dy small{display:none}}@container (max-width:340px){.dy{padding:5px 0 5px 3px}.dy span{font-size:11.5px;letter-spacing:-.03em}}
 .dy.now{border-color:var(--mid)}.dy:disabled{opacity:.32;cursor:default}.dy:not(:disabled):hover{border-color:var(--b2)}#cal-n{margin-top:8px}
-#flow{margin-block:auto;min-height:60px}#flow svg{display:block;overflow:visible}#flow .bd{opacity:.3}#flow [data-k]{cursor:pointer}#flow g[data-k]:hover .bd,#flow .bd[data-k]:hover{opacity:.6}
+#flow{flex:1 0 auto;display:grid;align-content:center;min-height:60px}#flow svg{display:block;overflow:visible}#flow .bd{opacity:.3}#flow [data-k]{cursor:pointer}#flow g[data-k]:hover .bd,#flow .bd[data-k]:hover{opacity:.6}
 #flow text{font-size:12.5px;fill:var(--ink)}#flow text.a{font-size:12px;fill:var(--soft)}
 /* платежи */
 #upb h2,#sv .sh{display:flex;justify-content:space-between;align-items:center;gap:12px}#upb h2 span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}
@@ -479,7 +482,7 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 <style>
 /* поездки и люди */
 #nav #b-mo{display:none}.gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-:is(#pn-trip,#pn-ppl) .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}#tp-h{display:grid;gap:8px}#tp-h:empty{display:none}#tp-e{max-width:64ch;text-wrap:pretty}#pp-a{display:flex;flex-wrap:wrap;gap:8px}
+:is(#pn-trip,#pn-ppl) .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}#tp-h{display:grid;gap:8px}#tp-h:empty{display:none}#tp-q{max-width:340px}@media(max-width:560px){#tp-q{max-width:none}}#tp-e{max-width:64ch;text-wrap:pretty}#pp-a{display:flex;flex-wrap:wrap;gap:8px}
 .tpc b,.fo b{font-size:25px;line-height:1.25;font-weight:300;margin-top:10px;font-variant-numeric:proportional-nums}.bc .chip{align-self:flex-start;margin-top:10px;padding:2px 9px;border-radius:20px;font-size:12px;background:var(--hi);color:var(--ink)}.bc .chip.on{background:color-mix(in srgb,var(--ac) 30%,transparent)}
 #tp-m{--mp:#e6bd7a;--ld:#25282b;--se:#141618;--bd:#3b4044;padding:16px 18px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--mp) 7%,transparent),transparent 55%)}[data-th=light] #tp-m{--mp:#b0721c;--ld:#e3e0d9;--se:#f9f8f5;--bd:#cbc7be}#tp-m[hidden]{display:none}
 .mpg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:12px 22px}.mpg>div{min-width:0}#tp-vw{position:relative}#tp-v{position:relative;overflow:hidden;border-radius:10px;height:clamp(260px,36vw,430px);background:var(--se);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#tp-v.act{touch-action:none}#tp-v.drag,#tp-v.drag *{cursor:grabbing}#tp-sv{display:block;width:100%;height:100%}
@@ -535,12 +538,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=27"></script>
-<script src="core.js?v=27"></script>
-<script src="money.js?v=27"></script>
-<script src="brands.js?v=27"></script>
-<script src="qr.js?v=27"></script>
-<script src="lang.js?v=27"></script>
+<script src="platform.js?v=28"></script>
+<script src="core.js?v=28"></script>
+<script src="money.js?v=28"></script>
+<script src="brands.js?v=28"></script>
+<script src="qr.js?v=28"></script>
+<script src="lang.js?v=28"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -673,7 +676,7 @@ const RU = L10N.ru = {
   'Since {0}, by your records.': 'С {0}, по записям.', 'Needs a few full months of data.': 'Нужно несколько полных месяцев данных.', 'All': 'Всё', 'View': 'Вид', 'Typical month': 'Обычный месяц', 'A day on average': 'В среднем за день', 'Since January': 'С начала года',
   'Top payers': 'Топ плательщиков', '{0}: income {1}': '{0}: доходы {1}', '{0}: spending {1}': '{0}: траты {1}', 'Income is close to a typical month.': 'Доходы примерно как в обычный месяц.',
   'Income is {0}% above a typical month ({1}).': 'Доходы на {0}% выше обычного месяца ({1}).', 'Income is {0}% below a typical month ({1}).': 'Доходы на {0}% ниже обычного месяца ({1}).', 'The data did not load': 'Данные не загрузились', 'Reload the page.': 'Перезагрузи страницу.', 'Choose month': 'Выбрать месяц', 'Previous year': 'Предыдущий год', 'Next year': 'Следующий год', 'Ask AI': 'Спросить ИИ', 'Or ask your own question': 'Или задай свой вопрос', 'Copy for an AI chat': 'Скопировать для чата с ИИ', 'Copied. Paste it into a chat with an AI.': 'Скопировано. Вставь в чат с ИИ.', 'Month review': 'Разбор месяца', 'What changed in {0} and why': '{0}: что изменилось и почему', 'Where to save': 'Где сэкономить', 'Categories and habits worth trimming': 'Категории и привычки, которые стоит урезать', 'Subscriptions': 'Подписки', 'What repeats every month': 'Что списывается каждый месяц', 'Until month end': 'До конца месяца', 'Will the money last': 'Хватит ли денег', 'Compare months': 'Сравнить месяцы', '{0} versus the month before': '{0} против предыдущего', 'Savings, cushion, fixed costs': 'Накопления, подушка, постоянные траты', 'Year': 'Год', '12 months': '12 месяцев', 'Bank statement': 'Выписка из банка', 'Edit': 'Изменить',
-  'Search settings': 'Поиск по настройкам', 'General': 'Общие', 'Profile': 'Профиль', 'As on your device': 'Как на устройстве', 'Names and logos': 'Имена и логотипы', 'How shops and people are shown': 'Как показаны магазины и люди', 'Names, icons and colours': 'Названия, иконки и цвета', 'Import and export': 'Импорт и экспорт', 'A CSV file from your bank': 'Файл CSV из банка', 'Export transactions': 'Выгрузка операций', 'CSV for Excel or Google Sheets': 'CSV для Excel или Google Таблиц', 'Everything in one JSON file': 'Всё одним файлом JSON', 'Not connected yet': 'Пока не подключено', 'New bill': 'Новый платёж', 'Edit bill': 'Изменить платёж', 'Saved. {0} counts from next month: this one is already paid.': 'Сохранено. {0} считается со следующего месяца: этот уже оплачен.', 'Export': 'Экспорт', 'or drop them here: CSV from George (Česká spořitelna), ČSOB, UniCredit or Revolut, any period, duplicates are skipped.': 'или перетащи сюда: CSV из George (Česká spořitelna), ČSOB, UniCredit или Revolut, за любой период, повторы пропускаются.', 'A receipt photo works too.': 'Фото чека тоже подойдёт.', 'No transactions yet.': 'Операций пока нет.', 'Can I afford it? Price, Kč': 'Могу ли я это купить? Цена, Kč', 'Keep untouched': 'Не трогать', 'How it is counted': 'Как это посчитано', '{0} short of a reserve for {1}': 'до запаса на {1} не хватает {0}', 'on top of a reserve for {0}': 'сверх запаса на {0}', 'You have now': 'Есть сейчас', 'Reserve for {0}': 'Запас на {0}', 'Usual month: {0} of spending and {1} of bills': 'Обычный месяц: {0} на траты и {1} на обязательные платежи', 'Usual month: {0}': 'Обычный месяц: {0}', 'New income is not counted. The usual month is worked out from {0}.': 'Новые доходы не учитываются. Обычный месяц посчитан за {0}.', 'Reserve': 'Запас', 'Purchase': 'Покупка', 'Not enough: {0} short.': 'Не хватит: нужно ещё {0}.', 'Yes, {0} stays on top of the reserve.': 'Да, сверх запаса останется {0}.', 'Only by taking {0} from the reserve.': 'Только если взять {0} из запаса.', 'Without income the rest lasts {0} at your usual pace.': 'Без доходов остального хватит на {0} обычной жизни.', 'Archived payments are left out of the upcoming ones.': 'Платежи из архива не попадают в ближайшие.', 'List': 'Список', 'Pie': 'Диаграмма', 'Show less': 'Свернуть', 'Shop, person or amount': 'Магазин, человек или сумма', 'Search split bills': 'Поиск по общим счетам'
+  'Search settings': 'Поиск по настройкам', 'General': 'Общие', 'Profile': 'Профиль', 'As on your device': 'Как на устройстве', 'Names and logos': 'Имена и логотипы', 'How shops and people are shown': 'Как показаны магазины и люди', 'Names, icons and colours': 'Названия, иконки и цвета', 'Import and export': 'Импорт и экспорт', 'A CSV file from your bank': 'Файл CSV из банка', 'Export transactions': 'Выгрузка операций', 'CSV for Excel or Google Sheets': 'CSV для Excel или Google Таблиц', 'Everything in one JSON file': 'Всё одним файлом JSON', 'Not connected yet': 'Пока не подключено', 'New bill': 'Новый платёж', 'Edit bill': 'Изменить платёж', 'Saved. {0} counts from next month: this one is already paid.': 'Сохранено. {0} считается со следующего месяца: этот уже оплачен.', 'Export': 'Экспорт', 'or drop them here: CSV from George (Česká spořitelna), ČSOB, UniCredit or Revolut, any period, duplicates are skipped.': 'или перетащи сюда: CSV из George (Česká spořitelna), ČSOB, UniCredit или Revolut, за любой период, повторы пропускаются.', 'A receipt photo works too.': 'Фото чека тоже подойдёт.', 'No transactions yet.': 'Операций пока нет.', 'Can I afford it? Price, Kč': 'Могу ли я это купить? Цена, Kč', 'Keep untouched': 'Не трогать', 'How it is counted': 'Как это посчитано', '{0} short of a reserve for {1}': 'до запаса на {1} не хватает {0}', 'on top of a reserve for {0}': 'сверх запаса на {0}', 'You have now': 'Есть сейчас', 'Reserve for {0}': 'Запас на {0}', 'Usual month: {0} of spending and {1} of bills': 'Обычный месяц: {0} на траты и {1} на обязательные платежи', 'Usual month: {0}': 'Обычный месяц: {0}', 'New income is not counted. The usual month is worked out from {0}.': 'Новые доходы не учитываются. Обычный месяц посчитан за {0}.', 'Reserve': 'Запас', 'Purchase': 'Покупка', 'Not enough: {0} short.': 'Не хватит: нужно ещё {0}.', 'Yes, {0} stays on top of the reserve.': 'Да, сверх запаса останется {0}.', 'Only by taking {0} from the reserve.': 'Только если взять {0} из запаса.', 'Without income the rest lasts {0} at your usual pace.': 'Без доходов остального хватит на {0} обычной жизни.', 'Archived payments are left out of the upcoming ones.': 'Платежи из архива не попадают в ближайшие.', 'List': 'Список', 'Pie': 'Диаграмма', 'Show less': 'Свернуть', 'Shop, person or amount': 'Магазин, человек или сумма', 'Search split bills': 'Поиск по общим счетам', 'Name, place or month': 'Название, место или месяц', 'Search trips': 'Поиск по поездкам'
 };
 const tr = (s, ...a) => { const D = L10N[LANG], x = D && D[s] != null ? D[s] : s.replace(/#.*$/, ''); return a.length ? x.replace(/\{(\d)\}/g, (_, i) => a[i]) : x; };
 const PL = { op: { en: ['transaction', 'transactions'], cs: ['transakce', 'transakce', 'transakcí'], uk: ['операція', 'операції', 'операцій'], ru: ['операция', 'операции', 'операций'] },
@@ -795,7 +798,7 @@ function draw() {
   const vw = ['exp', 'inc'].includes(st.v) ? st.v : 'all', dn = open ? +today().slice(8) : +Money.inMonth(m, 31).slice(8);
   for (const b of $('view').children) b.setAttribute('aria-pressed', b.dataset.v === vw);
   const ytd = Object.keys(byM).filter(x => x.slice(0, 4) === m.slice(0, 4) && x <= m).reduce((s, x) => s + Core.month(byM[x]).inc, 0);
-  $('kpi').innerHTML = (vw === 'exp' ? [[tr('Spending'), kc(T.exp), 'exp'], [tr('Typical month'), usual ? kc(usual) : '—', ''], [tr('A day on average'), kc(T.exp / dn), '']]
+  $('kpi').innerHTML = (vw === 'exp' ? [[tr('Spending'), kc(T.exp), 'exp'], [tr('Typical month'), usual ? kc(usual) : '—', ''], [tr('A day on average'), kc(T.exp / dn), 'exp']]
     : vw === 'inc' ? [[tr('Income'), kc(T.inc), 'inc'], [tr('Typical month'), usualIn ? kc(usualIn) : '—', ''], [tr('Since January'), kc(ytd), 'inc']]
     : [[tr('Income'), kc(T.inc), 'inc'], [tr('Spending'), kc(T.exp), 'exp'], [tr(left < 0 ? 'Overspent' : 'Left over'), (left > 0 ? '+' : '') + kc(left), left < 0 ? 'exp' : 'inc']]).map(([a, b, c]) => `<div class="${c}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   // месяцы: зелёный столбик — доход, красный — трата
@@ -817,21 +820,19 @@ function draw() {
   const cs = Object.keys(EXP).map(c => ({ c, v: T.cats[c] || 0, u: others.length > 1 ? Core.median(others.map(x => x.cats[c] || 0)) : 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
   const top = Math.max(...cs.map(x => Math.max(x.v, open ? 0 : x.u)), 1), line = (c, k, v, t, u, all) => `<button type="button" class="row" data-c="${esc(k)}" aria-pressed="${st.f === k}">${tile({ i: c.i, c: c.c }, 'm')}<b>${esc(c.n)}</b><strong>${kc(v)}<small>${Math.round(v / all * 100)}%</small></strong><em><i style="width:${Math.max(v / t * 100, 0)}%;background:${c.c}"></i>${u ? `<u style="left:${u / t * 100}%" title="${tr('Typically {0}', kc(u))}"></u>` : ''}</em></button>`;
   const sr = Object.entries(T.src).sort((a, b) => b[1] - a[1]), st1 = Math.max(...sr.map(x => x[1]), 1);
+  const sh = Object.entries(T.shops).sort((a, b) => b[1].v - a[1].v).slice(0, 12), pay = {}; for (const o of L) if (o.k === 'inc') { const p = pay[o.n] ||= { v: 0, q: 0, c: o.c }; p.v += o.a; p.q++; }
+  const py = Object.entries(pay).sort((a, b) => b[1].v - a[1].v).slice(0, 12), tops = (A, k) => A.map(([n, s]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, { k, c: s.c })}<b>${esc(n)}</b><strong>${kc(s.v)}<small>${s.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
   midNow = () => {
-    const mt = `${mon(+m.slice(5) - 1)} ${m.slice(0, 4)}`;
+    const F = fit(vw, cs.length, sr.length, sh.length, py.length), mt = `${mon(+m.slice(5) - 1)} ${m.slice(0, 4)}`;
     for (const g of document.querySelectorAll('[data-pv]')) { g.hidden = !(g.dataset.pv === 'exp' ? cs : sr).length; for (const b of g.children) b.setAttribute('aria-pressed', (b.dataset.w === 'p') === !!PV[g.dataset.pv]); }
-    const box = (id, k, A, tot, no) => { const n = A.length > 8 && !PA[k] ? 7 : A.length, R = A.slice(n), el = $(id), mo = (t, s, d) => `<button type="button" class="row mo" data-more aria-expanded="${!s}"><i class="pc m" style="--pc:var(--mute)">${svgP(DOTS)}</i><b>${t}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></b>${s}</button>`, rs = R.reduce((a, x) => a + x.v, 0);
-      el.style.setProperty('--n', Math.max(8, PA[k] && A.length > 8 ? A.length + 1 : 0)); el.style.setProperty('--k', Math.min(8, A.length));
-      el.innerHTML = !A.length ? `<p class="note">${tr(no)}</p>` : PV[k] ? pie(A.map(x => ({ k: x.k, v: x.v, ...pieC(x.o) })), tot, mt) : A.slice(0, n).map(x => line(x.o, x.k, x.v, k === 'exp' ? top : st1, open ? 0 : x.u || 0, tot)).join('') + (R.length ? mo(tr('{0} more', R.length), `<strong>${kc(rs)}<small>${Math.round(rs / tot * 100)}%</small></strong>`, 'M3 4.5l3 3 3-3') : n > 8 ? mo(tr('Show less'), '', 'M3 7.5l3-3 3 3') : ''); };
+    const box = (id, k, A, tot, no) => { const n = F[k] < A.length ? F[k] - 1 : A.length, R = A.slice(n), el = $(id), mo = (t, s, d) => `<button type="button" class="row mo" data-more aria-expanded="${!s}"><i class="pc m" style="--pc:var(--mute)">${svgP(DOTS)}</i><b>${t}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></b>${s}</button>`, rs = R.reduce((a, x) => a + x.v, 0);
+      el.style.setProperty('--k', Math.min(8, A.length));
+      el.innerHTML = !A.length ? `<p class="note">${tr(no)}</p>` : PV[k] ? pie(A.map(x => ({ k: x.k, v: x.v, ...pieC(x.o) })), tot, mt) : A.slice(0, n).map(x => line(x.o, x.k, x.v, k === 'exp' ? top : st1, open ? 0 : x.u || 0, tot)).join('') + (R.length ? mo(tr('{0} more', R.length), `<strong>${kc(rs)}<small>${Math.round(rs / tot * 100)}%</small></strong>`, 'M3 4.5l3 3 3-3') : F[k] > A.length ? mo(tr('Show less'), '', 'M3 7.5l3-3 3 3') : ''); };
     box('cats', 'exp', cs.map(x => ({ k: 'c:' + x.c, v: x.v, u: x.u, o: EXP[x.c] })), T.exp, 'No spending yet.'); box('src', 'inc', sr.map(([k, v]) => ({ k: 'i:' + k, v, o: INC[k] })), T.inc, 'No income yet.');
-    $('tick').hidden = open || PV.exp || !cs.some(x => x.u);
+    $('tick').hidden = open || PV.exp || !cs.some(x => x.u); $('shops').innerHTML = tops(sh.slice(0, F.top), 'exp'); $('pays').innerHTML = tops(py.slice(0, F.pay), 'inc'); $('c1').classList.toggle('rag', F.r1); $('c2').classList.toggle('rag', F.r2);
   };
   midNow();
-  const sh = Object.entries(T.shops).sort((a, b) => b[1].v - a[1].v).slice(0, 6);
-  $('mid').classList.toggle('v-exp', vw === 'exp'); $('mid').classList.toggle('v-inc', vw === 'inc');
-  const pay = {}; for (const o of L) if (o.k === 'inc') { const p = pay[o.n] ||= { v: 0, q: 0, c: o.c }; p.v += o.a; p.q++; }
-  const tops = (A, k) => A.map(([n, s]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, { k, c: s.c })}<b>${esc(n)}</b><strong>${kc(s.v)}<small>${s.q}×</small></strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
-  $('shops').innerHTML = tops(sh, 'exp'); $('pays').innerHTML = tops(Object.entries(pay).sort((a, b) => b[1].v - a[1].v).slice(0, 6), 'inc');
+  for (const id of ['mid', 'calf']) { $(id).classList.toggle('v-exp', vw === 'exp'); $(id).classList.toggle('v-inc', vw === 'inc'); }
   $('debt').textContent = T.dIn || T.dOut ? tr('Debts and settling up with friends: {0} in, {1} out. Not counted above.', kc(T.dIn), kc(T.dOut)) : '';
   $('mid').hidden = !L.length; $('ch').hidden = !all.length; $('ops').hidden = !all.length; $('calf').hidden = !all.length;
   drawCal(m, L, vw); infos(); list(); applyTab(); if (st.tab === 'cfg') drawCfg(); drawUp(); drawTrips(); drawPpl(); drawYr(); drawSave(); paint(); if ($('cc').open && ccK) card(ccK, ccM); if ($('ed').open && cur) $('e-p').innerHTML = pic(cur.n, cur, 'h'); if ($('rg').open && rg) $('g-p').innerHTML = pic(rg.n, { k: 'exp', c: rg.c }, 'h');
@@ -839,6 +840,31 @@ function draw() {
 }
 // круг: доли категорий. Мелкие собраны в один кусок, по отдельности они есть в списке
 const DOTS = '<path stroke-width="3" d="M5 12h.01M12 12h.01M19 12h.01"/>', pieC = c => ({ n: c.n, c: c.c, p: Brands.ICONS[c.i] || Brands.ICONS.tag });
+// Высота колонок. Списки растягиваются числом строк: категории (8 и больше), продавцы и плательщики (от 3 до 12).
+// Метим в высоту, при которой список и круг меняются местами, а страница остаётся той же; если строк на это не хватает — берём меньшую, пустоту не рисуем
+const wideQ = matchMedia('(min-width:761px)'); wideQ.onchange = () => midNow?.();
+function fit(vw, nx, ni, nt, np) {
+  const ALL = vw === 'all', lo = Math.min, hi = Math.max, C = { exp: nx, inc: ni }, row = k => C[k] > 8 ? PA[k] ? [C[k] + 1, C[k] + 1] : [8, C[k]] : [C[k], C[k]];
+  if (!wideQ.matches) return { exp: row('exp')[0], inc: row('inc')[0], top: lo(nt, 6), pay: lo(np, 6), r1: false, r2: false };
+  const HD = 76, RC = 46, RT = 52, PIE = HD + 8 * RC, cat = (k, p = PV[k]) => p && C[k] ? [PIE, PIE] : row(k).map(r => HD + hi(r, 1) * RC), tp = r => HD + hi(r, 1) * RT, k1 = vw === 'inc' ? 'inc' : 'exp', n2 = vw === 'inc' ? np : nt;
+  // a — колонка с категориями (под ней плательщики), b — колонка с топом (над ним доходы)
+  const pa = ALL ? 12 + tp(lo(np, 6)) : 0, a = cat(k1).map(x => x + pa), ib = ALL ? 12 + cat('inc')[0] : 0, b = [tp(lo(n2, 3)) + ib, tp(n2) + ib];
+  const most = k => hi(cat(k, true)[0], cat(k, false)[0]), same = hi(most(k1) + pa, tp(lo(n2, 3)) + (ALL ? 12 + most('inc') : 0));
+  const H = hi(a[0], b[0], lo(same, hi(a[1], b[0]), hi(b[1], a[0]))), rows = (h, s, [x, y]) => hi(x, lo(y, Math.floor((h - HD) / s)));
+  const rc = rows(H - pa, RC, row(k1)), rt = rows(H - ib, RT, [lo(n2, 3), n2]), ha = PV[k1] && C[k1] ? a[0] : HD + hi(rc, 1) * RC + pa, hb = tp(rt) + ib, ra = H - ha > RC, rb = H - hb > RT;
+  return vw === 'inc' ? { exp: 0, inc: rc, top: 0, pay: rt, r1: rb, r2: ra } : { exp: rc, inc: row('inc')[0], top: rt, pay: lo(np, 6), r1: ra, r2: rb };
+}
+// Блоки меняют высоту плавно, а страница при этом не прокручивается сама: hold держит низ, пока не прокрутишь вверх
+let moving = 0; const lack = (y = scrollY) => Math.max(0, Math.ceil(y + innerHeight - document.documentElement.scrollHeight + $('hold').offsetHeight));
+function trim() { const e = $('hold'); if (moving || !e.offsetHeight) return; const n = lack(); if (n < e.offsetHeight) e.style.height = n + 'px'; }
+addEventListener('scroll', trim, { passive: true });
+function steady(fn) {
+  const B = [...$('mid').querySelectorAll('.bx')], H = B.map(b => b.offsetHeight), y = scrollY, was = lack(); for (const b of B) for (const a of b.getAnimations()) a.cancel();
+  fn(); $('hold').style.height = Math.max(was, lack(y)) + 'px'; if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return trim();
+  const A = B.map((b, i) => { const n = b.offsetHeight; return n && H[i] && Math.abs(n - H[i]) > 1 && b.animate([{ height: H[i] + 'px', overflow: 'hidden' }, { height: n + 'px', overflow: 'hidden' }], { duration: 240, easing: 'cubic-bezier(.3,.7,.2,1)' }); }).filter(Boolean);
+  moving++; setTimeout(() => { for (const a of A) a.cancel(); moving--; trim(); }, 260);
+}
 function pie(L, tot, cap) {
   L = L.filter(x => x.v > 0); const sum = L.reduce((a, x) => a + x.v, 0) || 1, F = L.filter((x, i) => i > 8 || x.v < sum * .02);
   if (F.length > 1) L = [...L.filter(x => !F.includes(x)), { v: F.reduce((a, x) => a + x.v, 0), n: tr('Smaller ones'), c: 'var(--rest)', p: DOTS }];
@@ -1562,10 +1588,10 @@ const byCat = e => {
   const P = e.target.closest('.pie'), k = e.currentTarget.id === 'src' ? 'inc' : 'exp'; let b = e.target.closest('[data-c],[data-more]');
   if (P) { const on = P.querySelector('circle.on'); if (!b && P.classList.contains('tap') && e.target.closest('.pie-c')) b = on; else if (b && pieTouch && !(on === b && P.classList.contains('tap'))) return pieSet(P, b, true); pieSet(P, null); }
   if (!b) return; if (!('more' in b.dataset)) return card(b.dataset.c);
-  PA[k] = P ? true : !PA[k]; if (P) return setPie(k, false); const I = e.currentTarget; midNow(); I.querySelector('.mo')?.focus({ preventScroll: true });
+  PA[k] = P ? true : !PA[k]; if (P) return setPie(k, false); const I = e.currentTarget; steady(midNow); I.querySelector('.mo')?.focus({ preventScroll: true });
 };
 // список или круг: выбор помнит это устройство
-function setPie(k, on) { PV[k] = on; try { localStorage.setItem('pie-' + k, on ? '1' : '0'); } catch {} midNow?.(); infos(); }
+function setPie(k, on) { PV[k] = on; try { localStorage.setItem('pie-' + k, on ? '1' : '0'); } catch {} if (midNow) steady(midNow); infos(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $(k === 'exp' ? 'cats' : 'src').animate([{ opacity: 0 }, { opacity: 1 }], 200); }
 for (const g of document.querySelectorAll('[data-pv]')) g.onclick = e => { const b = e.target.closest('button'); if (b) setPie(g.dataset.pv, b.dataset.w === 'p'); };
 for (const id of ['cats', 'src']) { for (const t of ['pointerover', 'pointerleave', 'focusin', 'focusout']) $(id).addEventListener(t, pieHot);
   $(id).addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('circle[data-h]')) { e.preventDefault(); pieTouch = false; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } }); }
@@ -1743,8 +1769,10 @@ function drawFlow() {
   // траты: всё выходит из полосы месяца; доходы: всё в неё входит; «всё»: и то, и другое
   const nar = W < 560, bw = 6, gap = 8, wide = Math.min(nar ? Math.round(W * .5) : 260, Math.round(W * .5)), tw = A => Math.max(40, ...A.map(x => Math.max(x.n.length * 7.2, (kc(x.v) + ' · 00%').length * 6.2))) + 14, lw = Math.min(vw === 'inc' ? wide : Math.round(W * (nar ? .3 : .28)), Math.round(tw(Ln))), rw = Math.min(vw === 'exp' ? wide : Math.round(W * (nar ? .36 : .34)), Math.round(tw(Rn))), x0 = lw, x2 = W - rw - bw, xc = vw === 'exp' ? 8 : vw === 'inc' ? W - 8 - bw : Math.round((x0 + x2) / 2);
   // каждой полоске — ячейка не ниже двух строк подписи; полоска и подпись стоят по центру ячейки, ленты держат настоящую толщину
-  const LH = 36, top = 24, Bh = Math.max(220, Math.min(300, Math.max(Ln.length, Rn.length) * 30)), k = Bh / T0;
-  const col = A => A.reduce((a, x) => a + Math.max(x.v * k, LH), 0) + Math.max(A.length - 1, 0) * gap, Hm = Math.max(Bh, col(Ln), col(Rn)), H = top + Hm + 6;
+  const LH = 36, top = 24, cd = $('cal').querySelectorAll('.wd,.dy'), av = cd.length && matchMedia('(min-width:861px)').matches ? cd[0].offsetHeight + (Math.ceil($('cal').children.length / 7) - 1) * (Math.max(44, cd[7].offsetWidth * .82) + 4) - top + 4 : 0;
+  const col0 = (A, b) => A.reduce((a, x) => a + Math.max(x.v * b / T0, LH), 0) + Math.max(A.length - 1, 0) * gap; let Bh = Math.max(220, Math.min(300, Math.max(Ln.length, Rn.length) * 30)); for (let b = av; b > Bh; b -= 4) if (Math.max(col0(Ln, b), col0(Rn, b)) <= av) { Bh = b; break; }
+  const k = Bh / T0;
+  const col = A => col0(A, Bh), Hm = Math.max(Bh, col(Ln), col(Rn)), H = top + Hm + 6;
   const place = A => { let y = top + (Hm - col(A)) / 2; for (const x of A) { const s = Math.max(x.v * k, LH); x.h = Math.max(x.v * k, 1.5); x.y = y + (s - x.h) / 2; x.ly = y + s / 2; y += s + gap; } };
   place(Ln); place(Rn);
   const cy = top + (Hm - Bh) / 2;
@@ -2096,11 +2124,17 @@ function tripHints() {
   for (const o of all.filter(o => o.k === 'exp' && o.a < 0 && o.cu !== home && !regular(o)).sort((a, b) => opDay(a) < opDay(b) ? -1 : 1)) { const g = G.at(-1); if (g && Money.gapDays(g.at(-1).day, opDay(o)) <= 3) g.push({ day: opDay(o), o }); else G.push([{ day: opDay(o), o }]); }
   return G.map(g => ({ from: g[0].day, to: g.at(-1).day, q: g.length, cu: [...new Set(g.map(x => x.o.cu))], d: new Set(g.map(x => x.day)).size })).filter(g => g.q >= 3 && g.d >= 2 && Money.gapDays(g.from, g.to) < 45 && !no.includes(g.from) && !trips.some(t => t.from <= g.to && t.to >= g.from)).reverse().slice(0, 2);
 }
+// по чему ищется поездка: название, место и страна (на всех языках), месяцы, сумма
+function tripHay(t, s) {
+  const g = self.Geo && tripAt(t), M = []; for (let m = t.from.slice(0, 7); m <= t.to.slice(0, 7) && M.length < 24; m = Money.addMonth(m, 1)) M.push(mon(+m.slice(5) - 1) + ' ' + m.slice(0, 4));
+  return gNorm([t.n, t.pl, g && [...(g.n || []), ...LANGS.map(x => landIn(g.c, x))].join(' '), M.join(' '), hy(t.from), hy(t.to), t.from, t.to, kc(s.v), Math.round(s.v)].filter(Boolean).join(' '));
+}
 function drawTrips() {
   const T = today(), rank = t => t.to < T ? 2 : t.from > T ? 1 : 0, S = trips.map(t => ({ t, s: tripSum(t) })).sort((a, b) => rank(a.t) - rank(b.t) || (rank(a.t) === 1 ? a.t.from < b.t.from : a.t.from > b.t.from ? 1 : 0) * -1 || (a.t.from < b.t.from ? 1 : -1)), H = tripHints();
   $('tp-h').innerHTML = H.map(h => `<div class="hint"><span>${tr('Looks like a trip: {0}, {1} in {2}.', range(h.from, h.to), pl(h.q, 'buy'), h.cu.join(', '))}</span><button type="button" class="btn" data-hf="${h.from}" data-ht="${h.to}">${tr('Create a trip')}</button><button type="button" class="ic" data-hn="${h.from}" aria-label="${esc(tr('Dismiss'))}">${XI}</button></div>`).join('');
-  $('tp-l').innerHTML = S.map(({ t, s }) => { const x = tripLook(t), w = tripWhen(t), b = tripB(t); return `<button type="button" class="bc tpc" data-t="${esc(t.id)}" style="--ac:${x.c}"><span class="hd">${tile(x)}<span class="gn">${esc(t.n)}</span></span>${w ? `<span class="chip${t.from <= T ? ' on' : ''}">${esc(w)}</span>` : ''}<b>${kc(s.v)}</b><span class="note">${range(t.from, t.to)} · ${days(s.len)}</span>${b ? `<span class="gb"><i style="width:${Math.min(100, s.v / b * 100)}%;${s.v > b ? 'background:var(--out)' : ''}"></i></span><span class="note">${tr(s.v > b ? '{0} over the budget' : '{0} left of the budget', kc(Math.abs(b - s.v)))}</span>` : catBar(s.cats, s.v) + `<span class="note">${s.n && s.here && s.len > 1 ? tr('{0} a day', kc(s.here / s.n)) : s.L.length ? nops(s.L.length) : tr('Nothing yet.')}</span>`}</button>`; }).join('')
-    + `<button type="button" class="bc add" data-tn>${PLUS}${tr('New trip')}</button>`;
+  const q = gNorm($('tp-q').value).split(' ').filter(Boolean), F = S.filter(({ t, s }) => { if (!q.length) return true; const x = tripHay(t, s); return q.every(w => x.includes(w)); }); $('tp-q').hidden = !S.length;
+  $('tp-l').innerHTML = F.map(({ t, s }) => { const x = tripLook(t), w = tripWhen(t), b = tripB(t); return `<button type="button" class="bc tpc" data-t="${esc(t.id)}" style="--ac:${x.c}"><span class="hd">${tile(x)}<span class="gn">${esc(t.n)}</span></span>${w ? `<span class="chip${t.from <= T ? ' on' : ''}">${esc(w)}</span>` : ''}<b>${kc(s.v)}</b><span class="note">${range(t.from, t.to)} · ${days(s.len)}</span>${b ? `<span class="gb"><i style="width:${Math.min(100, s.v / b * 100)}%;${s.v > b ? 'background:var(--out)' : ''}"></i></span><span class="note">${tr(s.v > b ? '{0} over the budget' : '{0} left of the budget', kc(Math.abs(b - s.v)))}</span>` : catBar(s.cats, s.v) + `<span class="note">${s.n && s.here && s.len > 1 ? tr('{0} a day', kc(s.here / s.n)) : s.L.length ? nops(s.L.length) : tr('Nothing yet.')}</span>`}</button>`; }).join('')
+    + (!q.length ? `<button type="button" class="bc add" data-tn>${PLUS}${tr('New trip')}</button>` : F.length ? '' : `<p class="note">${tr('Nothing found.')}</p>`);
   $('tp-e').hidden = !!trips.length; drawMap();
 }
 const XI = '<svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>', PLUS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
@@ -2315,7 +2349,7 @@ function drawSp() {
   const L = [...splits].sort((a, b) => a.d < b.d ? 1 : -1).filter(s => { if (!q.length) return true; const t = hay(s); return q.every(w => t.includes(w)); });
   $('pp-s').innerHTML = L.slice(0, q.length ? 100 : 12).map(s => spRow(s)).join('') || `<p class="note">${tr('Nothing found.')}</p>`;
 }
-$('pp-q').oninput = drawSp;
+$('pp-q').oninput = drawSp; $('tp-q').oninput = drawTrips;
 const spWho = s => Object.keys(s.sh).filter(k => k !== 'me' && s.sh[k]).map(k => folk(k)?.n).filter(Boolean).join(', ');
 const spRow = (s, v) => { const o = spOp(s); return trow(o ? pic(o.n, o) : tile({ i: EXP[s.c]?.i || 'receipt', c: EXP[s.c]?.c || '#8e959b' }), s.n, [hy(s.d), s.by === 'me' ? spWho(s) : tr('{0} paid', folk(s.by)?.n || '—')].join(' · '), v === undefined ? kc(spSum(s)) + `<small>${tr('your share {0}', kc(spPart(s, 'me')))}</small>` : sign(v), `data-sp="${esc(s.id)}"`, v === undefined ? '' : v > 0 ? 'inc' : 'exp'); };
 MT.man = p => {
