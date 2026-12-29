@@ -121,7 +121,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 /* в «Все» в каждом блоке круг слева и список справа, --k — сколько строк в блоке, где их больше: по нему оба одной высоты. В своём виде справа топ, строки в обоих списках одной высоты --rh (см. even) */
 :is(#cats,#src,#shops,#pays){flex:1 0 auto;display:grid;grid-auto-rows:minmax(min-content,1fr)}:is(#cats,#src,#shops,#pays):not(.two)>.row{min-height:var(--rh,46px)}:is(#cats,#src):not(.two):has(.pie){align-items:center;min-height:368px}
 .two:is(#cats,#src){--d:176px;--h:max(var(--k)*42px,var(--d));grid-template-columns:var(--d) minmax(0,1fr);grid-auto-rows:auto;column-gap:22px;align-items:start;min-height:var(--h)}
-.two .pie{margin:calc((var(--h) - var(--d))/2) 0 0}.ex{margin-inline:-8px;padding-inline:8px}.two .ls{display:grid;margin-top:max(0px,calc((var(--h) - var(--n)*42px)/2))}.two .row{min-height:42px;padding-block:6px;grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;font-size:15px}.two .row strong small{min-width:34px;margin-left:6px}.two .pie-c{inset:19%;font-size:12px}.two .pie-c b{font-size:18px}
+.two .pie{margin:calc((var(--h) - var(--d))/2) 0 0}.ex{display:grid;align-content:end;margin-inline:-8px;padding-inline:8px}.two .ls{display:grid;margin-top:max(0px,calc((var(--h) - var(--n)*42px)/2))}.two .row{min-height:42px;padding-block:6px;grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;font-size:15px}.two .row strong small{min-width:34px;margin-left:6px}.two .pie-c{inset:19%;font-size:12px}.two .pie-c b{font-size:18px}
 .row.mo>.pc{grid-row:1}.row.mo b{color:var(--soft)}.row.mo b svg{margin-left:7px;vertical-align:-1px}
 @media(max-width:1100px){.two:is(#cats,#src){--d:144px;column-gap:16px}.two .row strong small{display:none}.two .pie-c b{font-size:15px}.two .pie-c{font-size:11px}}@media(max-width:860px){#mid:not(.v-exp,.v-inc) .in{grid-template-columns:minmax(0,1fr)}.two:is(#cats,#src){--k:var(--n);--d:200px;column-gap:28px}.two .row strong small{display:inline-block}.two .pie-c{font-size:13px}.two .pie-c b{font-size:20px}}
 @media(max-width:760px){#mid .in{grid-template-columns:minmax(0,1fr)}:is(#cats,#src):not(.two):has(.pie){min-height:calc(var(--n,0)*46px)}}@media(max-width:600px){.two:is(#cats,#src){--d:240px;grid-template-columns:minmax(0,1fr);row-gap:12px}.two .pie{width:var(--d);margin:0 auto}.two .ls{margin:0}.two .pie-c b{font-size:23px}}@media(max-width:560px){.bx{padding:12px 14px 14px}}
@@ -543,12 +543,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=33"></script>
-<script src="core.js?v=33"></script>
-<script src="money.js?v=33"></script>
-<script src="brands.js?v=33"></script>
-<script src="qr.js?v=33"></script>
-<script src="lang.js?v=33"></script>
+<script src="platform.js?v=34"></script>
+<script src="core.js?v=34"></script>
+<script src="money.js?v=34"></script>
+<script src="brands.js?v=34"></script>
+<script src="qr.js?v=34"></script>
+<script src="lang.js?v=34"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -857,21 +857,22 @@ const even = (l, r) => { const n = Math.min(r, l > 5 ? l : 8); return [n, wideQ.
 let moving = 0; const lack = (y = scrollY) => Math.max(0, Math.ceil(y + innerHeight - document.documentElement.scrollHeight + $('hold').offsetHeight));
 function trim() { const e = $('hold'); if (moving || !e.offsetHeight) return; const n = lack(); if (n < e.offsetHeight) e.style.height = n + 'px'; }
 addEventListener('scroll', trim, { passive: true });
-// Свернуть и развернуть в «Все»: едет высота .ex, кнопка под ним едет следом и закрывает строки за собой, рамка идёт за содержимым.
+// Свернуть в «Все»: кнопка едет вверх и уводит лишние строки с собой. Они прижаты к низу .ex, поэтому едут вместе с ней, уходят под пятую строку и слегка тускнеют: если гасить их совсем, они пропадают раньше, чем доедет кнопка. Развернуть — то же назад.
+// Чем длиннее путь, тем дольше: иначе кажется, что кнопка прыгает
 // Последний кадр держится (fill), пока .ex не спрятан: иначе список на миг снова открывается
 let glide = [], turn = 0;
 function steady(fn) {
   const B = [...$('mid').querySelectorAll('.bx')], I = ['cats', 'src', 'shops', 'pays'].map($), rows = e => [...e.querySelectorAll('.row')], tall = e => rows(e)[0]?.getBoundingClientRect().height || 0, ex = e => e.querySelector('.ex'), go = { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' };
-  const H = B.map(b => b.offsetHeight), P = I.map(tall), X = I.map(e => ex(e)?.getBoundingClientRect().height || 0), y = scrollY, was = lack(), my = ++turn, free = () => { for (const a of glide) a.cancel(); glide = []; for (const e of I) e.style.flex = e.style.height = ''; };
+  const H = B.map(b => b.offsetHeight), P = I.map(tall), X = I.map(e => ex(e)?.getBoundingClientRect().height || 0), O = I.map((e, i) => X[i] ? +getComputedStyle(ex(e)).opacity : .4), y = scrollY, was = lack(), my = ++turn, free = () => { for (const a of glide) a.cancel(); glide = []; for (const e of I) e.style.flex = e.style.height = ''; };
   fn(); free(); $('hold').style.height = Math.max(was, lack(y)) + 'px'; if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return trim();
-  const N = B.map(b => b.offsetHeight), Z = I.map(e => e.offsetHeight), Q = I.map(tall), T = I.map(e => ex(e)?.offsetHeight || 0), shut = [], own = new Set();
+  const N = B.map(b => b.offsetHeight), Z = I.map(e => e.offsetHeight), Q = I.map(tall), T = I.map(e => ex(e)?.offsetHeight || 0), shut = [], pull = [], own = new Set();
   I.forEach((e, i) => { if (!Z[i]) return; e.style.flex = 'none'; if (!Q[i]) return e.style.height = Z[i] + 'px';
-    if (Math.abs(X[i] - T[i]) > 1) { const x = ex(e); own.add(e.closest('.bx')); if (x.hidden) { x.hidden = false; x.inert = true; shut.push(x); } glide.push(x.animate([{ height: X[i] + 'px', overflow: 'hidden' }, { height: T[i] + 'px', overflow: 'hidden' }], go)); }
+    if (Math.abs(X[i] - T[i]) > 1) { const x = ex(e); own.add(e.closest('.bx')); if (x.hidden) { x.hidden = false; x.inert = true; shut.push(x); } x.style.overflow = 'hidden'; pull.push(x); glide.push(x.animate([{ height: X[i] + 'px', opacity: O[i] }, { height: T[i] + 'px', opacity: T[i] ? 1 : .4 }], { ...go, duration: Math.min(480, 260 + Math.abs(X[i] - T[i]) * .45), easing: 'cubic-bezier(.4,0,.5,1)' })); }
     if (P[i] && Math.abs(P[i] - Q[i]) > .5) for (const r of rows(e)) glide.push(r.animate([{ minHeight: P[i] + 'px' }, { minHeight: Q[i] + 'px' }], go)); });
   B.forEach((b, i) => { if (!own.has(b) && N[i] && H[i] && Math.abs(N[i] - H[i]) > 1) glide.push(b.animate([{ height: H[i] + 'px', overflow: 'hidden' }, { height: N[i] + 'px', overflow: 'hidden' }], go)); });
-  moving++; let over = false; const end = () => { if (over) return; over = true; moving--; if (my !== turn) return; for (const x of shut) { x.hidden = true; x.inert = false; } free(); trim(); };
-  Promise.allSettled(glide.map(a => a.finished)).then(end); setTimeout(end, 700);
+  moving++; let over = false; const end = () => { if (over) return; over = true; moving--; if (my !== turn) return; for (const x of shut) { x.hidden = true; x.inert = false; } for (const x of pull) x.style.overflow = ''; free(); trim(); };
+  Promise.allSettled(glide.map(a => a.finished)).then(end); setTimeout(end, 1000);
 }
 function pie(L, tot, cap, tiny = 3) {
   L = L.filter(x => x.v > 0); const sum = L.reduce((a, x) => a + x.v, 0) || 1, F = L.filter((x, i) => i > 8 || x.v < sum * .02);
