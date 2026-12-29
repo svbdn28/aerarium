@@ -493,7 +493,7 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 .mpg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:12px 22px}.mpg>div{min-width:0}#tp-vw{position:relative}#tp-v{position:relative;overflow:hidden;border-radius:10px;height:clamp(260px,36vw,430px);background:var(--se);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#tp-v.act{touch-action:none}#tp-v.drag,#tp-v.drag *{cursor:grabbing}#tp-sv{display:block;width:100%;height:100%}
 #tp-g{stroke:var(--bd);stroke-linejoin:round}#tp-g path{fill:var(--ld)}#tp-g .vis{fill:color-mix(in srgb,var(--mp) var(--v),var(--ld));stroke:color-mix(in srgb,var(--mp) 55%,var(--ld))}#tp-g .on{fill:color-mix(in srgb,var(--ink) 9%,var(--ld))}#tp-g .vis.on{fill:color-mix(in srgb,var(--mp) calc(var(--v) + 7%),var(--ld))}
 #tp-b,#tp-n{position:absolute;inset:0;pointer-events:none}#tp-b button,#tp-n span{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none}#tp-b button{pointer-events:auto}#tp-b i{position:absolute;width:calc(6px + 4px*var(--r));height:calc(6px + 4px*var(--r));transform:translate(-50%,-50%);border-radius:50%;background:var(--mp);box-shadow:0 0 0 1.5px var(--se)}
-#tp-b i:before,#tp-b i:after{content:"";position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%}#tp-b i:before{--d:calc(18px + 26px*var(--r));z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--mp) 46%,transparent),transparent 68%);transition:scale .2s}#tp-b i:after{--d:32px}#tp-b button:hover i:before,#tp-b .hi i:before{scale:1.5}#tp-b button:hover,#tp-b .hi{z-index:1}
+#tp-b i:before,#tp-b i:after{content:"";position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%}#tp-b i:before{--d:calc(18px + 26px*var(--r));z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--mp) 46%,transparent),transparent 68%);transition:scale .2s}#tp-b i:after{--d:32px}#tp-b button:hover i:before,#tp-b .hi i:before{scale:1.5}#tp-b button:hover,#tp-b .hi{z-index:1}
 #tp-b span{position:absolute;left:0;top:0;display:grid;padding:0 2px;font-size:13px;line-height:1.25;white-space:nowrap;text-align:left;color:var(--ink);pointer-events:none;text-shadow:0 0 3px var(--se),0 0 3px var(--se),0 0 7px var(--se)}#tp-b span small{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}#tp-b .sh small{display:none}#tp-b .nl span{visibility:hidden}
 #tp-n b{position:absolute;white-space:nowrap;font-weight:400;font-size:12px;line-height:16px;color:color-mix(in srgb,var(--ink) 58%,var(--ld));text-shadow:0 0 3px var(--ld),0 0 3px var(--ld);animation:mpn .25s}#tp-n .c b{transform:translate(-50%,-50%);font-size:10px;font-weight:500;letter-spacing:1px;color:color-mix(in srgb,var(--ink) 50%,var(--ld))}#tp-n .t b{left:7px;top:-8px}#tp-n .t:before{content:"";position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:color-mix(in srgb,var(--ink) 50%,var(--ld))}@keyframes mpn{from{opacity:0}}
 #tp-c{position:absolute;right:10px;bottom:10px;display:grid;gap:8px}#tp-c span{display:grid;border-radius:8px;overflow:hidden}#tp-c button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;color:var(--ink);background:color-mix(in srgb,var(--dlg) 92%,transparent)}#tp-c span,#tp-w{box-shadow:0 0 0 1px var(--line),0 2px 8px var(--shade)}#tp-w{border-radius:8px}#tp-c span button+button{border-top:1px solid var(--line)}#tp-c button:hover{background:var(--hi)}#tp-c button:disabled{color:var(--b2);background:var(--dlg);cursor:default}#tp-w svg{width:17px;height:17px}
@@ -543,12 +543,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=31"></script>
-<script src="core.js?v=31"></script>
-<script src="money.js?v=31"></script>
-<script src="brands.js?v=31"></script>
-<script src="qr.js?v=31"></script>
-<script src="lang.js?v=31"></script>
+<script src="platform.js?v=32"></script>
+<script src="core.js?v=32"></script>
+<script src="money.js?v=32"></script>
+<script src="brands.js?v=32"></script>
+<script src="qr.js?v=32"></script>
+<script src="lang.js?v=32"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -857,10 +857,11 @@ const even = (l, r) => { const n = Math.min(r, l > 5 ? l : 8); return [n, wideQ.
 let moving = 0; const lack = (y = scrollY) => Math.max(0, Math.ceil(y + innerHeight - document.documentElement.scrollHeight + $('hold').offsetHeight));
 function trim() { const e = $('hold'); if (moving || !e.offsetHeight) return; const n = lack(); if (n < e.offsetHeight) e.style.height = n + 'px'; }
 addEventListener('scroll', trim, { passive: true });
-// Строки при этом не растягиваются: список едет целиком, а лишние строки остаются до конца движения и уходят под нижний край
+// Строки при этом не растягиваются: список едет целиком, а лишние строки остаются до конца движения и уходят под нижний край.
+// Последний кадр держится (fill), пока лишние строки не убраны: иначе блок на миг снова открывается
 let glide = [], turn = 0;
 function steady(fn) {
-  const B = [...$('mid').querySelectorAll('.bx')], I = ['cats', 'src', 'shops', 'pays'].map($), rows = e => [...e.querySelectorAll('.row')], tall = R => R[0]?.getBoundingClientRect().height || 0, go = { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' };
+  const B = [...$('mid').querySelectorAll('.bx')], I = ['cats', 'src', 'shops', 'pays'].map($), rows = e => [...e.querySelectorAll('.row')], tall = R => R[0]?.getBoundingClientRect().height || 0, go = { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' };
   const H = B.map(b => b.offsetHeight), W = I.map(rows), P = W.map(tall), y = scrollY, was = lack(), my = ++turn, free = () => { for (const a of glide) a.cancel(); glide = []; for (const e of I) e.style.flex = e.style.height = ''; };
   fn(); free(); $('hold').style.height = Math.max(was, lack(y)) + 'px'; if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return trim();
@@ -869,7 +870,8 @@ function steady(fn) {
     for (const r of W[i].slice(R[i].length)) { r.inert = true; r.classList.add('gone'); (e.querySelector('.ls') || e).append(r); }
     for (const r of rows(e)) glide.push(r.animate([{ minHeight: (P[i] || Q[i]) + 'px' }, { minHeight: Q[i] + 'px' }], go)); });
   B.forEach((b, i) => { if (N[i] && H[i] && Math.abs(N[i] - H[i]) > 1) glide.push(b.animate([{ height: H[i] + 'px', overflow: 'hidden' }, { height: N[i] + 'px', overflow: 'hidden' }], go)); });
-  moving++; setTimeout(() => { moving--; if (my !== turn) return; free(); for (const r of $('mid').querySelectorAll('.gone')) r.remove(); trim(); }, 340);
+  moving++; let over = false; const end = () => { if (over) return; over = true; moving--; if (my !== turn) return; for (const r of $('mid').querySelectorAll('.gone')) r.remove(); free(); trim(); };
+  Promise.allSettled(glide.map(a => a.finished)).then(end); setTimeout(end, 700);
 }
 function pie(L, tot, cap, tiny = 3) {
   L = L.filter(x => x.v > 0); const sum = L.reduce((a, x) => a + x.v, 0) || 1, F = L.filter((x, i) => i > 8 || x.v < sum * .02);
