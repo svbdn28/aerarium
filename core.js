@@ -278,7 +278,7 @@ globalThis.Core = (() => {
   function month(list) {
     const r = { exp: 0, inc: 0, dIn: 0, dOut: 0, cats: {}, shops: {}, src: {} };
     for (const o of list) {
-      if (o.k === 'exp') { const v = -(o.e ?? o.a); r.exp += v; r.cats[o.c] = (r.cats[o.c] || 0) + v; const s = r.shops[o.n] ||= { v: 0, q: 0, c: o.c }; s.v += v; if (o.a < 0) s.q++; }
+      if (o.k === 'exp') { const v = -(o.e ?? o.a); r.exp += v; r.cats[o.c] = (r.cats[o.c] || 0) + v; if (o.nm) continue; const s = r.shops[o.n] ||= { v: 0, q: 0, c: o.c }; s.v += v; if (o.a < 0) s.q++; }
       else if (o.k === 'inc') { r.inc += o.a; r.src[o.c] = (r.src[o.c] || 0) + o.a; }
       else if (o.k === 'debt') o.a > 0 ? r.dIn += o.a : r.dOut -= o.a;
     }

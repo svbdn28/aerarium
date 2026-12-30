@@ -543,12 +543,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=34"></script>
-<script src="core.js?v=34"></script>
-<script src="money.js?v=34"></script>
-<script src="brands.js?v=34"></script>
-<script src="qr.js?v=34"></script>
-<script src="lang.js?v=34"></script>
+<script src="platform.js?v=35"></script>
+<script src="core.js?v=35"></script>
+<script src="money.js?v=35"></script>
+<script src="brands.js?v=35"></script>
+<script src="qr.js?v=35"></script>
+<script src="lang.js?v=35"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -747,6 +747,8 @@ function build() {
   for (const [id, t] of Object.entries(raw.manual)) if (t?.d && typeof t.a === 'number') all.push(Core.sort(id, { ...t, x: 'cash', man: 1 }, R, null, shops, names));
   // друг оплатил, а доля моя: трата без счёта
   for (const s of splits) if (s.by !== 'me' && s.sh?.me > 0) { const cu = s.cu || 'CZK', r = cu === 'CZK' ? 1 : fxAt(cu, s.d); all.push({ id: 's:' + s.id, d: s.d, a: -r2(s.sh.me * r), n: s.n, bn: s.n, via: '', raw: '', s: '', x: 'split', k: 'exp', c: s.c, by: '', at: '', cu, ...(cu !== 'CZK' && { f: -s.sh.me, r }), sp: s.id }); }
+  // название счёта — не магазин (nm), если только в этом магазине не платил и сам: тогда доля прибавляется к нему
+  { const own = new Set(all.filter(o => o.x !== 'split' && o.k === 'exp').map(o => o.n)); for (const o of all) if (o.x === 'split' && !own.has(o.n)) o.nm = 1; }
   for (const o of all) { if (o.k === 'exp' && !EXP[o.c]) o.c = 'Other'; if (o.k === 'inc' && !INC[o.c]) o.c = REST; }
   all.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : a.at < b.at ? 1 : a.at > b.at ? -1 : 0); Money.refunds(all);
   // разделённый счёт, который оплатил я: тратой остаётся только моя доля. e0 — сколько стоил весь счёт
@@ -950,7 +952,7 @@ function chips(L) {
       const by = p => Object.keys(G).filter(k => k[0] === p).sort((a, b) => G[b] - G[a]).map(k => ch(k, fName(k).n, G[k], st.f === k, fName(k).c, '', cic(fName(k)))).join(''), E = st.t !== 'inc' ? by('c') : '', I = st.t !== 'exp' ? by('i') : '';
       h = ch('', tr('All'), 0, !st.f) + E + (E && I ? '<i class="sep"></i>' : '') + I; }
   } else {
-    const G = {}, C = {}; for (const o of L) if (fT(o) && fC(o) && o.k !== 'move') { G[o.n] = (G[o.n] || 0) + Math.abs(o.e ?? o.a); C[o.n] ||= o; } if (st.mf && G[st.mf] == null) { G[st.mf] = 0; C[st.mf] = all.find(o => o.n === st.mf); }
+    const G = {}, C = {}; for (const o of L) if (fT(o) && fC(o) && o.k !== 'move' && !o.nm) { G[o.n] = (G[o.n] || 0) + Math.abs(o.e ?? o.a); C[o.n] ||= o; } if (st.mf && G[st.mf] == null) { G[st.mf] = 0; C[st.mf] = all.find(o => o.n === st.mf); }
     const ks = Object.keys(G).sort((a, b) => G[b] - G[a]), cap = 14, show = st.more || ks.length <= cap + 2 ? ks : ks.slice(0, cap); if (st.mf && !show.includes(st.mf)) show.push(st.mf);
     h = ch('', tr('All'), 0, !st.mf) + show.map(n => ch('m' + n, n, G[n], st.mf === n, C[n] ? look(n, C[n]).c : 'var(--rest)', '', C[n] ? pic(n, C[n], 's') : '')).join('') + (ks.length > show.length ? `<button type="button" data-more>${tr('{0} more', ks.length - show.length)}</button>` : st.more && ks.length > cap + 2 ? `<button type="button" data-more>${tr('Fewer')}</button>` : '');
   }
@@ -1835,8 +1837,8 @@ function card(k, mm = st.m) {
   const D = ccR === 'm' ? L : last12().reverse().flatMap(mine), dt = o => human(o.d) + (o.d.slice(0, 4) !== Y ? ' ' + o.d.slice(0, 4) : ''), part = (A, f) => { const n = A.length > 12 && ccA !== [k, m, ccL, ccR].join() ? 10 : A.length; return A.slice(0, n).map(f).join('') + (n < A.length ? `<button type="button" class="btn txt" data-all>${tr('Show all {0}', A.length)}</button>` : '') || `<p class="note">${tr(ccR === 'm' ? 'Nothing this month.' : 'Nothing yet.')}</p>`; };
   if (by) $('cc-sh').innerHTML = ops.slice(0, 8).map(o => `<button type="button" class="row" data-id="${esc(o.id)}"><b>${dt(o)}<small>${esc([acct(o), o.s].filter(Boolean).join(' · '))}</small></b><strong class="${o.a > 0 ? 'inc' : ''}">${exact(o.a)}</strong></button>`).join('') || `<p class="note">${tr('Nothing yet.')}</p>`;
   else if (ccL === 't') $('cc-sh').innerHTML = part(D, o => trow(pic(o.n, o), o.n, `${dt(o)} · ${acct(o, o.cu !== BASE)}${extra(o)}${o.s && o.s !== o.n ? ' · ' + o.s : ''}`, o.e === 0 && o.a < 0 ? `<s>${exact(o.a)}</s>` : exact(o.a), `data-id="${esc(o.id)}"`, o.e === 0 && o.a < 0 ? 'off' : o.a > 0 ? 'inc' : ''));
-  else { const g = {}; for (const o of D) { const z = g[o.n] ||= { v: 0, q: 0, o }; z.v += inc ? o.a : -(o.e ?? o.a); z.q++; }
-    $('cc-sh').innerHTML = part(Object.entries(g).sort((a, b) => b[1].v - a[1].v), ([n, z]) => `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, z.o)}<b>${esc(n)}</b><strong>${kc(z.v)}<small>${z.q}×</small></strong></button>`); }
+  else { const g = {}; for (const o of D) { /* общие счета без магазина — одной строкой, чтобы сумма сошлась с категорией */ const z = g[o.nm ? '' : o.n] ||= { v: 0, q: 0, o }; z.v += inc ? o.a : -(o.e ?? o.a); z.q++; }
+    $('cc-sh').innerHTML = part(Object.entries(g).sort((a, b) => b[1].v - a[1].v), ([n, z]) => { const s = `<strong>${kc(z.v)}<small>${z.q}×</small></strong>`; return n ? `<button type="button" class="row lg" data-s="${esc(n)}">${pic(n, z.o)}<b>${esc(n)}</b>${s}</button>` : `<div class="row lg"><i class="pc" style="--pc:var(--mute)">${svgP('<path d="M16 3h5v5M8 3H3v5M12 21v-7.3a4 4 0 0 0-1.2-2.9L3 3M15 9l6-6"/>')}</i><b>${tr('Split bills')}</b>${s}</div>`; }); }
   if (!$('cc').open) { $('cc').showModal(); $('cc').scrollTop = 0; }
 }
 $('cc-ch').onclick = e => { const b = e.target.closest('button'); if (!b) return; card(ccK, b.dataset.m); };
