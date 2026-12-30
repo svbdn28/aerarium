@@ -543,12 +543,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=35"></script>
-<script src="core.js?v=35"></script>
-<script src="money.js?v=35"></script>
-<script src="brands.js?v=35"></script>
-<script src="qr.js?v=35"></script>
-<script src="lang.js?v=35"></script>
+<script src="platform.js?v=36"></script>
+<script src="core.js?v=36"></script>
+<script src="money.js?v=36"></script>
+<script src="brands.js?v=36"></script>
+<script src="qr.js?v=36"></script>
+<script src="lang.js?v=36"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -952,9 +952,10 @@ function chips(L) {
       const by = p => Object.keys(G).filter(k => k[0] === p).sort((a, b) => G[b] - G[a]).map(k => ch(k, fName(k).n, G[k], st.f === k, fName(k).c, '', cic(fName(k)))).join(''), E = st.t !== 'inc' ? by('c') : '', I = st.t !== 'exp' ? by('i') : '';
       h = ch('', tr('All'), 0, !st.f) + E + (E && I ? '<i class="sep"></i>' : '') + I; }
   } else {
-    const G = {}, C = {}; for (const o of L) if (fT(o) && fC(o) && o.k !== 'move' && !o.nm) { G[o.n] = (G[o.n] || 0) + Math.abs(o.e ?? o.a); C[o.n] ||= o; } if (st.mf && G[st.mf] == null) { G[st.mf] = 0; C[st.mf] = all.find(o => o.n === st.mf); }
+    const G = {}, C = {}, P = {}; for (const o of L) if (fT(o) && fC(o) && o.k !== 'move' && !o.nm) { const v = Math.abs(o.e ?? o.a); G[o.n] = (G[o.n] || 0) + v; C[o.n] ||= o; if (o.k === 'inc') P[o.n] = (P[o.n] || 0) + v; } if (st.mf && G[st.mf] == null) { G[st.mf] = 0; C[st.mf] = all.find(o => o.n === st.mf); }
     const ks = Object.keys(G).sort((a, b) => G[b] - G[a]), cap = 14, show = st.more || ks.length <= cap + 2 ? ks : ks.slice(0, cap); if (st.mf && !show.includes(st.mf)) show.push(st.mf);
-    h = ch('', tr('All'), 0, !st.mf) + show.map(n => ch('m' + n, n, G[n], st.mf === n, C[n] ? look(n, C[n]).c : 'var(--rest)', '', C[n] ? pic(n, C[n], 's') : '')).join('') + (ks.length > show.length ? `<button type="button" data-more>${tr('{0} more', ks.length - show.length)}</button>` : st.more && ks.length > cap + 2 ? `<button type="button" data-more>${tr('Fewer')}</button>` : '');
+    const inc = n => P[n] ? P[n] > G[n] / 2 : !G[n] && C[n]?.k === 'inc', by = f => show.filter(f).map(n => ch('m' + n, n, G[n], st.mf === n, C[n] ? look(n, C[n]).c : 'var(--rest)', '', C[n] ? pic(n, C[n], 's') : '')).join(''), E = by(n => !inc(n)), I = by(inc); // доходы — после полоски, как в категориях
+    h = ch('', tr('All'), 0, !st.mf) + E + (E && I ? '<i class="sep"></i>' : '') + I + (ks.length > show.length ? `<button type="button" data-more>${tr('{0} more', ks.length - show.length)}</button>` : st.more && ks.length > cap + 2 ? `<button type="button" data-more>${tr('Fewer')}</button>` : '');
   }
   const el = $('chips'), x = st.fk === el.dataset.k ? el.scrollLeft : 0; el.dataset.k = st.fk; el.innerHTML = h; el.scrollLeft = x; el.setAttribute('aria-label', tr({ t: 'Type', c: 'Category', m: 'Merchant' }[st.fk]));
   // заголовки фильтров показывают, что выбрано
