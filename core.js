@@ -96,7 +96,7 @@ globalThis.Core = (() => {
       } else if (ob) {
         const msg = g('zpráva'), m = msg.match(/Místo:\s*(.+)$/i);
         const place = m ? m[1].replace(/,\s*[^,]*$/, '') : '';
-        t = { d, a, n: place || g('jméno protistrany') || (/vklad/i.test(g('označení operace')) ? 'Cash deposit' : 'Bank transfer'), t: g('označení operace'), b: g('kategorie'), x: 'ČSOB' };
+        t = { d, a, n: place || g('jméno protistrany') || (/vklad/i.test(g('označení operace')) ? 'Cash deposit' : /výběr/i.test(g('označení operace')) ? 'ATM withdrawal' : 'Bank transfer'), t: g('označení operace'), b: g('kategorie'), x: 'ČSOB' };
         if (!m && msg) t.s = msg.slice(0, 120);
         key = [acc0, d, a.toFixed(2), num(g('zůstatek')).toFixed(2)].join('|');
       } else {
@@ -143,12 +143,19 @@ globalThis.Core = (() => {
     return null;
   }
   // ---------- письма банков
-  // Письмо об оплате или об остатке. from — адрес, x — текст без разметки, at — когда пришло (ISO), rate(валюта) — крон за единицу.
-  // Ответ: {acc, id, t — операция, bal:{v,d} — остаток}; {wait} — пока нет курса; null — такой вид письма ещё не знаем
+  // Письмо об операциях или об остатке. from — адрес, x — текст без разметки, at — когда пришло (ISO), rate(валюта) — крон за единицу.
+  // Ответ: {ops: [[id, операция]], acc, bal:{v,d} — остаток счёта acc}; {wait} — пока нет курса; null — такой вид письма ещё не знаем
   const MAILS = [[/@(?:[\w-]+\.)*csas\.cz$/i, 'cs', 'ČS'], [/@(?:[\w-]+\.)*csob\.cz$/i, 'ob', 'ČSOB']];
   const DAY = '(\\d{1,2}\\. ?\\d{1,2}\\. ?\\d{4})', SUM = '([+\\-−]?\\d[\\d ]*(?:,\\d{1,2})?) ?(Kč|[A-Z]{3})';
   const PAID = new RegExp(`platbu kartou(?: \\d+)? ve výši ${SUM} ze dne ${DAY} u (.+?)\\.(?= Na účtu| Česká spořitelna|$)`), LEFT = new RegExp(`Na účtu \\d+ je k dispozici ${SUM}`);
-  const HAVE = [new RegExp(`zůstatek na Vašem účtu \\d+ k ${DAY} (\\d{1,2}):\\d\\d je ${SUM}`), new RegExp(`dne ${DAY} (\\d{1,2}):[\\d:]+ je na Vašem účtu číslo \\d+ následující zůstatek.*?Aktuální zůstatek ${SUM}`)]; // у ČSOB берём проведённый остаток: и письма, и выписка там о проведённых платежах
+  const HAVE = [new RegExp(`zůstatek na Vašem účtu \\d+ k ${DAY} (\\d{1,2}):\\d\\d je ${SUM}`), new RegExp(`dne ${DAY} (\\d{1,2}):[\\d:]+ je na Vašem účtu číslo \\d+ následující zůstatek.*?Aktuální zůstatek ${SUM}(?: Disponibilní zůstatek ${SUM})?`)];
+  // ČSOB: оплата картой («Platba kartou») и проведённые операции («Avízo», их в письме бывает несколько)
+  const HOLD = new RegExp(`dne ${DAY} (\\d{1,2}:(\\d\\d):(\\d\\d)) byla autorizována transakce platební kartou\\..*? Částka transakce ${SUM} Částka blokace ${SUM} Místo (.+?) Číslo karty`);
+  const DONE = new RegExp(`byla na účtu \\d+ zaúčtována (hotovostní transakce|transakce typu: .+?)\\. Parametry platby (.*?)Zůstatek na účtu po zaúčtování transakce: ${SUM}`, 'g'), DONE1 = new RegExp(`Datum účtování ${DAY}.*? Částka ${SUM}`);
+  // «Místo» — название, город и страна подряд. В выписке ČSOB только название, до 22 знаков: оставляем его же
+  const TOWN = /\s+(?:(?:praha|prague)(?:[ -]*\d{1,2})?(?: ?- ?\S*)?|(?:hradec kral|ceske budej|cesky krum|cesky tes|ceska lip|karlovy var|mlada bol|kutna hor|marianske laz|frantiskovy laz|jindrichuv hr|uherske hr|uhersky br)\S*|(?:usti|kralupy|roudnice|brandys|rychnov|zdar|dvur|kostelec|lysa) n\S*(?: \S+)?|\S+)$/i;
+  const place = s => { let n = sp(s).replace(/ [A-Z]{2,3}$/, '').replace(TOWN, ''); while (n.length > 22 && n.includes(' ')) n = n.replace(/ \S+$/, ''); return n; };
+  const SPOT = /^[cč]sob \d{3,5}\b|\b(atm|bankomat|euronet|sporitelna|komercni banka|raiffeisenbank|moneta|unicredit|fio banka|air bank)\b/i; // банкомат
   const unit = c => c === 'Kč' ? 'CZK' : c, cur = (acc, c) => acc + (c === 'CZK' ? '' : ':' + c);
   const dayN = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5;
   function letter({ from, x, at }, rate) {
@@ -161,12 +168,40 @@ globalThis.Core = (() => {
       const a = -Math.round((pc === ac ? v : v * rate(pc) / rate(ac)) * 100) / 100, t = { d, a, n, t: 'Platba kartou', x: who[2], at, ml: 1 }, acc = cur(who[1], ac);
       if (pc !== ac) { t.est = 1; t.s = `${m[1]} ${m[2]}`; }
       const bal = l && { v: num(l[1]), d };
-      return { acc, id: 'm' + hash([acc, d, v.toFixed(2), pc, low(n), bal ? bal.v.toFixed(2) : at].join('|')), t: abroad(t, ac), bal };
+      return { acc, ops: [['m' + hash([acc, d, v.toFixed(2), pc, low(n), bal ? bal.v.toFixed(2) : at].join('|')), abroad(t, ac)]], bal };
+    }
+    // о снятии приходят оба письма, и у них один id: день и сумма
+    const took = (acc, d, v) => 'm' + hash([acc, d, v.toFixed(2), 'atm'].join('|'));
+    m = s.match(HOLD);
+    if (m) {
+      const d = day(m[1]), v = num(m[7]), c = unit(m[8]), acc = cur(who[1], c), n = place(m[9]); if (!d || !isFinite(v) || !n) return null;
+      if (v <= 0) return { ops: [] }; // ничего не заблокировано, значит, это не оплата: взнос в банкомате (о нём придёт «Avízo») или проверка карты
+      if (!rate(c)) return { wait: c };
+      // письмо идёт минут десять, а время оплаты в нём местное: минуты и секунды берём из письма, час — ближайший прошедший
+      const z = new Date(at), atm = SPOT.test(n); z.setUTCMinutes(+m[3], +m[4], 0); if (z > new Date(at)) z.setTime(z - 36e5);
+      const t = { d, a: -v, n: atm ? 'ATM withdrawal' : n, t: atm ? 'Výběr hotovosti' : 'Platba kartou', x: who[2], at: z.toISOString(), ml: 1 };
+      if (unit(m[6]) !== c) { t.est = 1; t.s = `${m[5]} ${m[6]}`; } else if (atm) t.s = sp(m[9]).slice(0, 120);
+      return { ops: [[atm ? took(acc, d, v) : 'm' + hash([acc, d, m[2], v.toFixed(2), low(m[9])].join('|')), abroad(t, c)]] };
+    }
+    const D = [...s.matchAll(DONE)];
+    if (D.length) {
+      const ops = [];
+      for (const [i, [, kind, f, left]] of D.entries()) {
+        const b = f.match(DONE1), g = re => sp((f.match(re)?.[1] || '').replace('-->', '')), ty = kind.replace(/^transakce typu: /, ''), cash = /^hotov/i.test(ty) || ATM.test(ty); if (!b) return null;
+        if (!cash && /kart/i.test(ty)) continue; // об оплатах картой есть своё письмо
+        const d = day(b[1]), a = num(b[2]), c = unit(b[3]), acc = cur(who[1], c), no = g(/Účet protistrany (.*?)Název protistrany/), msg = g(/Zpráva pro příjemce (.*)$/); if (!d || !a) return null; if (!rate(c)) return { wait: c };
+        // имени в письме часто нет: тогда вместо него номер счёта, а чей он, приложение узнает из выписки
+        const n = cash ? (a > 0 ? 'Cash deposit' : 'ATM withdrawal') : g(/Název protistrany (.*?)Datum účtování/) || (/\d/.test(no) ? no.replace(/\/$/, '') : ty);
+        const t = { d, a, n, t: cash ? (a > 0 ? 'Vklad hotovosti' : 'Výběr hotovosti') : ty, x: who[2], at: new Date(+new Date(at) + i).toISOString(), ml: 1 }; if (msg) t.s = msg.slice(0, 120);
+        ops.push([cash && a < 0 ? took(acc, day(msg.match(new RegExp(DAY))?.[1]) || d, -a) : 'm' + hash([acc, d, a.toFixed(2), num(left).toFixed(2)].join('|')), abroad(t, c)]);
+      }
+      return { ops };
     }
     m = HAVE.map(r => s.match(r)).find(Boolean); if (!m) return null;
     // остаток посреди ночи — это итог прошедшего дня
-    const d = day(m[1]), v = num(m[3]), c = unit(m[4]); if (!d || !isFinite(v)) return null; if (!rate(c)) return { wait: c };
-    return { acc: cur(who[1], c), bal: { v, d: +m[2] < 6 ? new Date((dayN(d) - 1) * 864e5).toISOString().slice(0, 10) : d } };
+    // ČSOB: доступный остаток уже без оплат, которые банк ещё не провёл. Больше проведённого он бывает только из-за овердрафта, это не свои деньги
+    const d = day(m[1]), c = unit(m[4]), v = m[5] && unit(m[6]) === c ? Math.min(num(m[3]), num(m[5])) : num(m[3]); if (!d || !isFinite(v)) return null; if (!rate(c)) return { wait: c };
+    return { ops: [], acc: cur(who[1], c), bal: { v, d: +m[2] < 6 ? new Date((dayN(d) - 1) * 864e5).toISOString().slice(0, 10) : d } };
   }
   // Письмо и строка выписки — об одной оплате? Письмо приходит сразу, а в выписке она появляется через день-другой, другим числом
   // и иногда с другой суммой (валюта, заправка). Каждому письму — не больше одной строки, самые похожие пары — первыми.
@@ -180,7 +215,7 @@ globalThis.Core = (() => {
     for (const l of L) {
       const t = l[1], k = acc(t), v = val(t), d0 = dayN(t.d);
       for (let g = -1; g <= 10; g++) for (const b of days[k + '|' + (d0 + g)] || []) {
-        const p = !!b[1].p, w = val(b[1]), off = Math.abs(w - v) / Math.abs(v), eq = Math.abs(w - v) < 0.005, same = alike(t.n, b[1].n);
+        const p = !!b[1].p, w = val(b[1]), off = Math.abs(w - v) / Math.abs(v), eq = Math.abs(w - v) < 0.005, same = alike(t.n, b[1].n) || ATM.test(t.t) && ATM.test(b[1].t);
         if (w * v <= 0 || p && g > 1) continue; // в p — день самой покупки, он совпадает с письмом
         if (eq ? !same && g : !same || !(t.est ? off < 0.08 : p && !g)) continue;
         C.push([(p ? Math.abs(g) : 1 + Math.abs(g - 2) / 10) + (same ? 0 : 20) + (eq ? 0 : 40 + off), l, b[0]]);
@@ -201,7 +236,7 @@ globalThis.Core = (() => {
   const KNOWN = ['operátor ict', 'operator ict'].map(k => ({ k, m: 'PID Lítačka', c: 'Transport' }));
   const firm = /s\.?\s?r\.?\s?o|a\.\s?s|gmbh|ltd|group|\d/i;
   // Порядок: своя правка операции -> правило продавца -> автоматика
-  const ATM = /vklad (na kartu|hotovosti)|výběr (hotovosti|z bankomatu)|hotovostní (vklad|výběr)/i;
+  const ATM = /vklad (na kartu|hotovosti)|výběr (hotovosti|z bankomatu|kartou)|hotovostní (vklad|výběr)/i;
   function sort(id, t, R, e, shops, names) {
     R = { ...R, rules: [...(R.rules || []), ...KNOWN] };
     const own = t.x === 'cash', hay = low(`${t.n} ${t.s || ''}`), find = (L, f) => (L || []).find(r => r[f] && hay.includes(low(r.k)));
@@ -284,5 +319,5 @@ globalThis.Core = (() => {
     }
     return r;
   }
-  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, fromRows, revolut, letter, pair, sort, quick, median, month };
+  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, fromRows, revolut, letter, pair, tidy, sort, quick, median, month };
 })();

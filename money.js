@@ -28,7 +28,8 @@ globalThis.Money = (() => {
     return o.k === 'move' ? [] : [['cash:' + c, amt(o)]];
   }
   // Операция случилась после пересчёта? За тот же день решает время записи; у банка за тот же день — нет
-  const after = (o, c) => { const d = o.p || o.d; return d !== c.d ? d > c.d : !!o.at && o.at > c.at; };
+  // Остаток из выписки (auto) — о проведённых операциях. Свежей оплаты из письма, которой в выписке ещё нет, нет и в нём
+  const after = (o, c) => { const d = o.p || o.d; if (c.auto && o.ml && !o.lost && d <= c.d && gapDays(d, c.d) <= 10) return true; return d !== c.d ? d > c.d : !!o.at && o.at > c.at; };
   const order = (a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.at < b.at ? -1 : 1;
   function balance(acc, ops, counts) {
     const C = counts.filter(c => c.acc === acc).sort(order), c1 = C.at(-1), c0 = C.at(-2);
