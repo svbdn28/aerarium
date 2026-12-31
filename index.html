@@ -157,7 +157,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
 #list h3{font-size:13px;color:var(--soft);margin:20px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 .op{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr) 112px;gap:0 14px;align-items:center;width:calc(100% + 16px);margin-inline:-8px;padding:7px 8px;border:0;border-radius:6px;background:none;text-align:left;min-height:52px}
 .op>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.op .c,.op .s{font-size:13px}.op .c,.cp select{color:var(--cc,inherit)}.op .s{color:var(--soft)}
-.op strong{white-space:nowrap;text-align:right}.op .off{color:var(--soft)}
+.op>.shn{display:flex;align-items:center;gap:7px}.shn i{min-width:0;overflow:hidden;text-overflow:ellipsis;font-style:normal}.shn span{flex:none;display:grid;color:var(--soft)}.shn svg{width:15px;height:15px}.op strong{white-space:nowrap;text-align:right}.op .off{color:var(--soft)}
 @media(max-width:700px){.op{grid-template-columns:36px minmax(0,1fr) auto;gap:0 12px;min-height:54px}.op .pc{grid-row:1/3}.op .c{grid-column:2;grid-row:2}.op strong{grid-column:3;grid-row:1}.op .s{grid-column:3;grid-row:2;text-align:right;max-width:38vw}}
 @media(max-width:560px){#find{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -509,7 +509,7 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 #pp-sb{margin-top:14px}#pp-s{margin-top:6px}:is(#pp-s,#sp-l,#sp-o) .row b{white-space:normal;overflow-wrap:anywhere}:is(#pp-s,#sp-l,#sp-o) .row small{display:block;font-size:12px;color:var(--soft);margin:0}:is(#pp-s,#sp-l,#sp-o) .row strong{text-align:right}
 @media(max-width:560px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gr .bc{padding:12px}.tpc b,.fo b{font-size:20px}.gr .tpc{grid-column:1/-1}#sp-m,#pm-m{grid-template-columns:minmax(0,1fr)}}:is(#sp,#pm) .pills button{max-width:100%;text-align:left}
 #hm-p{margin-top:6px}#hm .seg,#pm .seg,#fg .seg,#sp-g,#bf-s{display:flex}#hm .seg button,#pm .seg button,#fg .seg button,#sp-g button,#bf-s button{flex:1}#bf-y{margin-top:8px}dialog .lb{margin:14px 0 6px;font-size:13px;color:var(--soft)}#hm-t,#pm-t,#fg-t{margin-top:8px;text-wrap:pretty}
-#sp-s{margin-top:6px}#sp-s input{flex:none;width:120px;text-align:right}#sp-g button{flex:1 1 auto;padding:4px 5px}#sp-s .mr:has(.wt){gap:10px}#sp-s .mr>span:first-child{min-width:0;overflow-wrap:anywhere}#sp-s .wt{align-items:center}#sp-s .wt button{width:34px;padding:0;font-size:17px;color:var(--ink)}#sp-s .wt button:hover{background:var(--up)}#sp-s .wt [aria-disabled=true]{opacity:.3}#sp-s .wt i{min-width:30px;font-style:normal;text-align:center;border-inline:1px solid var(--line);line-height:34px}#sp-s .wt+b{min-width:88px;white-space:nowrap}#sp-t{margin-top:12px;text-wrap:pretty}#sp .pills .pc.s{margin-left:-4px}#sp .pills svg{width:14px;height:14px}#sp .pills .pc svg{width:56%;height:56%}#sp-x{margin-top:10px}
+#sp-s{margin-top:6px}#sp-s input{flex:none;width:120px;text-align:right}#sp-g button{flex:1 1 auto;padding:4px 5px}#sp-s .mr:has(.wt){gap:10px}#sp-s .mr>span:first-child{min-width:0;overflow-wrap:anywhere}#sp-s .mr>.wt{flex:none;align-items:center}#sp-s .wt button{width:34px;padding:0;font-size:17px;color:var(--ink)}#sp-s .wt button:hover{background:var(--up)}#sp-s .wt [aria-disabled=true]{opacity:.3}#sp-s .wt i{min-width:30px;font-style:normal;text-align:center;border-inline:1px solid var(--line);line-height:34px}#sp-s .wt+b{min-width:88px;white-space:nowrap}#sp-t{margin-top:12px;text-wrap:pretty}#sp .pills .pc.s{margin-left:-4px}#sp .pills svg{width:14px;height:14px}#sp .pills .pc svg{width:56%;height:56%}#sp-x{margin-top:10px}
 #qr{width:min(420px,calc(100vw - 20px))}#qr-c{margin:16px auto 0;width:min(280px,100%);border-radius:14px;overflow:hidden;background:#fff;padding:6px}#qr-c[hidden]{display:none}#qr-c svg{display:block;width:100%}#qr-t{margin-top:12px;text-align:center;text-wrap:pretty}#qr-g{display:block;margin:8px auto 0}#qr-g[hidden]{display:none}
 #mo-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}#mo-l .bc{gap:3px;padding:14px;min-height:122px}#mo-l .gn{margin-top:auto;padding-top:12px}#mo-l .note{line-height:1.35}
 #yr-h{display:flex;align-items:center;gap:6px 12px;margin-bottom:12px;padding:12px 8px 12px 16px;border-radius:12px;background:#3b1d8f;color:#fff}#yr-h[hidden]{display:none}#yr-ht{flex:1;font-size:17px;font-weight:500;line-height:1.25}#yr-h .btn{background:#d4f53c;border-color:#d4f53c;color:#15210a}#yr-h .ic{color:#fffb}#yr-h .ic:hover{background:#fff2;color:#fff}
@@ -543,12 +543,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=38"></script>
-<script src="core.js?v=38"></script>
-<script src="money.js?v=38"></script>
-<script src="brands.js?v=38"></script>
-<script src="qr.js?v=38"></script>
-<script src="lang.js?v=38"></script>
+<script src="platform.js?v=39"></script>
+<script src="core.js?v=39"></script>
+<script src="money.js?v=39"></script>
+<script src="brands.js?v=39"></script>
+<script src="qr.js?v=39"></script>
+<script src="lang.js?v=39"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -907,6 +907,8 @@ function pieHot(e) {
 const acct = (o, brief) => o.x === 'cash' ? tr('Cash') : o.x === 'split' ? tr('{0} paid', folk(splits.find(s => s.id === o.sp)?.by)?.n || '—') : o.x + (o.cu === 'CZK' || brief ? '' : ', ' + ysig(o.cu)); // brief — валюта и так видна рядом, в сумме
 // курс операции: сколько основной валюты за единицу; у крон при другой основной валюте — наоборот, так привычнее
 const opRate = o => o.cu === 'CZK' ? o.a ? o.cz / o.a : 0 : BASE === 'CZK' ? o.r : o.a / o.f;
+// знак в списке: счёт разделён с друзьями
+const SHARED = () => `<span role="img" aria-label="${esc(tr('Split bill'))}" title="${esc(tr('Split bill'))}">${svgI('users')}</span>`;
 const extra = o => (o.e0 !== undefined ? tr(' · your share {0}', kc(-o.e)) : '') + (o.lost ? tr(' · not in the statement') : o.est ? tr(' · approximate') : '') + (o.ex ? ` · ${cash(o.ex.fa, o.ex.fc)} → ${cash(o.ex.ta, o.ex.tc)}` : (o.cu !== BASE ? tr(' · {0} at {1}', cash(Math.abs(Money.amt(o)), o.cu), rnum(opRate(o))) : '') + (o.rf ? tr(o.e === 0 ? ' · refunded' : ' · partly refunded') : o.of ? tr(' · refund for {0}', o.of.length === 1 ? human(all.find(x => x.id === o.of[0])?.d || o.d) : pl(o.of.length, 'pay')) : ''));
 // значок ⓘ: виден, только если есть что показать; наведение или нажатие открывает текст
 function infos() { for (const b of document.querySelectorAll('.info')) { const x = $(b.dataset.src); b.hidden = !x || x.hidden || !x.textContent.trim(); } }
@@ -989,7 +991,7 @@ function list() {
   for (const o of L.slice(0, 300)) {
     if (o.d !== d) { d = o.d; const s = L.filter(x => x.d === d && x.k === 'exp').reduce((a, x) => a - (x.e ?? x.a), 0); h += `<h3><span>${q ? human(d) + ' ' + d.slice(0, 4) : wday(d) + ', ' + human(d)}</span><span>${s ? (s > 0 ? '−' : '+') + kc(Math.abs(s)) : ''}</span></h3>`; }
     const c = cat(o), w = o.k === 'exp' || o.k === 'inc';
-    h += `<button type="button" class="op" data-id="${esc(o.id)}">${pic(o.n, o)}<span>${esc(o.n)}</span><span class="c" style="--cc:${w ? c.c : 'var(--soft)'}">${esc(c.n)}</span><span class="s">${esc(acct(o, o.cu !== BASE))}${extra(o)}${o.s && o.s !== o.n ? ' · ' + esc(o.s) : ''}</span><strong class="${!w || o.e === 0 && o.a < 0 ? 'off' : o.a > 0 ? 'inc' : 'exp'}">${o.ex ? '' : o.e === 0 && o.a < 0 ? `<s>${exact(o.a)}</s>` : exact(o.a)}</strong></button>`;
+    h += `<button type="button" class="op" data-id="${esc(o.id)}">${pic(o.n, o)}${o.sp ? `<span class="shn"><i>${esc(o.n)}</i>${SHARED()}</span>` : `<span>${esc(o.n)}</span>`}<span class="c" style="--cc:${w ? c.c : 'var(--soft)'}">${esc(c.n)}</span><span class="s">${esc(acct(o, o.cu !== BASE))}${extra(o)}${o.s && o.s !== o.n ? ' · ' + esc(o.s) : ''}</span><strong class="${!w || o.e === 0 && o.a < 0 ? 'off' : o.a > 0 ? 'inc' : 'exp'}">${o.ex ? '' : o.e === 0 && o.a < 0 ? `<s>${exact(o.a)}</s>` : exact(o.a)}</strong></button>`;
   }
   $('list').innerHTML = h + (n > 300 ? `<p class="note" style="margin-top:12px">${tr('Showing the latest 300. Narrow the search to see more.')}</p>` : '') || `<p class="note" style="margin-top:12px">${f ? `${tr('Nothing found with the filter “{0}”.', esc(fDesc()))} <button type="button" class="btn txt" id="nof">${tr('Clear filter')}</button>` : tr('Nothing found.')}</p>`;
 }
@@ -1473,7 +1475,7 @@ $('s-body').onclick = async e => {
 };
 
 // выписки
-let fresh = {}, freshBal = {};
+let fresh = {}, freshBal = {}, freshN = 0; // freshN — сколько из fresh ещё не пришло письмами
 const openImp = () => { $('ad').classList.add('imp'); $('ad').showModal(); }; // то же окно, но только с файлом
 
 // автоимпорт: как включить письма в каждом банке. Названия кнопок — как в самом банке, по-чешски
@@ -1585,17 +1587,18 @@ async function mailDo(b) {
 }
 
 async function read(files) {
-  const out = []; fresh = {}; freshBal = {}; let n = 0; const has = c => !!Money.CUR[c];
+  const out = [], F = []; fresh = {}; freshBal = {}; let n = 0; const has = c => !!Money.CUR[c];
   for (const f of files) {
     let r = null; try { r = Core.parse(await f.arrayBuffer(), has); } catch {}
     if (!r) { out.push(`<p><b>${esc(f.name)}</b>: ${tr('format not recognised. It needs a transaction CSV from George, ČSOB, UniCredit or Revolut.')}</p>`); continue; }
-    const ds = Object.values(r.tx).map(t => t.d).sort(); let c = 0;
-    for (const [id, t] of Object.entries(r.tx)) { const m = t.d.slice(0, 7); if (raw.bank[m]?.tx?.[id] || fresh[m]?.[id]) continue; (fresh[m] ||= {})[id] = t; c++; n++; }
-    out.push(`<p>${tr('{0}, {1} to {2}: {3}, {4} new.', `<b>${r.bank}</b>`, human(ds[0]), human(ds[ds.length - 1]), nops(ds.length), c)}${Object.entries(r.bals).map(([a, b]) => tr(' Balance {0} on {1}.', cash(b.v, Money.curOf(a)), human(b.d))).join('')}${r.skip ? tr(' Skipped {0}: a savings pocket or another currency.', r.skip) : ''}</p>`); for (const [a, b] of Object.entries(r.bals)) if (!(freshBal[a]?.d > b.d)) freshBal[a] = b;
+    const ds = Object.values(r.tx).map(t => t.d).sort(); const ids = [];
+    for (const [id, t] of Object.entries(r.tx)) { const m = t.d.slice(0, 7); if (raw.bank[m]?.tx?.[id] || fresh[m]?.[id]) continue; (fresh[m] ||= {})[id] = t; ids.push(id); n++; }
+    F.push([out.length, by => `<p>${tr('{0}, {1} to {2}: {3}, {4} new.', `<b>${r.bank}</b>`, human(ds[0]), human(ds[ds.length - 1]), nops(ds.length), ids.filter(id => !by.has(id)).length)}${Object.entries(r.bals).map(([a, b]) => tr(' Balance {0} on {1}.', cash(b.v, Money.curOf(a)), human(b.d))).join('')}${r.skip ? tr(' Skipped {0}: a savings pocket or another currency.', r.skip) : ''}</p>`]); out.push(''); for (const [a, b] of Object.entries(r.bals)) if (!(freshBal[a]?.d > b.d)) freshBal[a] = b;
   }
-  const [ml, bk] = banked(), by = Core.pair(ml, [...bk, ...Object.values(fresh).flatMap(Object.entries)]).by, twin = Object.values(fresh).flatMap(Object.keys).filter(id => by.has(id)).length;
+  const [ml, bk] = banked(), by = Core.pair(ml, [...bk, ...Object.values(fresh).flatMap(Object.entries)]).by, twin = Object.values(fresh).flatMap(Object.keys).filter(id => by.has(id)).length; for (const [i, f] of F) out[i] = f(by);
+  freshN = n - twin;
   if (twin) out.push(`<p>${tr('Already here from bank letters: {0}. They will not be counted twice.', twin)}</p>`);
-  $('res').innerHTML = out.join(''); $('i-ok').hidden = !n; $('i-ok').disabled = !db || !ready; $('i-ok').textContent = tr('Add {0}', n);
+  $('res').innerHTML = out.join(''); $('i-ok').hidden = !n; $('i-ok').disabled = !db || !ready; $('i-ok').textContent = freshN ? tr('Add {0}', freshN) : tr('Save');
 }
 const take = fl => { const A = [...fl], img = A.find(f => /^image\//.test(f.type)), rest = A.filter(f => !/^image\//.test(f.type)); if (img) receipt(img); if (rest.length) read(rest); };
 $('file').onchange = e => { take(e.target.files); e.target.value = ''; };
@@ -1604,11 +1607,11 @@ addEventListener('dragover', e => { if (![...(e.dataTransfer?.types || [])].incl
 addEventListener('drop', e => { if (![...(e.dataTransfer?.types || [])].includes('Files')) return; e.preventDefault(); $('ad').classList.remove('drag'); if ($('ad').open) take(e.dataTransfer.files); });
 addEventListener('dragleave', e => { if (!e.relatedTarget) $('ad').classList.remove('drag'); });
 $('i-ok').onclick = async () => {
-  $('i-ok').disabled = true; const F = fresh, ks = Object.keys(F).sort(); let n = 0;
-  const ok = await save(async () => { await putTx(F); n = ks.reduce((s, m) => s + Object.keys(F[m]).length, 0); for (const [acc, b] of Object.entries(freshBal)) if (!(raw.counts[acc + '-auto']?.d > b.d)) await db.doc(`counts/${acc}-auto`).set({ acc, v: b.v, d: b.d, at: new Date().toISOString(), auto: 1 });
+  $('i-ok').disabled = true; const F = fresh, ks = Object.keys(F).sort(), n = freshN;
+  const ok = await save(async () => { await putTx(F); for (const [acc, b] of Object.entries(freshBal)) if (!(raw.counts[acc + '-auto']?.d > b.d)) await db.doc(`counts/${acc}-auto`).set({ acc, v: b.v, d: b.d, at: new Date().toISOString(), auto: 1 });
     // выписка из банка, которого нет в списке счетов, сама добавляет его туда
     await putAcc(ks.flatMap(m => Object.values(F[m]).map(Money.accOf))); });
-  if (ok) { $('res').innerHTML = ''; $('i-ok').hidden = true; $('file').value = ''; fresh = {}; freshBal = {}; st.m = ks[ks.length - 1]; draw(); toast(tr('Added {0}', nops(n))); $('ad').close(); } else $('i-ok').disabled = false;
+  if (ok) { $('res').innerHTML = ''; $('i-ok').hidden = true; $('file').value = ''; fresh = {}; freshBal = {}; st.m = ks[ks.length - 1]; draw(); toast(n ? tr('Added {0}', nops(n)) : tr('Saved')); $('ad').close(); } else $('i-ok').disabled = false;
 };
 
 // навигация
