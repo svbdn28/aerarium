@@ -190,7 +190,7 @@ button.row:hover,.op:hover{background:var(--hov)}.row[aria-pressed=true]{backgro
  <div id="cf-0"><input id="cf-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" enterkeyhint="search"><div id="cf-l" tabindex="-1"></div></div>
  <div id="cf-p" hidden><button type="button" class="btn txt" id="cf-b"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"/></svg><span>Settings</span></button><h1 id="cf-h" tabindex="-1"></h1><p class="note" id="cf-n"></p>
   <div data-cp="base"><p class="note" id="base-n" role="status" hidden></p><input id="ba-q" type="search" placeholder="Currency or country" aria-label="Find a currency" autocomplete="off"><div id="ba-l"></div></div>
-  <div data-cp="accs"><div class="cfl g" id="banks" role="group" aria-label="Accounts"></div><button class="btn" id="b-na" type="button">Add account</button></div>
+  <div data-cp="accs"><div id="banks" role="group" aria-label="Accounts"></div></div>
   <div data-cp="names cats" id="set"><p class="note" id="s-note"></p>
    <div id="s-bar"><div class="pills" id="s-tabs" role="group" aria-label="Filter"></div><input id="s-q" type="search" placeholder="Search by name or bank text" aria-label="Search counterparties"></div><div id="s-body"></div></div>
   <div data-cp="ai" id="ai"><div class="pills" id="ai-b" role="group" aria-label="Choose a bank"></div><div id="ai-s"></div></div>
@@ -322,7 +322,11 @@ dialog .sl{gap:8px;margin:16px 0 6px}.sl input{min-height:30px;padding:0;border:
 div.cfr:hover{background:none}.cfb{display:flex;gap:6px}.cfb .btn{font-size:14px}.cfb .seg button{display:grid;place-items:center;min-width:38px;padding:0 9px}.cfb .seg svg{width:17px;height:17px}@media(max-width:480px){.cfr.w{grid-template-columns:30px minmax(0,1fr)}.cfr.w .cfb{grid-column:2;margin-top:9px}}
 /* на широком экране список занимает всю ширину: клетки в несколько колонок с общими линиями */
 @media(min-width:700px){.cfl.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.cfl.g .cfr{width:auto;margin:-1px 0 0 -1px;border:solid var(--hair);border-width:1px 0 0 1px}}
-#cf-b{display:inline-flex;align-items:center;gap:7px;margin:-8px 0 0 -6px}#cf-h{padding-top:6px}#cf-n{margin-top:8px;text-wrap:pretty}#cf-p [data-cp]{margin-top:20px}#set[data-cp],#ai[data-cp]{margin-top:16px}#ba-q{max-width:520px}#base-n{margin:0 0 12px}#ba-l h2{margin:24px 0 10px;color:var(--soft)}#ba-l>.note,#ba-l>.cfl:first-child{margin-top:14px}#b-na{margin-top:14px}
+#cf-b{display:inline-flex;align-items:center;gap:7px;margin:-8px 0 0 -6px}#cf-h{padding-top:6px}#cf-n{margin-top:8px;text-wrap:pretty}#cf-p [data-cp]{margin-top:20px}#set[data-cp],#ai[data-cp]{margin-top:16px}#ba-q{max-width:520px}#base-n{margin:0 0 12px}#ba-l h2{margin:24px 0 10px;color:var(--soft)}#ba-l>.note,#ba-l>.cfl:first-child{margin-top:14px}
+/* счета в настройках: те же боксы, что на главной, но строкой. «Добавить счёт» занимает остаток ряда, чтобы не было дыр */
+#banks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ac.rw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:68px;padding:11px 16px 11px 20px}.ac.rw .l{display:block;font-size:inherit;line-height:1.35;color:var(--ink)}.ac.rw .u{display:flex;align-items:center;gap:6px;padding-top:2px}.ac.rw .sy{position:static}.ac.rw .sy svg{width:14px;height:14px}.ac.rw.add{display:flex;flex-direction:row;gap:8px;padding:11px 16px;font-size:inherit}
+@media(min-width:1000px){#banks .add:nth-child(3n+1){grid-column:span 3}#banks .add:nth-child(3n+2){grid-column:span 2}}@media(max-width:999px){#banks{grid-template-columns:repeat(2,minmax(0,1fr))}#banks .add:nth-child(odd){grid-column:span 2}}@media(max-width:640px){#banks{grid-template-columns:minmax(0,1fr);gap:8px}#banks .add:nth-child(n){grid-column:auto}}
+
 .hit{border-radius:8px;animation:hit 1.8s ease-out}@keyframes hit{0%,40%{background:var(--hi)}}
 @media(min-width:861px){#cf-l.cols{columns:2;column-gap:32px}#cf-l section{break-inside:avoid}}
 #find{grid-template-columns:minmax(0,1fr)}
@@ -1093,6 +1097,8 @@ const accPic = (id, cl) => id.startsWith('cash:') ? coin(id.slice(5), cl) : tile
 const swatch = (own, auto) => ACOL.map(([c, n]) => { const t = esc(tr(c ? n + '#c' : 'Automatic')); return `<button type="button" role="radio" data-c="${c}" aria-checked="${c === own}" aria-label="${t}" title="${t}" style="--c:${c || auto}">${c ? '' : svgI('sparkles')}</button>`; }).join('') + `<input type="color" value="${own || auto}" role="radio" aria-checked="${!!own && !ACOL.some(([c]) => c === own)}" aria-label="${esc(tr('Own colour'))}" title="${esc(tr('Own colour'))}">`;
 const bankName = id => tr(Money.BANKS[Money.bankId(id)]?.[1] || id), accName = id => id.startsWith('cash:') ? tr('Cash, {0}', ysig(Money.curOf(id))) : bankName(id) + ', ' + ysig(Money.curOf(id));
 // автосинхронизация счёта через письма банка: ok — письма идут, old — их давно нет, bad — база их не принимает, wait — ни одного ещё не было
+const syPic = y => y && y[0] !== 'wait' ? `<span class="sy ${y[0]}" role="img" aria-label="${esc(y[1])}" title="${esc(y[1])}">${SYNC}</span>` : '';
+const accNew = (cl = '') => `<button type="button" class="ac add${cl}" data-k="new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${tr('Add account')}</button>`;
 const SYNC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>';
 function syncOf(id) {
   const M = raw.settings.mono, m = M?.key && (raw.counts[id + '-mono'] || M.s?.[id]);
@@ -1110,8 +1116,8 @@ function money() {
   $('tot').textContent = on.length ? kc(total) : '—'; TOTAL = total;
   $('tnote').textContent = off.length ? `${tr(on.length ? 'Not counted yet' : 'Nothing counted yet')}: ${off.map(b => accName(b.acc)).join(' · ')}${tr('. Click an account and type what is there now.')}` : '';
   $('t-l').textContent = off.some(b => !b.acc.startsWith('cash:') || b.acc === 'cash:' + BASE) && on.length ? tr('Total balance, incomplete') : tr('Total balance');
-  $('accs').innerHTML = bals.map(b => { const c = cu(b.acc), fr = c !== BASE, r = rateB(c), y = syncOf(b.acc); return `<button type="button" class="ac${b.set ? '' : ' no'}" data-a="${esc(b.acc)}"${acSt(b.acc)}><span class="hd">${accPic(b.acc, 'm')}<span class="l">${esc(accName(b.acc))}</span></span>${y && y[0] !== 'wait' ? `<span class="sy ${y[0]}" role="img" aria-label="${esc(y[1])}" title="${esc(y[1])}">${SYNC}</span>` : ''}<b>${b.set ? (c === 'CZK' ? kx : cash)(b.v, c) : tr('Set amount')}</b>${fr ? (b.set && r ? `<span class="u">= ${kc(b.v * r)}</span>` : '') + `<span class="u">${r ? rateTx(c) : tr('no rate yet')}</span>` : b.set ? `<span class="u">${stamp(b.at)}</span>` : ''}</button>`; }).join('')
-    + `<button type="button" class="ac add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${tr('Add account')}</button>`;
+  $('accs').innerHTML = bals.map(b => { const c = cu(b.acc), fr = c !== BASE, r = rateB(c), y = syncOf(b.acc); return `<button type="button" class="ac${b.set ? '' : ' no'}" data-a="${esc(b.acc)}"${acSt(b.acc)}><span class="hd">${accPic(b.acc, 'm')}<span class="l">${esc(accName(b.acc))}</span></span>${syPic(y)}<b>${b.set ? (c === 'CZK' ? kx : cash)(b.v, c) : tr('Set amount')}</b>${fr ? (b.set && r ? `<span class="u">= ${kc(b.v * r)}</span>` : '') + `<span class="u">${r ? rateTx(c) : tr('no rate yet')}</span>` : b.set ? `<span class="u">${stamp(b.at)}</span>` : ''}</button>`; }).join('')
+    + accNew();
   $('gaps').innerHTML = bals.filter(b => Math.abs(b.gap) >= 1).map(b => `<div class="gap" data-a="${esc(b.acc)}"><span>${esc(tr(b.gap < 0 ? '{0}: {1} went out without a record between {2}.' : '{0}: {1} came in without a record between {2}.', accName(b.acc), cash(Math.abs(b.gap), cu(b.acc)), b.from.d === b.at.d ? tr('your two counts on {0}', human(b.at.d)) : tr('{0} and {1}', human(b.from.d), human(b.at.d))) + tr(' Add what you remember below, or close the rest in one go.'))}</span><button type="button" class="btn">${tr(b.gap < 0 ? 'Record {0} as Other' : 'Record {0} as income', cash(Math.abs(b.gap), cu(b.acc)))}</button></div>`).join('');
   // регулярные платежи
   const hide = new Set(plan.hide || []), found = Money.recurring(all, T, cardTo), mine = (plan.bills || []).map(b => { const c = EXP[b.c] ? b.c : /rent|аренд|квартир/i.test(b.n) ? 'Rent' : 'Other', a = r2(b.a * rateB(b.cu || 'CZK')), x = { ...b, a, old: b.old && { ...b.old, a: r2(b.old.a * rateB(b.cu || 'CZK')) }, key: 'bill:' + b.id, n: tr(b.n), v: a, own: 1, c }; return { ...x, ...Money.bill(x, all, T) }; }), own = mine.filter(b => !hide.has(b.key));
@@ -1198,7 +1204,7 @@ function openAcc(id) {
   if (!x.set || matchMedia('(hover:hover)').matches) $('c-v').focus();
 }
 $('accs').onclick = e => { const b = e.target.closest('.ac'); if (b) b.dataset.a ? openAcc(b.dataset.a) : openNew(); };
-$('banks').onclick = e => { const b = e.target.closest('button'); if (b) openAcc(b.dataset.a); };
+$('banks').onclick = e => { const b = e.target.closest('button'); if (b) b.dataset.a ? openAcc(b.dataset.a) : openNew(); };
 // цвет меняется по нажатию, без «Сохранить»: сначала на экране, потом в базе. Пишется одно поле слиянием, поэтому не нужно ни читать документ, ни ждать очередь save
 $('c-c').onclick = e => { const b = e.target.closest('button'); if (b) setCol(b.dataset.c); };
 $('c-c').onchange = e => { if (e.target.type === 'color') setCol(e.target.value); };
@@ -1231,7 +1237,6 @@ function drawNew() {
 }
 const naOpen = b => { naB = b; naAll = 1; $('na-q').value = ''; drawNew(); $('na').scrollTop = $('na-l').scrollTop = 0; if (matchMedia('(hover:hover)').matches) ($('na-q').hidden ? $('na-l').querySelector('button') : $('na-q')).focus(); };
 function openNew() { naAll = 0; naB = 'cash'; $('na-q').value = ''; drawNew(); $('na').showModal(); $('na').scrollTop = 0; }
-$('b-na').onclick = openNew;
 $('na-q').oninput = () => { drawNew(); $('na-l').scrollTop = 0; };
 $('na-b').onclick = () => { const b = naB; naAll = 0; naB = 'cash'; $('na-q').value = ''; drawNew(); $('na').scrollTop = 0; (b === 'cash' ? $('na-m') : $('na-l').querySelector(`[data-k="${b}"]`)).focus(); };
 $('na-l').onclick = e => {
@@ -1809,6 +1814,7 @@ function cfFind(q) {
 }
 const cfPg = p => !!CFI[p] && !CFI[p].btn && !CFI[p].go; // есть ли у настройки своя страница
 const cfRow = p => { const x = CFI[p], i = tile(x, 'm'), t = tr(x.t), s = x.s(); return x.btn ? `<div class="cfr${p === 'bk' ? ' w' : ''}">${i}<span><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span><div class="cfb">${x.btn()}</div></div>` : cfr('p:' + p, i, t, s); };
+const accBox = b => { const c = Money.curOf(b.acc); return `<button type="button" class="ac rw${b.set ? '' : ' no'}" data-a="${esc(b.acc)}" data-k="a:${esc(b.acc)}"${acSt(b.acc)}>${accPic(b.acc, 'm')}<span><span class="l">${esc(accName(b.acc))}</span>${b.set ? `<span class="u">${syPic(syncOf(b.acc))}${stamp(b.at)}</span>` : ''}</span><b>${b.set ? (c === 'CZK' ? kx : cash)(b.v, c) : tr('Set amount')}</b></button>`; };
 const accRow = b => cfr('a:' + b.acc, accPic(b.acc, 'm'), accName(b.acc), b.set ? `${(Money.curOf(b.acc) === 'CZK' ? kx : cash)(b.v, Money.curOf(b.acc))} · ${stamp(b.at)}` : tr('Set amount'), null, ` data-a="${esc(b.acc)}"${acSt(b.acc)}`);
 function drawCfg() {
   const x = CFI[cfgP], q = $('cf-q').value.trim(); $('cf-0').hidden = !!x; $('cf-p').hidden = !x;
@@ -1817,7 +1823,7 @@ function drawCfg() {
   $('cf-h').textContent = tr(x.t); $('cf-n').textContent = cfgP === 'ai' && aiB === 'mb' ? mo.bad ? monoSt() + ' ' + tr('Make a new one and paste it here.') : tr('monobank gives your payments to the app directly, without letters.') : cfgP === 'ai' && raw.settings.mail?.on ? mailSt(1) : x.d ? tr(x.d) : ''; $('cf-n').hidden = !x.d;
   for (const e of $('cf-p').querySelectorAll('[data-cp]')) e.hidden = !e.dataset.cp.split(' ').includes(cfgP);
   if (cfgP === 'base') drawBase();
-  if (cfgP === 'accs') put($('banks'), bals.map(accRow).join(''));
+  if (cfgP === 'accs') put($('banks'), bals.map(accBox).join('') + accNew(' rw'));
   if ((cfgP === 'names' || cfgP === 'cats') && ready) settings();
 }
 // страница — отдельная запись в истории, поэтому «назад» в браузере и на телефоне возвращает к списку
