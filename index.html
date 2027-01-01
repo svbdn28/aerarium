@@ -297,7 +297,7 @@ dialog .dh{display:flex;align-items:flex-start;gap:6px;margin:-6px -10px 0 0}dia
 /* автоимпорт: шаги для выбранного банка; на широком экране — карточками в ряд */
 @media(min-width:760px){.ais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.ais>div{border:1px solid var(--line);border-radius:12px;padding:18px 20px 20px}#ai .ais h3{margin-top:0}.ais>:last-child:nth-child(odd){grid-column:1/-1}}@media(min-width:1000px){.ais:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.ais>:nth-child(3):last-child{grid-column:auto}}
 #ai h3{display:flex;align-items:center;gap:10px;margin:24px 0 8px;font-size:15px;color:var(--ink)}#ai h3 i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--hi);font-style:normal;font-size:12.5px}
-#ai ul{list-style:none;margin:0;padding:0 0 0 34px;display:grid;gap:9px}#ai li{position:relative;font-size:14.5px;line-height:1.45;text-wrap:pretty}#ai li:before{content:"";position:absolute;left:-15px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--mute)}#ai li b{font-weight:500}#ai-s>.note{margin-top:18px;text-wrap:pretty}#ai a{color:inherit;text-underline-offset:3px}#ai-4{padding-left:34px}#ai-4 ul{padding-left:0}#ai-4 li:before{left:-15px}#ai-4 .acts{margin-top:14px}#ai-4>.note{margin:10px 0 0;text-wrap:pretty}#ai-4 .warn{color:var(--out)}#ai-4 .ok{color:var(--in)}#ai h4{margin:22px 0 0;font-size:14.5px;font-weight:500}#ai details{margin-top:10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);padding:0 14px}#ai summary{cursor:pointer;padding:12px 0;font-size:14.5px;line-height:1.35}#ai summary small{display:block;color:var(--soft);font-size:13px;padding-top:2px}#ai pre{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;font-family:inherit;color:var(--soft)}#ai details .acts{margin:12px 0 14px}@media(max-width:560px){#ai ul,#ai-4{padding-left:15px}#ai li:before,#ai-4 li:before{left:-13px}}
+#ai ul{list-style:none;margin:0;padding:0 0 0 34px;display:grid;gap:9px}#ai li{position:relative;font-size:14.5px;line-height:1.45;text-wrap:pretty}#ai li:before{content:"";position:absolute;left:-15px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--mute)}#ai li b{font-weight:500}#ai-s>.note{margin-top:18px;text-wrap:pretty}#ai a{color:inherit;text-underline-offset:3px}#ai-4{padding-left:34px}#mo-f{display:flex;gap:8px;margin-top:4px}#mo-f input{flex:1;min-width:0;-webkit-text-security:disc}#mo-f input:placeholder-shown{-webkit-text-security:none}#mo-n{margin-top:10px}#mo-n:empty{display:none}#ai-s .mo-on{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:16px 20px}.mo-on h3{margin:0}.mo-on .sy svg{width:17px;height:17px}.mo-on .btn{grid-row:1/3;grid-column:2}.mo-on .note{margin:0}@media(max-width:759px){#ai-s .mo-on{grid-template-columns:minmax(0,1fr);padding:0}.mo-on .btn{grid-area:auto;order:1;justify-self:start;padding-left:0}}#ai-s>.note+.note{margin-top:10px}#ai-4 ul{padding-left:0}#ai-4 li:before{left:-15px}#ai-4 .acts{margin-top:14px}#ai-4>.note{margin:10px 0 0;text-wrap:pretty}#ai-4 .warn{color:var(--out)}#ai-4 .ok{color:var(--in)}#ai h4{margin:22px 0 0;font-size:14.5px;font-weight:500}#ai details{margin-top:10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);padding:0 14px}#ai summary{cursor:pointer;padding:12px 0;font-size:14.5px;line-height:1.35}#ai summary small{display:block;color:var(--soft);font-size:13px;padding-top:2px}#ai pre{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 inherit;font-family:inherit;color:var(--soft)}#ai details .acts{margin:12px 0 14px}@media(max-width:560px){#ai ul,#ai-4{padding-left:15px}#ai li:before,#ai-4 li:before{left:-13px}}
 /* окно показателя или цели */
 #mt-top{--pc:var(--ac)}#mt-b{margin-top:4px}#mt-b h3{margin:22px 0 4px}#mt-b>.note{margin-top:14px;text-wrap:pretty}#mt-b .mc+.note{margin:4px 0 8px;min-height:20px}.mc{position:relative;margin-top:14px;touch-action:pan-y}.mc svg{display:block;width:100%;overflow:visible}
 .mr{display:flex;align-items:center;gap:12px;padding:9px 0;min-height:42px;border-bottom:1px solid var(--hair)}.mr>span{flex:1}.mr small{display:block;font-size:12px;color:var(--soft)}.mr b{flex:none;max-width:58%;text-align:right}.mr .ic{margin:-6px -8px -6px -4px}
@@ -542,12 +542,12 @@ button.mpb{display:inline-flex;align-items:center;gap:7px;border:0;padding:2px 4
 
 
 <!-- v — номер выпуска: поднимать при каждом изменении этих файлов. Иначе сервер ещё 10 минут отдаёт старую копию файла к новой странице -->
-<script src="platform.js?v=44"></script>
-<script src="core.js?v=44"></script>
-<script src="money.js?v=44"></script>
-<script src="brands.js?v=44"></script>
-<script src="qr.js?v=44"></script>
-<script src="lang.js?v=44"></script>
+<script src="platform.js?v=45"></script>
+<script src="core.js?v=45"></script>
+<script src="money.js?v=45"></script>
+<script src="brands.js?v=45"></script>
+<script src="qr.js?v=45"></script>
+<script src="lang.js?v=45"></script>
 <script>
 {
 const $ = i => document.getElementById(i), { KINDS, GREENS, REST, shopKey } = Core;
@@ -636,7 +636,9 @@ const RU = L10N.ru = {
   'Could not sign in. Try again.': 'Не удалось войти. Попробуй ещё раз.', 'Sign out': 'Выйти',
   'Accounts': 'Счета', 'Banks and wallets that make up the total. Click one to set its balance or colour, or to remove it.': 'Банки и кошельки, из которых складывается общий баланс. Нажми на счёт, чтобы указать остаток, выбрать цвет или убрать его.',
   'Add account': 'Добавить счёт', 'Remove account': 'Убрать счёт', 'Colour': 'Цвет', 'Pick one, then set its balance and colour.': 'Выбери счёт, потом укажи остаток и цвет.', 'Bank account': 'Счёт в банке', 'balance comes with the statement': 'остаток приходит с выпиской', 'you type the balance once': 'остаток вводишь один раз',
-  'Logo, icon and colour': 'Логотип, иконка и цвет', 'letter, {0}': 'письмо, {0}', 'Auto-sync is on': 'Автосинхронизация работает', 'Auto-sync: waiting for the first letter': 'Автосинхронизация: жду первое письмо', 'Auto-sync: no letters since {0}': 'Автосинхронизация: писем нет с {0}', 'Auto-sync: the letters do not get through': 'Автосинхронизация: письма не доходят', 'today {0}': 'сегодня {0}', ' · not in the statement': ' · нет в выписке', ' · approximate': ' · примерно', ' There was a letter about this payment, but the statement does not have it: the bank may have cancelled it or charged another amount. If it is not needed, delete it.': ' Об этой оплате было письмо, но в выписке её нет: банк мог её отменить или списать другую сумму. Если она лишняя, удали её.', ' Paid in another currency: the exact amount will come with the statement.': ' Оплата в другой валюте: точная сумма придёт с выпиской.', ' Added from a bank letter.': ' Добавлено из письма банка.', 'The balance comes with bank letters, each new one updates it.': 'Остаток приходит в письмах банка, каждое новое его обновляет.', 'Already here from bank letters: {0}. They will not be counted twice.': 'Уже есть по письмам банка: {0}. Второй раз они не посчитаются.', 'From a bank letter: {0}, {1}': 'Из письма банка: {0}, {1}', 'From bank letters: {0}': 'Из писем банков: {0}', 'Bank letters about payments become transactions by themselves, a few minutes after you pay.': 'Письма банка об оплатах сами становятся операциями, через несколько минут после покупки.', 'The letters do not get through right now.': 'Письма сейчас не доходят.', 'Connected. Last news from the mailbox: {0}.': 'Подключено. Последняя весточка из почты: {0}.', ' Letters the app did not understand: {0}.': ' Непонятных писем: {0}.', 'The database does not accept letters yet: its rules need an update.': 'База пока не принимает письма: нужно обновить её правила.', 'The app will make a small script for the new mailbox. Every 5 minutes it passes new bank letters here. It cannot see anything in the app.': 'Приложение сделает маленький скрипт для новой почты. Раз в 5 минут он передаёт сюда новые письма банков. Увидеть что-то в приложении он не может.', 'Get the script': 'Получить скрипт', 'On a computer, sign in to the new mailbox and open {0}.': 'На компьютере войди в новую почту и открой {0}.', 'Delete everything in the window, paste the script and save it: ⌘S or Ctrl+S.': 'Удали всё, что есть в окне, вставь скрипт и сохрани: ⌘S или Ctrl+S.', 'Choose {0} at the top and press Run.': 'Вверху выбери {0} и нажми «Выполнить» (Run).', 'Google will ask for access to the mailbox. On “Google hasn’t verified this app” press Advanced and go on: this is your own script.': 'Google спросит доступ к почте. На экране «Google не проверил это приложение» открой дополнительные настройки и продолжи: это твой собственный скрипт.', 'Copy the script': 'Скопировать скрипт', 'Disconnect': 'Отключить', 'Waiting for the first word from the mailbox. It will show up here by itself.': 'Жду первую весточку из почты. Она появится здесь сама.', 'Letters the app did not understand': 'Письма, которые приложение не поняло', 'Nothing was counted from them. When the app learns such letters, it will take them by itself.': 'Из них ничего не посчитано. Когда приложение научится таким письмам, оно заберёт их само.', ' · sender not confirmed': ' · отправитель не подтверждён', 'Copy the text': 'Скопировать текст', 'Remove the letter': 'Убрать письмо', 'Copied': 'Скопировано', 'Copied. Paste it into the script window.': 'Скопировано. Вставь в окно скрипта.', 'Disconnected. Transactions stay. In the mailbox, run stop or delete the script.': 'Отключено. Операции останутся. В почте запусти stop или удали скрипт.', 'What the app understands now: {0}. Other letters will wait here until it learns them. Names in the bank may differ a little.': 'Что приложение понимает сейчас: {0}. Остальные письма подождут здесь, пока оно им не научится. Названия в банке могут немного отличаться.', 'card payments and the balance': 'оплаты картой и остаток', 'card payments, transfers, cash and the balance': 'оплаты картой, переводы, наличные и остаток', 'nothing from this bank yet': 'от этого банка пока ничего', 'Turn on the balance too ({0}), once a day. Letters about card payments carry it anyway, but this one also catches transfers and cash withdrawals.': 'Включи и остаток ({0}), раз в день. В письмах об оплате картой он и так есть, но этот учтёт ещё переводы и снятие наличных.', 'Main currency': 'Основная валюта', 'Main currency: {0}': 'Основная валюта: {0}', 'Totals, charts and spending are shown in it. Each payment is converted at the rate of its own day, balances at today’s rate.': 'В ней показаны итоги, графики и траты. Каждый платёж пересчитан по курсу своего дня, остатки — по сегодняшнему.', 'Count other currencies too': 'Учитывать и другие валюты', 'Exchange rate': 'Курс обмена', 'Available balance now, {0}': 'Доступный остаток сейчас, {0}', '{0}: account currency': '{0}: валюта счёта', '{0}: choose a card': '{0}: выбери карту', 'monobank Black': 'monobank чёрная', 'monobank White': 'monobank белая', 'The file does not say which card it is from. Choose it:': 'В файле не сказано, с какой он карты. Выбери её:', 'The app knew the card by what is already here. If it is wrong, choose the other one:': 'Карта узнана по тому, что здесь уже есть. Если это не она, выбери другую:', 'Choose the card': 'Выбери карту', 'Rate that day, {0} for {1}': 'Курс в тот день, {0} за {1}', ' Skipped {0}: a savings pocket or another currency.': ' Пропущено {0}: копилка или другая валюта.', 'Popular': 'Популярные', 'Loading past rates: {0} left. Until then those days use today’s rate.': 'Загружаю прошлые курсы, осталось: {0}. Пока эти дни посчитаны по сегодняшнему курсу.', 'Could not load the rates for {0}. Those days use today’s rate for now, the app will try again later.': 'Не удалось загрузить курсы, не хватает: {0}. Пока эти дни посчитаны по сегодняшнему курсу, позже попробую ещё раз.', 'No rate for this currency yet. Try again later.': 'Для этой валюты пока нет курса. Попробуй позже.', 'More currencies': 'Другие валюты', 'Currency or country': 'Валюта или страна', 'Find a currency': 'Найти валюту', 'already added': 'уже открыт', 'No such currency.': 'Такой валюты нет.', 'Find an icon': 'Найти иконку', 'No such icon. Try another word.': 'Такой иконки нет. Попробуй другое слово.', 'Back': 'Назад', 'Sierra Leonean Leone': 'Леоне Сьерра-Леоне', 'Caribbean Guilder': 'Карибский гульден', 'Icon and colour': 'Иконка и цвет', 'Those without a logo of their own get this icon too.': 'Эта иконка будет и у тех, у кого нет своего логотипа.', 'Food and drink': 'Еда и напитки', 'Shopping': 'Покупки', 'Around the house': 'Дом', 'Transport and travel': 'Транспорт и поездки', 'Health and beauty': 'Здоровье и красота', 'Free time': 'Досуг', 'Electronics': 'Электроника', 'Nature': 'Природа', 'Study and work': 'Учёба и работа', 'Money': 'Деньги', 'People and pets': 'Люди и животные', 'Logo': 'Логотип', 'Icon': 'Иконка', 'Find a logo': 'Найти логотип', 'Choose automatically': 'Подобрать автоматически', 'Automatic': 'Автоматически', 'Own colour': 'Свой цвет', 'Logo of {0}': 'Логотип {0}', 'Icon of the category': 'Иконка категории', 'No such logo yet. Pick an icon instead.': 'Такого логотипа пока нет. Можно выбрать иконку.',
+  'Logo, icon and colour': 'Логотип, иконка и цвет', 'letter, {0}': 'письмо, {0}', 'Auto-sync is on': 'Автосинхронизация работает', 'Auto-sync: waiting for the first letter': 'Автосинхронизация: жду первое письмо', 'Auto-sync: no letters since {0}': 'Автосинхронизация: писем нет с {0}', 'Auto-sync: the letters do not get through': 'Автосинхронизация: письма не доходят', 'today {0}': 'сегодня {0}', ' · not in the statement': ' · нет в выписке', ' · approximate': ' · примерно', ' There was a letter about this payment, but the statement does not have it: the bank may have cancelled it or charged another amount. If it is not needed, delete it.': ' Об этой оплате было письмо, но в выписке её нет: банк мог её отменить или списать другую сумму. Если она лишняя, удали её.', ' Paid in another currency: the exact amount will come with the statement.': ' Оплата в другой валюте: точная сумма придёт с выпиской.', ' Added from a bank letter.': ' Добавлено из письма банка.', 'The balance comes with bank letters, each new one updates it.': 'Остаток приходит в письмах банка, каждое новое его обновляет.', 'Already here from bank letters: {0}. They will not be counted twice.': 'Уже есть по письмам банка: {0}. Второй раз они не посчитаются.', 'From a bank letter: {0}, {1}': 'Из письма банка: {0}, {1}', 'From bank letters: {0}': 'Из писем банков: {0}', 'Bank letters about payments become transactions by themselves, a few minutes after you pay.': 'Письма банка об оплатах сами становятся операциями, через несколько минут после покупки.', 'The letters do not get through right now.': 'Письма сейчас не доходят.', 'Connected. Last news from the mailbox: {0}.': 'Подключено. Последняя весточка из почты: {0}.', ' Letters the app did not understand: {0}.': ' Непонятных писем: {0}.', 'The database does not accept letters yet: its rules need an update.': 'База пока не принимает письма: нужно обновить её правила.', 'The app will make a small script for the new mailbox. Every 5 minutes it passes new bank letters here. It cannot see anything in the app.': 'Приложение сделает маленький скрипт для новой почты. Раз в 5 минут он передаёт сюда новые письма банков. Увидеть что-то в приложении он не может.', 'Get the script': 'Получить скрипт', 'On a computer, sign in to the new mailbox and open {0}.': 'На компьютере войди в новую почту и открой {0}.', 'Delete everything in the window, paste the script and save it: ⌘S or Ctrl+S.': 'Удали всё, что есть в окне, вставь скрипт и сохрани: ⌘S или Ctrl+S.', 'Choose {0} at the top and press Run.': 'Вверху выбери {0} и нажми «Выполнить» (Run).', 'Google will ask for access to the mailbox. On “Google hasn’t verified this app” press Advanced and go on: this is your own script.': 'Google спросит доступ к почте. На экране «Google не проверил это приложение» открой дополнительные настройки и продолжи: это твой собственный скрипт.', 'Copy the script': 'Скопировать скрипт', 'Disconnect': 'Отключить', 'Waiting for the first word from the mailbox. It will show up here by itself.': 'Жду первую весточку из почты. Она появится здесь сама.', 'Letters the app did not understand': 'Письма, которые приложение не поняло', 'Nothing was counted from them. When the app learns such letters, it will take them by itself.': 'Из них ничего не посчитано. Когда приложение научится таким письмам, оно заберёт их само.', ' · sender not confirmed': ' · отправитель не подтверждён', 'Copy the text': 'Скопировать текст', 'Remove the letter': 'Убрать письмо', 'Copied': 'Скопировано', 'Copied. Paste it into the script window.': 'Скопировано. Вставь в окно скрипта.', 'Disconnected. Transactions stay. In the mailbox, run stop or delete the script.': 'Отключено. Операции останутся. В почте запусти stop или удали скрипт.', 'What the app understands now: {0}. Other letters will wait here until it learns them. Names in the bank may differ a little.': 'Что приложение понимает сейчас: {0}. Остальные письма подождут здесь, пока оно им не научится. Названия в банке могут немного отличаться.', 'card payments and the balance': 'оплаты картой и остаток', 'card payments, transfers, cash and the balance': 'оплаты картой, переводы, наличные и остаток', 'nothing from this bank yet': 'от этого банка пока ничего', 'Turn on the balance too ({0}), once a day. Letters about card payments carry it anyway, but this one also catches transfers and cash withdrawals.': 'Включи и остаток ({0}), раз в день. В письмах об оплате картой он и так есть, но этот учтёт ещё переводы и снятие наличных.', 'Main currency': 'Основная валюта', 'Main currency: {0}': 'Основная валюта: {0}', 'Totals, charts and spending are shown in it. Each payment is converted at the rate of its own day, balances at today’s rate.': 'В ней показаны итоги, графики и траты. Каждый платёж пересчитан по курсу своего дня, остатки — по сегодняшнему.', 'Count other currencies too': 'Учитывать и другие валюты', 'Exchange rate': 'Курс обмена', 'Available balance now, {0}': 'Доступный остаток сейчас, {0}', '{0}: account currency': '{0}: валюта счёта', '{0}: choose a card': '{0}: выбери карту',
+  'updated {0}': 'обновлено {0}', 'Auto-sync: monobank does not accept the key': 'Автосинхронизация: monobank не принимает ключ', 'Auto-sync: no news since {0}': 'Автосинхронизация: новостей нет с {0}', 'monobank sends the balance itself while the app is open.': 'Остаток monobank присылает сам, пока приложение открыто.', 'Get a key from monobank': 'Получи ключ в monobank', 'Open {0} and scan the code there with your phone. If the page is open on the phone, tap the code. Confirm in monobank.': 'Открой {0} и отсканируй телефоном код на странице. Если страница открыта на самом телефоне, нажми на код. Подтверди вход в monobank.', 'Press {0}. If it asks for a name, any will do.': 'Нажми {0}. Если попросит название, подойдёт любое.', 'Press {0}. It can be copied only once. If it gets lost, just make a new one.': 'Нажми {0}. Скопировать его можно только один раз. Если потеряется, просто сделай новый.', 'Leave {0} off: the app only reads.': '{0} оставь выключенными: приложение только читает.', 'Paste the key here': 'Вставь ключ сюда', 'The bank answers once a minute, so the first load takes a few minutes and brings the last 31 days. For older payments import a statement: nothing will be counted twice.': 'Банк отвечает раз в минуту, поэтому первая загрузка займёт несколько минут и принесёт операции за 31 день. Для более старых оплат загрузи выписку: дважды ничего не посчитается.', 'New payments come as soon as you open the app and while it is open. Cards are told apart by themselves.': 'Новые оплаты приходят, когда открываешь приложение, и пока оно открыто. Карты различаются сами.', 'With this key anyone can see your accounts, so do not send it to anybody. It is kept in your own database and is not in the backup file. To cancel it, press {0} at api.monobank.ua.': 'С этим ключом любой увидит твои счета, поэтому никому его не отправляй. Он лежит в твоей личной базе, в файл резервной копии не попадает. Чтобы отменить ключ, нажми {0} на api.monobank.ua.', 'From monobank: {0}, {1}': 'Из monobank: {0}, {1}', 'From monobank: {0}': 'Из monobank: {0}', 'monobank does not accept the key.': 'monobank не принимает ключ.', 'monobank is connected.': 'monobank подключён.', 'Connected. Last answer from monobank: {0}.': 'Подключено. Последний ответ monobank: {0}.', 'Connected. Waiting for the first answer from monobank.': 'Подключено. Жду первый ответ от monobank.', 'Key from monobank': 'Ключ из monobank', 'Connect': 'Подключить', 'Make a new one and paste it here.': 'Сделай новый и вставь его сюда.', 'Loading transactions: {0}.': 'Загружаю операции: {0}.', 'Disconnected. Transactions stay.': 'Отключено. Операции остаются.', 'monobank gives your payments to the app directly, without letters.': 'monobank отдаёт оплаты приложению напрямую, без писем.', 'This does not look like a key. Copy it again at api.monobank.ua.': 'Это не похоже на ключ. Скопируй его ещё раз на api.monobank.ua.', 'Asking monobank…': 'Спрашиваю monobank…', 'monobank does not accept this key. Copy it again or make a new one.': 'monobank не принимает этот ключ. Скопируй его ещё раз или сделай новый.', 'monobank asks to wait. Try again in a minute.': 'monobank просит подождать. Попробуй ещё раз через минуту.', 'No answer from monobank. Check the connection and try again.': 'monobank не отвечает. Проверь интернет и попробуй ещё раз.',
+  'monobank Black': 'monobank чёрная', 'monobank White': 'monobank белая', 'The file does not say which card it is from. Choose it:': 'В файле не сказано, с какой он карты. Выбери её:', 'The app knew the card by what is already here. If it is wrong, choose the other one:': 'Карта узнана по тому, что здесь уже есть. Если это не она, выбери другую:', 'Choose the card': 'Выбери карту', 'Rate that day, {0} for {1}': 'Курс в тот день, {0} за {1}', ' Skipped {0}: a savings pocket or another currency.': ' Пропущено {0}: копилка или другая валюта.', 'Popular': 'Популярные', 'Loading past rates: {0} left. Until then those days use today’s rate.': 'Загружаю прошлые курсы, осталось: {0}. Пока эти дни посчитаны по сегодняшнему курсу.', 'Could not load the rates for {0}. Those days use today’s rate for now, the app will try again later.': 'Не удалось загрузить курсы, не хватает: {0}. Пока эти дни посчитаны по сегодняшнему курсу, позже попробую ещё раз.', 'No rate for this currency yet. Try again later.': 'Для этой валюты пока нет курса. Попробуй позже.', 'More currencies': 'Другие валюты', 'Currency or country': 'Валюта или страна', 'Find a currency': 'Найти валюту', 'already added': 'уже открыт', 'No such currency.': 'Такой валюты нет.', 'Find an icon': 'Найти иконку', 'No such icon. Try another word.': 'Такой иконки нет. Попробуй другое слово.', 'Back': 'Назад', 'Sierra Leonean Leone': 'Леоне Сьерра-Леоне', 'Caribbean Guilder': 'Карибский гульден', 'Icon and colour': 'Иконка и цвет', 'Those without a logo of their own get this icon too.': 'Эта иконка будет и у тех, у кого нет своего логотипа.', 'Food and drink': 'Еда и напитки', 'Shopping': 'Покупки', 'Around the house': 'Дом', 'Transport and travel': 'Транспорт и поездки', 'Health and beauty': 'Здоровье и красота', 'Free time': 'Досуг', 'Electronics': 'Электроника', 'Nature': 'Природа', 'Study and work': 'Учёба и работа', 'Money': 'Деньги', 'People and pets': 'Люди и животные', 'Logo': 'Логотип', 'Icon': 'Иконка', 'Find a logo': 'Найти логотип', 'Choose automatically': 'Подобрать автоматически', 'Automatic': 'Автоматически', 'Own colour': 'Свой цвет', 'Logo of {0}': 'Логотип {0}', 'Icon of the category': 'Иконка категории', 'No such logo yet. Pick an icon instead.': 'Такого логотипа пока нет. Можно выбрать иконку.',
   'Coral#c': 'Коралловый', 'Apricot#c': 'Абрикосовый', 'Sand#c': 'Песочный', 'Lime#c': 'Салатовый', 'Green#c': 'Зелёный', 'Teal#c': 'Бирюзовый', 'Sky#c': 'Голубой', 'Periwinkle#c': 'Сиреневый', 'Lavender#c': 'Лавандовый', 'Pink#c': 'Розовый', 'Red#c': 'Красный', 'Amber#c': 'Янтарный', 'Lemon#c': 'Лимонный', 'Olive#c': 'Оливковый', 'Forest#c': 'Лесной зелёный', 'Aqua#c': 'Аквамариновый', 'Blue#c': 'Синий', 'Violet#c': 'Фиолетовый', 'Raspberry#c': 'Малиновый', 'Coffee#c': 'Кофейный', 'Chocolate#c': 'Шоколадный', 'Grey#c': 'Серый',
   'Backup': 'Резервная копия',
   'Import backup': 'Импорт резервной копии', 'Cancel': 'Отмена',
@@ -717,7 +719,8 @@ const keep = () => window.claude?.hot?.snapshot?.(() => ({ ...st }));
 
 // операции из писем и из выписок: [[id, операция], …]
 const NOACC = /^(\d{0,6}-)?\d{2,10}\/\d{4}$|^[A-Z]{2}\d{2}\w{8,}/; // номер счёта вместо имени: письмо о переводе без имени
-const banked = () => { const L = [[], []]; for (const doc of Object.values(raw.bank)) for (const x of Object.entries(doc.tx || {})) if (x[1]?.d) L[x[1].ml ? 0 : 1].push(x); return L; };
+const txOf = id => { for (const doc of Object.values(raw.bank)) if (doc.tx?.[id]) return doc.tx[id]; };
+const banked = () => { const L = [[], []]; for (const doc of Object.values(raw.bank)) for (const x of Object.entries(doc.tx || {})) if (x[1]?.d && !x[1].gone) L[x[1].ml ? 0 : 1].push(x); return L; };
 function build() {
   if (!LANG0 && LANGS.includes(raw.settings.plan?.lang) && raw.settings.plan.lang !== LANG) { LANG = LANG0 = raw.settings.plan.lang; relang(); }
   if (!TH0 && raw.settings.plan?.theme && raw.settings.plan.theme !== getTheme()) { TH0 = raw.settings.plan.theme; setTheme(TH0); relang(); }
@@ -725,7 +728,7 @@ function build() {
   for (const c in need) delete need[c];
   goals = raw.settings.goals?.list || []; trips = raw.settings.trips?.list || []; folks = raw.settings.people?.list || []; splits = raw.settings.people?.splits || [];
   const r = raw.settings.rules || {}, own = raw.settings.cats || {};
-  R = { ...r, rules: r.rules || [], inc: r.inc || [], people: r.people || [], me: meN };
+  R = { ...r, rules: r.rules || [], inc: r.inc || [], people: r.people || [], me: [meN, words3(raw.settings.mono?.n)] };
   shops = new Map((raw.settings.shops?.list || []).map(x => [x.s + String(x.n).toLowerCase(), x]));
   names = { raw: new Map(), base: new Map(), amt: raw.settings.amounts?.list || [] }; for (const x of raw.settings.names?.list || []) if (x?.f && x.t) names[x.raw ? 'raw' : 'base'].set(x.f, x.t);
   // категория: имя, цвет и иконка; c0 и i0 — какими они будут без выбранных. Имя, равное английскому исходному, — не своё, его переводим
@@ -1060,7 +1063,7 @@ async function fxFill() {
 const rnum = r => r >= 0.1 || !r ? Number(r).toFixed(2) : String(+Number(r).toPrecision(3)), rateTx = c => { const r = rateB(c), n = r >= 0.1 ? 1 : r >= 0.001 ? 100 : 1e4; return `${cash(n, c)} = ${withSig((r * n).toFixed(2), ysig(BASE))}`; };
 const withSig = (n, y) => /\p{Sc}/u.test(y) ? y + n : n + '\u00a0' + y, cash = (v, cu) => (v < 0 ? '−' : '') + withSig((Number.isInteger(v) ? nf : nf2).format(Math.abs(v)), ysig(cu));
 // когда узнали остаток: из письма — с точным временем, если оно сегодняшнее
-const stamp = c => c.mail ? tr('letter, {0}', mailAt(c.at)) : tr(c.auto ? 'statement, {0}' : c.acc.startsWith('cash') ? 'counted {0}' : 'set {0}', human(c.d));
+const stamp = c => c.api ? tr('updated {0}', mailAt(c.at)) : c.mail ? tr('letter, {0}', mailAt(c.at)) : tr(c.auto ? 'statement, {0}' : c.acc.startsWith('cash') ? 'counted {0}' : 'set {0}', human(c.d));
 const mailAt = at => { const z = new Date(at), d = iso(z); return d === today() ? tr('today {0}', `${p2(z.getHours())}:${p2(z.getMinutes())}`) : human(d); };
 const just = at => new Date(Date.parse(at) - 1).toISOString();
 const CUR0 = ['CZK', 'EUR', 'USD'], curs = () => plan.curs || CUR0, addCur = cu => d => ({ curs: Object.keys(Money.CUR).filter(c => c === cu || (d.curs || CUR0).includes(c)) });
@@ -1092,6 +1095,8 @@ const bankName = id => tr(Money.BANKS[Money.bankId(id)]?.[1] || id), accName = i
 // автосинхронизация счёта через письма банка: ok — письма идут, old — их давно нет, bad — база их не принимает, wait — ни одного ещё не было
 const SYNC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>';
 function syncOf(id) {
+  const M = raw.settings.mono, m = M?.key && (raw.counts[id + '-mono'] || M.s?.[id]);
+  if (m) return mo.bad ? ['bad', tr('Auto-sync: monobank does not accept the key')] : m.at && iso(new Date(m.at)) < Money.shift(today(), -3) ? ['old', tr('Auto-sync: no news since {0}', human(iso(new Date(m.at))))] : ['ok', tr('Auto-sync is on')];
   if (!raw.settings.mail?.on) return null;
   const at = counts.find(c => c.mail && c.acc === id)?.at, d = at && iso(new Date(at));
   if (!at) return id === 'cs' || id === 'ob' ? ['wait', tr('Auto-sync: waiting for the first letter')] : null;
@@ -1187,7 +1192,7 @@ function openAcc(id) {
   const y = syncOf(id); $('c-y').hidden = !y; $('c-y').className = 'sy ' + (y?.[0] || ''); $('c-y').innerHTML = y ? SYNC + esc(y[1]) : '';
   $('c-hw').hidden = !H.length; if (H.length) { const d = Math.round((H.at(-1)[1] - H[0][1]) * 100) / 100; line($('c-ch-w'), H, 120, $('c-gc'), tr('Since {0}: {1}', human(H[0][0]), (d < 0 ? '−' : '+') + fmt(Math.abs(d))), 'var(--ac)', fmt); }
   $('c-h').textContent = accName(cnt); $('c-sv').checked = savs().includes(id); $('c-l').textContent = tr(csh ? 'In the wallet now, {0}' : 'Available balance now, {0}', ysig(c));
-  $('c-n').textContent = x.at?.mail ? tr('The balance comes with bank letters, each new one updates it.') : tr(csh ? 'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.' : Money.BANKS[Money.bankId(cnt)]?.[2] ? '{0} statements carry the balance, so each import updates this on its own.' : 'Česká spořitelna statements carry no balance. Type it once as your bank app shows it, and later imports move it along.', bankName(cnt));
+  $('c-n').textContent = x.at?.api ? tr('monobank sends the balance itself while the app is open.') : x.at?.mail ? tr('The balance comes with bank letters, each new one updates it.') : tr(csh ? 'Count it and type the total. Put 0 if there is none. From then on the app adds and takes away what you log, and shows what is missing at the next count.' : Money.BANKS[Money.bankId(cnt)]?.[2] ? '{0} statements carry the balance, so each import updates this on its own.' : 'Česká spořitelna statements carry no balance. Type it once as your bank app shows it, and later imports move it along.', bankName(cnt));
   $('c-v').value = ''; $('c-v').placeholder = x.set ? String(x.v) : '0'; $('c-d').textContent = x.set ? tr('By the records: {0}', fmt(x.v)) : ''; $('cn').showModal();
   // на телефоне клавиатура закрыла бы палитру: там поле открываем сразу, только если остатка ещё нет
   if (!x.set || matchMedia('(hover:hover)').matches) $('c-v').focus();
@@ -1500,20 +1505,37 @@ const AI = {
     tr('On a computer, open {0} and go to {1}.', czl('Online Banking'), czl('Nastavení → Notifikace')),
     tr('Press {0} and choose {1} over 1 Kč.', czl('Vytvořit notifikace pro transakce'), czl('Všechny transakce')),
     tr('Type the new mailbox in {0} and press {1}.', czl('Emailová adresa'), czl('Uložit'))]],
-}, czl = s => `<b lang="cs">${s}</b>`;
+  mb: ['monobank'], // не письмами, а ключом: своя страница
+}, czl = s => `<b lang="cs">${s}</b>`, en2 = (a, b) => `<b lang="en">${a}</b> (<span lang="uk">${b}</span>)`;
 let aiB = '';
+// страница monobank: пока ключа нет — как его взять и куда вставить, потом — только состояние
+const monoPg = () => {
+  const M = raw.settings.mono, off = `<button type="button" class="btn txt" data-mo="off">${tr('Disconnect')}</button>`, q = mo.q.map(j => esc(accName(j.acc))).join(' · '),
+    form = `<form id="mo-f"><input id="mo-k" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" aria-label="${esc(tr('Key from monobank'))}" placeholder="${esc(tr('Key from monobank'))}"><button class="btn go">${tr('Connect')}</button></form><p class="note" id="mo-n" role="status"></p>` + (M?.key ? `<div class="acts">${off}</div>` : '');
+  return (M?.key && !mo.bad ? `<div class="ais"><div class="mo-on"><h3><span class="sy ok">${SYNC}</span>${tr('Auto-sync is on')}</h3>${off}<p class="note">${monoSt()}${q ? ' ' + tr('Loading transactions: {0}.', q) : ''}</p></div></div>` : aiPg([
+      [tr('Get a key from monobank'), [tr('Open {0} and scan the code there with your phone. If the page is open on the phone, tap the code. Confirm in monobank.', '<a href="https://api.monobank.ua/" target="_blank" rel="noopener">api.monobank.ua</a>'),
+        tr('Press {0}. If it asks for a name, any will do.', en2('Activate token', 'Активувати токен')), tr('Press {0}. It can be copied only once. If it gets lost, just make a new one.', en2('Copy token', 'Скопіювати токен')),
+        tr('Leave {0} off: the app only reads.', en2('API payments', 'Платежі через API'))]],
+      [tr('Paste the key here'), 0, form]]))
+    + `<p class="note">${tr('The bank answers once a minute, so the first load takes a few minutes and brings the last 31 days. For older payments import a statement: nothing will be counted twice.')}</p><p class="note">${tr('New payments come as soon as you open the app and while it is open. Cards are told apart by themselves.')}</p><p class="note">${tr('With this key anyone can see your accounts, so do not send it to anybody. It is kept in your own database and is not in the backup file. To cancel it, press {0} at api.monobank.ua.', en2('Revoke token', 'Відкликати токен'))}</p>`;
+};
+const aiPg = S => `<div class="ais">${S.map(([h, L, x = ''], i) => `<div><h3><i>${i + 1}</i>${h}</h3>${L ? `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${x}</div>`).join('')}</div>`;
 function drawAi() {
   $('ai-b').innerHTML = Object.keys(AI).map(id => `<button type="button" data-b="${id}" aria-pressed="${id === aiB}"${acSt(id)}>${accPic(id, 's')}${esc(bankName(id))}</button>`).join('');
+  if (aiB === 'mb') {
+    $('ai-s').innerHTML = moH = monoPg();
+    return;
+  }
   const [, steps, fwd] = AI[aiB], S = [
     [tr('A separate mailbox'), [tr('Create a new Google account with a new Gmail address, only for bank letters.'), tr('Turn on two-step verification in it.'), tr('One mailbox is enough for all banks. Keep signing in to Aerarium with your usual account.')]],
     [tr('Turn on letters in the bank'), steps()],
     fwd && [tr('Forward the letters to the new mailbox'), [tr('In your main Gmail, open Settings → Forwarding and POP/IMAP, type the new mailbox in the forwarding field and save. Google sends a letter there: click the link in it.'), tr('Then check that forwarding of all mail is off, or everything will go there. A filter will pick the bank letters.'), tr('When the first bank letter comes, open it, press ⋮ → Filter messages like these, create a filter and tick Forward it.')]],
-    [tr('Connect to the app'), 0],
+    [tr('Connect to the app'), 0, `<div id="ai-4">${mailH = mailStep()}</div>`],
   ].filter(Boolean);
-  $('ai-s').innerHTML = `<div class="ais">${S.map(([h, L], i) => `<div><h3><i>${i + 1}</i>${h}</h3>${L ? `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>` : `<div id="ai-4">${mailH = mailStep()}</div>`}</div>`).join('')}</div>
+  $('ai-s').innerHTML = aiPg(S) + `
     <p class="note">${tr('What the app understands now: {0}. Other letters will wait here until it learns them. Names in the bank may differ a little.', tr({ cs: 'card payments and the balance', ob: 'card payments, transfers, cash and the balance' }[aiB] || 'nothing from this bank yet'))}</p>`;
 }
-$('ai').addEventListener('click', e => { const b = e.target.closest('[data-b],[data-m]'); if (!b) return; if (b.dataset.m) mailDo(b); else if (b.dataset.b) { aiB = b.dataset.b; drawAi(); $('ai-b').querySelector(`[data-b="${aiB}"]`).focus(); } });
+$('ai').addEventListener('click', e => { const b = e.target.closest('[data-b],[data-m],[data-mo]'); if (!b) return; if (b.dataset.mo) monoOff(b); else if (b.dataset.m) mailDo(b); else if (b.dataset.b) { aiB = b.dataset.b; drawAi(); drawCfg(); $('ai-b').querySelector(`[data-b="${aiB}"]`).focus(); } });
 $('lead').onclick = e => { if (e.target.id === 'b-imp2') openImp(); };
 // F — операции по месяцам: { '2026-12': { id: операция } }; документ месяца дополняется, а не заменяется
 async function putTx(F) { for (const m of Object.keys(F).sort()) { const ref = db.doc('bank/' + m), s = await ref.get(); if (s.exists) await ref.update({ tx: F[m] }); else await ref.set({ tx: F[m] }); } }
@@ -1553,7 +1575,7 @@ function takeMail() {
 const readMail = m => { try { return m.ok === true && /^\d{4}-\d\d-\d\dT/.test(m.at) ? Core.letter({ from: m.f, x: untag(m.x), at: m.at }, rateOf) : null; } catch { return null; } };
 const odd = () => post.filter(m => !(m.s === 'hello' && !m.f) && !readMail(m)).sort((a, b) => a.at < b.at ? 1 : -1);
 function drawMail() {
-  const h = mailStep(); if (cfgP === 'ai' && $('ai-4') && h !== mailH) $('ai-4').innerHTML = mailH = h; // то же самое не перерисовываем: открытое письмо закрылось бы
+  const h = mailStep(); if (cfgP === 'ai' && aiB !== 'mb' && $('ai-4') && h !== mailH) $('ai-4').innerHTML = mailH = h; // то же самое не перерисовываем: открытое письмо закрылось бы
   if (st.tab === 'cfg' && (!cfgP || cfgP === 'ai')) drawCfg();
 }
 // в списке настроек места на две строки: если есть непонятные письма, важнее они
@@ -1591,13 +1613,97 @@ async function mailDo(b) {
 
 // IM — прочитанные файлы: { name, r } и g, если в файле не сказано, с какой он карты: { ids, c — выбранная карта, sure — узнали её сами }, одна на все файлы этой карты
 let IM = [], freshGone = [];
+// где уже лежит операция monobank: её номер из выписки и из ответа банка может отличаться. Ответ: { m — месяц, id }
+function monoIdx() {
+  const M = new Map(); for (const [m, doc] of Object.entries(raw.bank)) for (const [id, t] of Object.entries(doc.tx || {})) if (/^monobank/.test(t?.x)) { M.set(id, { m, id }); if (t.u) M.set(t.u, { m, id }); }
+  return L => L.map(k => M.get(k)).find(Boolean);
+}
+
+// ---------- автоимпорт monobank: банк сам отдаёт операции по ключу владельца, писем не нужно.
+// settings/mono: { key, n — имя владельца в банке, s: { счёт: { t — до какого времени операции уже здесь, v — остаток тогда } } }
+// На каждый вид запроса банк отвечает раз в минуту. Поэтому сначала одним запросом остатки всех карт, потом операции по очереди — только тех, где остаток другой или давно не смотрели
+const MIN = 61e3, D31 = 31 * 86400, moNew = (key = '') => ({ key, q: [], at: '', wait: 0, bad: 0, busy: 0, A: null });
+let mo = moNew(), moH = '', moT = 0;
+const moGot = k => { try { return Math.min(Date.now(), +localStorage.getItem('mono-' + k) || 0); } catch { return 0; } }, moPut = k => { try { localStorage.setItem('mono-' + k, Date.now()); } catch {} };
+async function monoAsk(path, key, k) {
+  moPut(k); const r = await fetch('https://api.monobank.ua/personal/' + path, { headers: { 'X-Token': key }, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw Object.assign(new Error('monobank: ' + r.status), { st: r.status }); return r.json();
+}
+// запись в общей очереди, но об ошибке узнаёт и тот, кто ждёт
+const inLine = fn => { const p = queue.then(fn); queue = p.catch(() => {}); return p; };
+function monoOn() {
+  const key = raw.settings.mono?.key || ''; if (key !== mo.key) mo = moNew(key); clearTimeout(moT);
+  if (!key || mo.busy || mo.bad || !ready || document.hidden) return;
+  const now = Date.now(), info = moGot('i') + (mo.A ? 2 * MIN : MIN), ops = mo.q.length ? moGot('s') + MIN : Infinity;
+  moT = setTimeout(monoStep, Math.max(0, mo.wait - now, Math.min(info, ops) - now));
+}
+async function monoStep() {
+  const X = mo, ops = X.q.length && Date.now() >= moGot('s') + MIN - 50; if (!X.key || X.busy || document.hidden) return; X.busy = 1;
+  try {
+    if (ops) { const j = X.q[0], from = j.to - D31; await monoTake(X, j, from, await monoAsk(`statement/${encodeURIComponent(j.id)}/${from}/${j.to}`, X.key, 's')); }
+    else await monoInfo(X, await monoAsk('client-info', X.key, 'i'));
+    X.wait = 0;
+  } catch (e) {
+    if (e?.st === 401 || e?.st === 403) X.bad = 1; else { X.wait = Date.now() + MIN + Math.random() * 5e3; if (ops && e?.st !== 429) X.q.push(X.q.shift()); }
+    if (e?.st !== 429) console.warn('monobank', e?.st || e?.name);
+  }
+  X.busy = 0; if (mo !== X) return; monoOn(); drawMono(); money();
+}
+// остатки всех карт; заодно видно, у каких карт спрашивать операции
+async function monoInfo(X, info) {
+  const at = new Date().toISOString(), t = Math.floor(Date.now() / 1e3), L = Core.monoAccs(info, c => !!Money.CUR[c]), S = raw.settings.mono?.s || {}, nw = L.filter(a => !raw.counts[a.acc + '-mono']).map(a => a.acc);
+  await inLine(async () => {
+    if (mo !== X) return;
+    for (const { acc, v } of L) { const id = acc + '-mono', c = raw.counts[id], last = Money.balance(acc, [], counts).at; if (!c || c.v !== v || last?.id !== id || c.d !== today() || Date.now() - Date.parse(c.at) > 9e5) await db.doc('counts/' + id).set({ acc, v, d: today(), at, api: 1 }); }
+    if (nw.length) await putAcc(nw); // карту, которую убрали из списка, обратно не возвращаем
+    if (info.name && info.name !== raw.settings.mono?.n) await db.doc('settings/mono').update({ n: String(info.name).slice(0, 80) });
+  });
+  if (mo !== X) return; X.A = L; X.at = at;
+  const due = L.filter(a => { const s = S[a.acc]; return !X.q.some(j => j.acc === a.acc) && (!s || s.v !== a.v || t - s.t > 6 * 3600); }).sort((a, b) => (S[a.acc]?.v === a.v) - (S[b.acc]?.v === b.v));
+  X.q.push(...due.map(a => ({ ...a, t, to: t, from: S[a.acc]?.t || t - D31, n: 0 })));
+}
+async function monoTake(X, j, from, list) {
+  if (!Array.isArray(list)) throw new Error('not a list'); if (mo !== X) return;
+  const x = Money.BANKS[Money.bankId(j.acc)][0], cu = Money.curOf(j.acc), { tx, alt } = Core.monoApi(list, x, cu, c => !!Money.CUR[c]), at = monoIdx(), F = {}, add = [], here = new Set(), put = (m, id, t) => { (F[m] ||= {})[id] = t; };
+  for (const [id, t] of Object.entries(tx)) {
+    const k = at([id, t.u, ...alt[id]]), was = k && raw.bank[k.m].tx[k.id]; if (k) here.add(k.id); else add.push([id, t]);
+    // уже есть и ничего не изменилось; из выписки — тоже не трогаем, если карта выбрана верно
+    if (was && was.x === x && !was.gone && (!was.u || was.u === t.u && !was.h === !t.h)) continue;
+    put(k?.m || t.d.slice(0, 7), k?.id || id, was?.gone ? { ...t, gone: 0 } : t);
+  }
+  // оплата ждала проведения, а теперь банк её не показывает: значит, отменена
+  const full = list.length < 500, old = Math.min(...list.map(z => z.time)), lo = new Date((full ? from : old) * 1e3).toISOString(), hi = new Date(j.to * 1e3).toISOString();
+  for (const [m, doc] of Object.entries(raw.bank)) for (const [id, t] of Object.entries(doc.tx || {})) if (t?.h && !t.gone && t.x === x && (t.cu || 'CZK') === cu && t.at > lo && t.at < hi && !here.has(id)) put(m, id, { gone: 1 });
+  const next = full ? from > j.from ? from : 0 : old, more = next && ++j.n < 14;
+  await inLine(async () => { if (mo !== X) return; await putTx(F); if (!more) await db.doc('settings/mono').update({ s: { [j.acc]: { t: j.t, v: j.v } } }); });
+  if (mo !== X) return; if (more) j.to = next; else X.q = X.q.filter(q => q !== j);
+  if (add.length) { const [i0, z] = add[0]; toast(add.length === 1 ? tr('From monobank: {0}, {1}', Core.sort(i0, { ...z, a: z.a ?? z.f }, R, null, shops, names).n, cash(z.a ?? z.f, cu)) : tr('From monobank: {0}', nops(add.length))); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) monoOn(); });
+// что написано о подключении: коротко — для списка настроек
+const monoSt = brief => { const M = raw.settings.mono, at = mo.at || Object.keys(M?.s || {}).map(a => raw.counts[a + '-mono']?.at).filter(Boolean).sort().at(-1);
+  return !M?.key ? '' : mo.bad ? tr('monobank does not accept the key.') : brief ? tr('monobank is connected.') : at ? tr('Connected. Last answer from monobank: {0}.', mailAt(at)) : tr('Connected. Waiting for the first answer from monobank.'); };
+function drawMono() { if (st.tab !== 'cfg') return; if (cfgP === 'ai' && aiB === 'mb') { const h = monoPg(); if (h !== moH) $('ai-s').innerHTML = moH = h; } if (!cfgP || cfgP === 'ai') drawCfg(); }
+// ключ сначала проверяем у банка и только потом записываем
+$('ai').addEventListener('submit', async e => {
+  if (e.target.id !== 'mo-f') return; e.preventDefault(); const key = $('mo-k').value.trim(), b = e.target.querySelector('button'), say = k => { if ($('mo-n')) $('mo-n').textContent = k ? tr(k) : ''; }; if (!key) return $('mo-k').focus();
+  if (!/^[\w+/=-]{20,200}$/.test(key)) return say('This does not look like a key. Copy it again at api.monobank.ua.');
+  if (!db || !ready) return say('Something went wrong. Try again.'); b.disabled = true; say('Asking monobank…'); let info;
+  try { info = await monoAsk('client-info', key, 'i'); if (!Array.isArray(info?.accounts)) throw new Error('no accounts'); } catch (x) { b.disabled = false; return say(x?.st === 401 || x?.st === 403 ? 'monobank does not accept this key. Copy it again or make a new one.' : x?.st === 429 ? 'monobank asks to wait. Try again in a minute.' : 'No answer from monobank. Check the connection and try again.'); }
+  if (!await save(() => db.doc('settings/mono').set({ key }))) { b.disabled = false; return say(''); }
+  raw.settings.mono = { key }; const X = mo = moNew(key); X.busy = 1; clearTimeout(moT); toast(tr('monobank is connected.'));
+  try { await monoInfo(X, info); } catch (x) { console.error('monobank', x); } X.busy = 0; if (mo === X) { monoOn(); drawMono(); money(); }
+});
+async function monoOff(b) { b.disabled = true; if (await save(() => db.doc('settings/mono').set({}))) { raw.settings.mono = {}; mo = moNew(); clearTimeout(moT); toast(tr('Disconnected. Transactions stay.')); } b.disabled = false; drawMono(); money(); }
+
 async function read(files) {
   IM = []; const has = c => !!Money.CUR[c], G = [];
   for (const f of files) {
     let r = null; try { r = Core.parse(await f.arrayBuffer(), has); } catch {}
+    if (r?.alt) { const at = monoIdx(); r.tx = Object.fromEntries(Object.entries(r.tx).map(([id, t]) => [at([id, ...r.alt[id]])?.id || id, t])); }
     const x = { name: f.name, r }; IM.push(x); if (!r?.pick) continue;
     // карту узнаём сами, если её операции уже есть или остаток перед первой операцией совпал с последним известным
-    const ids = Object.keys(r.tx), old = Object.entries(r.tx).map(([id, t]) => raw.bank[t.d.slice(0, 7)]?.tx?.[id]).find(Boolean), o = r.open, same = o?.v ? r.pick.filter(b => counts.some(c => c.acc === b + ':UAH' && c.d <= o.d && Math.abs(c.v - o.v) < .005)) : [];
+    const ids = Object.keys(r.tx), old = ids.map(txOf).find(Boolean), o = r.open, same = o?.v ? r.pick.filter(b => counts.some(c => c.acc === b + ':UAH' && c.d <= o.d && Math.abs(c.v - o.v) < .005)) : [];
     x.g = G.find(g => ids.some(id => g.ids.has(id))); if (!x.g) G.push(x.g = { ids: new Set(), c: '' }); for (const id of ids) x.g.ids.add(id);
     if (!x.g.c) x.g.sure = !!(x.g.c = old ? Money.bankOf(old.x) : same.length === 1 ? same[0] : '');
   }
@@ -1609,7 +1715,7 @@ function drawImp() {
     if (!r) { out.push(`<p><b>${esc(name)}</b>: ${tr('format not recognised. It needs a transaction CSV from George, ČSOB, UniCredit, Revolut or monobank.')}</p>`); continue; }
     const ds = Object.values(r.tx).map(t => t.d).sort(), ids = [], x = g?.c && Money.BANKS[g.c][0], B = Object.entries(r.bals); if (g && !x) ask = 1;
     for (const [id, t] of Object.entries(r.tx)) {
-      const m = t.d.slice(0, 7), was = raw.bank[m]?.tx?.[id]; if (was && (!x || was.x === x) || fresh[m]?.[id]) continue;
+      const was = txOf(id), m = (was || t).d.slice(0, 7); if (was && (!x || was.x === x) || fresh[m]?.[id]) continue;
       (fresh[m] ||= {})[id] = x ? { ...t, x } : t; n++; if (!was) { ids.push(id); continue; }
       // в прошлый раз выбрали не ту карту: операции переезжают, остаток от этой выписки там больше не нужен
       moved++; const acc = Money.accOf(was), c = raw.counts[acc + '-auto']; if (c && B.some(([, b]) => b.d === c.d && b.v === c.v)) freshGone.push(acc + '-auto');
@@ -1663,7 +1769,8 @@ addEventListener('claude:export', e => e.detail.setRows('#list', table()));
 // ---------- настройки: список по группам, у каждой настройки своя страница. t — название, d — текст на странице, s — строка под названием в списке,
 // w — слова для поиска, которых нет в названии и описании, ks — фразы внутри страницы, по которым её тоже находят; go — открыть окно вместо страницы;
 // btn — кнопки прямо в строке: такой настройке страница не нужна
-let meT = '', meN = []; // почта того, кто вошёл, и слова его имени: по ним узнаём переводы самому себе
+let meT = '', meN = []; // почта того, кто вошёл, и слова его имени: по ним узнаём переводы самому себе. Второе имя — как оно записано в monobank
+const words3 = s => String(s || '').toLowerCase().split(/\s+/).filter(w => w.length > 2);
 const cfSeg = (p, L, on) => `<div class="seg" role="group" aria-label="${esc(tr(CFI[p].t))}">${L.map(([k, h, n, a = '']) => `<button type="button" data-k="${p}:${k}" aria-pressed="${k === on}" aria-label="${esc(n)}" title="${esc(n)}"${a}>${h}</button>`).join('')}</div>`, cfBtn = (k, n) => `<button type="button" class="btn" data-k="do:${k}">${esc(tr(n))}</button>`;
 const CFI = {
   lang: { i: 'languages', c: '#85b7d6', t: 'Language', s: () => LNAME[LANG], btn: () => cfSeg('lang', LANGS.map(l => [l, l.toUpperCase(), LNAME[l], ` lang="${l}"`]), LANG), w: 'english čeština українська русский перевод переклад překlad translation' },
@@ -1674,7 +1781,7 @@ const CFI = {
   safe: { i: 'calculator', c: '#9ccfa4', t: 'Safe to spend', s: () => { const v = $('s-v').textContent, n = $('s-n').textContent; return v === '—' ? n : `${v} ${n}`; }, ks: ['Can I afford it? Price, Kč', 'Keep untouched', 'Reserve'], w: 'cushion budget buy подушка бюджет покупка купівля polštář rozpočet nákup', go: () => $('safe').click() },
   names: { i: 'store', c: '#e0a98a', t: 'Names and logos', s: () => tr('How shops and people are shown'), ks: ['Paid to', 'Received from'], w: 'merchant payer rename merge icon colour магазин контрагент переименовать объединить иконка цвет перейменувати об’єднати колір obchod přejmenovat sloučit ikona barva' },
   cats: { i: 'tag', c: '#cf9dbd', t: 'Categories', s: () => tr('Names, icons and colours'), ks: ['Add category', 'Spending', 'Income'], w: 'иконка іконка ikona' },
-  ai: { i: 'mail', c: '#85b7d6', t: 'Auto import', d: 'Bank letters about payments become transactions by themselves, a few minutes after you pay.', s: () => mailSt(), w: 'email gmail sync george csob unicredit синхронизация почта письма пошта листи synchronizace dopisy' },
+  ai: { i: 'mail', c: '#85b7d6', t: 'Auto import', d: 'Bank letters about payments become transactions by themselves, a few minutes after you pay.', s: () => [raw.settings.mail?.key || !raw.settings.mono?.key ? mailSt() : '', monoSt(1)].filter(Boolean).join(' '), w: 'email gmail sync george csob unicredit monobank mono token key api ключ токен синхронизация почта письма пошта листи synchronizace dopisy' },
   imp: { i: 'landmark', c: '#9ccfa4', t: 'Import a statement', s: () => tr('A CSV file from your bank'), w: 'george csob unicredit revolut monobank загрузить завантажити nahrát', btn: () => cfBtn('imp', 'Import'), ks: ['A CSV file from your bank'] },
   csv: { i: 'file-text', c: '#8cc7b5', t: 'Export transactions', s: () => tr('CSV for Excel or Google Sheets'), btn: () => cfBtn('csv', 'Export'), ks: ['CSV for Excel or Google Sheets'], w: 'download скачать таблица завантажити таблиця stáhnout tabulka' },
   bk: { i: 'vault', c: '#9aa6b2', t: 'Backup', s: () => tr('Everything in one JSON file'), btn: () => cfBtn('bkx', 'Export') + cfBtn('bki', 'Import'), ks: ['Everything in one JSON file', 'Export', 'Import'], w: 'restore восстановить бэкап відновити бекап obnovit' },
@@ -1707,7 +1814,7 @@ function drawCfg() {
   const x = CFI[cfgP], q = $('cf-q').value.trim(); $('cf-0').hidden = !!x; $('cf-p').hidden = !x;
   if (!x) { const G = q ? cfFind(q).filter(g => g[1].length) : CFG.map(([t, L]) => [t, L.map(cfRow)]);
     $('cf-l').classList.toggle('cols', !q); put($('cf-l'), G.map(([t, L]) => `<section>${t ? `<h2>${tr(t)}</h2>` : ''}<div class="cfl">${L.join('')}</div></section>`).join('') || `<p class="note" role="status">${tr('Nothing found.')}</p>`); return; }
-  $('cf-h').textContent = tr(x.t); $('cf-n').textContent = cfgP === 'ai' && raw.settings.mail?.on ? mailSt(1) : x.d ? tr(x.d) : ''; $('cf-n').hidden = !x.d;
+  $('cf-h').textContent = tr(x.t); $('cf-n').textContent = cfgP === 'ai' && aiB === 'mb' ? mo.bad ? monoSt() + ' ' + tr('Make a new one and paste it here.') : tr('monobank gives your payments to the app directly, without letters.') : cfgP === 'ai' && raw.settings.mail?.on ? mailSt(1) : x.d ? tr(x.d) : ''; $('cf-n').hidden = !x.d;
   for (const e of $('cf-p').querySelectorAll('[data-cp]')) e.hidden = !e.dataset.cp.split(' ').includes(cfgP);
   if (cfgP === 'base') drawBase();
   if (cfgP === 'accs') put($('banks'), bals.map(accRow).join(''));
@@ -1722,7 +1829,7 @@ function showCfg(p, sub = '') {
   cfgP = p;
   if (p === 'base') $('ba-q').value = '';
   if (p === 'names' || p === 'cats') { openCp = ''; $('s-q').value = p === 'names' ? sub.slice(1) : ''; tab = p === 'cats' ? sub.startsWith('inc') ? '+' : '-' : sub[0] || '-'; }
-  if (p === 'ai') { aiB ||= banks().map(Money.bankId).find(id => AI[id]) || 'cs'; drawAi(); loadGs(); }
+  if (p === 'ai') { aiB ||= banks().map(Money.bankId).map(id => Money.BANKS[id][4] || id).find(id => AI[id]) || 'cs'; drawAi(); loadGs(); }
   drawCfg(); scrollTo(0, p ? 0 : cfgY); (p ? $('cf-h') : [...$('cf-l').querySelectorAll('[data-k]')].find(x => x.dataset.k === cfgK) || $('cf-l')).focus({ preventScroll: true });
   const r = p === 'cats' && sub && [...$('s-body').querySelectorAll('.cat')].find(x => x.dataset.g + ':' + x.dataset.k === sub); if (r) { r.scrollIntoView({ block: 'center' }); r.classList.add('hit'); }
 }
@@ -1746,7 +1853,7 @@ const cfDo = { imp: () => openImp(), bki: () => $('bk-file').click(), out: b => 
   bkx: async b => { // все коллекции одним JSON, в том же формате, что aerarium-export.json
     if (!db || !downloads) return toast(tr('The database is not available, nothing was saved.')); b.disabled = true;
     try {
-      const C = {}; for (const c of COLS) C[c] = Object.fromEntries((await db.collection(c).get()).docs.map(x => [x.id, x.data()])); delete C.settings.mail; // ключ ящика — не для копии
+      const C = {}; for (const c of COLS) C[c] = Object.fromEntries((await db.collection(c).get()).docs.map(x => [x.id, x.data()])); delete C.settings.mail; delete C.settings.mono; // ключи ящика и monobank — не для копии
       await downloads.save({ filename: `aerarium-${today()}.export.json`, data: JSON.stringify({ exportedAt: today(), source: 'Aerarium', collections: C }, null, 1), mimeType: 'application/json' });
     } catch { toast(tr('Could not export. Try again.')); }
     b.disabled = false; } };
@@ -2786,7 +2893,7 @@ $('li-f').onsubmit = async e => {
   $('li-s').disabled = false;
 };
 function signedIn(u) {
-  $('login').hidden = !!u; meT = u ? u.email || u.displayName || '' : ''; meN = lc(u?.displayName || '').split(/\s+/).filter(w => w.length > 2); if (st.tab === 'cfg') drawCfg(); if (u) return;
+  $('login').hidden = !!u; meT = u ? u.email || u.displayName || '' : ''; meN = words3(u?.displayName); if (st.tab === 'cfg') drawCfg(); if (u) return;
   liLang(); AU.needEmail().then(x => { if (x) { liNote('Enter your email again to finish signing in.'); $('li-e').focus(); } });
 }
 async function start(d) {
@@ -2797,7 +2904,7 @@ async function start(d) {
   try { db = await window.claude?.use?.('db'); } catch {}
   if (!db) { clearTimeout(slow); $('h').textContent = tr('No access to the data'); $('lead').textContent = tr('Could not connect. Check your connection and reload the page.'); return; }
   const got = new Set(), fail = () => { clearTimeout(slow); if (!ready) { $('h').textContent = tr('The data did not load'); $('lead').textContent = tr('Reload the page.'); } };
-  const mark = k => { got.add(k); if (got.size === 5) { ready = 1; clearTimeout(slow); draw(); preview(); fxNow(); claudeOn(); } if (ready) { mailOn(); takeMail(); } };
+  const mark = k => { got.add(k); if (got.size === 5) { ready = 1; clearTimeout(slow); draw(); preview(); fxNow(); claudeOn(); } if (ready) { mailOn(); takeMail(); monoOn(); } };
   for (const c of ['bank', 'manual', 'edits', 'settings', 'counts']) db.collection(c).limit(1000).onSnapshot(s => { raw[c] = Object.fromEntries(s.docs.map(x => [x.id, x.data()])); if (s.docs.length || !s.metadata.fromCache) mark(c); }, fail);
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);

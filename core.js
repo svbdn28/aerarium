@@ -144,8 +144,28 @@ globalThis.Core = (() => {
     Furniture: '5200-5261 5712-5722', Entertainment: '5733 5735 5815-5818 5945-5947 7829-7841 7911-7933 7991-7996 7998 7999', Communication: '4812-4816 4821 4899', Education: '5192 5942 5943 8211-8299',
   }).flatMap(([c, l]) => l.split(' ').map(x => [c, ...x.split('-').map(Number)]));
   const shopCat = m => MCC.find(([, a, b = a]) => m >= a && m <= b)?.[0] || '';
-  // Переводы между своими картами monobank: «З білої картки», «To black card»
-  const MYCARD = /^(?:from|to|з|зі|із|на)\s+(?:black|white|dollar|euro|usd|eur|чорн\S+|біл\S+|долар\S+|євро\S*|гривнев\S+)\s+(?:card|account|картк|рахун)/i;
+  // Переводы между своими картами monobank: «З білої картки», «To black card», и свой депозит
+  const MYCARD = /^(?:from|to|з|зі|із|на)\s+(?:black|white|dollar|euro|usd|eur|чорн\S+|біл\S+|долар\S+|євро\S*|гривнев\S+)\s+(?:card|account|картк|рахун)/i, DEPOSIT = /депозит|deposit|(^|\s)вклад/i, PERCENT = /відсот|процент|interest/i;
+  // Операции monobank из выписки и по ключу. L — от новых к старым: { d, tm: 'мм:сс', a, v — остаток после, fee, fx, oc — сумма и валюта оплаты, text, m — MCC }; по ключу ещё at, id, note, hold.
+  // Одна и та же операция приходит обоими путями, а часовой пояс в них разный, поэтому узнаём её по минутам, сумме и остатку: это t.u, у выписки — и сам номер.
+  // alt — номера, под которыми эта операция могла попасть сюда из выписки в версии 44
+  function monoTx(L, x, cu, has) {
+    const tx = {}, alt = {}, seen = {};
+    for (const [i, z] of L.entries()) {
+      const sum = z.a.toFixed(2) + '|' + z.v.toFixed(2), key = ['mono', cu, z.tm, sum].join('|'), off = L[i + 1] ? z.v - L[i + 1].v - z.a : 0, { text, m, fx, oc } = z; let a = z.a;
+      const who = text.replace(/^(from|to|від|кому|для)\s*:\s*/i, ''), atm = m === 6010 || m === 6011, card = !atm && who === text && !MYCARD.test(text) && ![4829, 6012, 6536, 6537, 6538, 6540].includes(m), own = !atm && !card && (MYCARD.test(text) || DEPOSIT.test(text)), gain = own && a > 0 && PERCENT.test(text);
+      if (z.fee && Math.abs(Math.abs(off) - z.fee) < 0.005) a = Math.round((a + off) * 100) / 100; // комиссия ушла со счёта сверх суммы
+      const t = { d: z.d, a, n: (atm ? (a > 0 ? 'Cash deposit' : 'ATM withdrawal') : /^(transfer to card|переказ на картку)$/i.test(text) ? 'Transfer to card' : who || 'Transaction').slice(0, 120), t: atm ? (a > 0 ? 'Vklad hotovosti' : 'Výběr hotovosti') : own && !gain ? 'Exchange' : card ? 'Platba kartou' : 'Transfer', x };
+      if (gain) t.k = 'inc'; if (card && shopCat(m)) t.b = shopCat(m);
+      // оплата в другой валюте: сколько было в ней, а если это кроны, то курс банка известен точно
+      const far = fx && oc && oc !== cu, s = [atm && text, far && `${Math.abs(fx).toFixed(2)} ${oc}`, z.note].filter(Boolean).join(', '); if (s) t.s = s.slice(0, 120);
+      if (far && oc === 'CZK') t.r = Math.abs(fx / z.a); if (far && atm && has(oc)) t.w = [oc, -fx];
+      const n = seen[key] = (seen[key] || 0) + 1, u = hash(n > 1 ? key + '|' + n : key), id = z.id ? 'm' + hash('mono|' + z.id) : u;
+      if (z.id) { t.u = u; t.at = z.at; t.h = z.hold ? 1 : 0; }
+      tx[id] = abroad(t, cu); alt[id] = (z.was || []).map(w => hash(['mono', cu, w, sum].join('|') + '|1'));
+    }
+    return { tx, alt };
+  }
   // Выписка monobank (CSV с запятыми, заголовки английские или украинские). Валюта счёта — в скобках у суммы.
   // Какая это карта в гривнах, чёрная или белая, в файле не сказано: pick — между чем выбирать, open — остаток перед первой операцией, по нему карту можно узнать
   function mono(rows, has) {
@@ -153,22 +173,27 @@ globalThis.Core = (() => {
     const D = at(/^(date and time|дата)/), N = at(/^(description|деталі)/), A = at(/^(card currency amount|сума в валюті картки)/), V = at(/^(balance|залишок)/), M = head.indexOf('mcc');
     const O = at(/^(operation amount|сума в валюті операції)/), C = at(/^(operation currency|валюта)/), K = at(/^(commission|сума комісі)/), cu = (head[A]?.match(/\(([a-z]{3})\)/)?.[1] || '').toUpperCase();
     if (D < 0 || N < 0 || !cu || !has(cu)) return null;
-    const L = rows.slice(h + 1).map(r => ({ r, at: sp(r[D]), d: day(r[D]), a: num(r[A]), v: num(r[V]) })).filter(x => x.d && isFinite(x.a) && x.a), when = x => x.d + x.at.slice(10), tx = {}, seen = {};
+    const L = rows.slice(h + 1).map(r => { const g = k => k < 0 ? '' : sp(r[k]), w = g(D), oc = g(C).toUpperCase(); return { w, was: [w], tm: w.slice(-5), d: day(w), a: num(g(A)), v: num(g(V)), fee: Math.abs(num(g(K))) || 0, fx: num(g(O)) || 0, oc: /^[A-Z]{3}$/.test(oc) ? oc : '', text: g(N), m: +g(M) }; }).filter(z => z.d && isFinite(z.a) && z.a), when = z => z.d + z.w.slice(10);
     if (L.length > 1 && when(L[0]) < when(L.at(-1))) L.reverse(); // от новых к старым
-    for (const [i, x] of L.entries()) {
-      // ключ одинаков в английском и украинском файле: название в него не входит
-      const g = k => k < 0 ? '' : sp(x.r[k]), key = ['mono', cu, x.at, x.a.toFixed(2), x.v.toFixed(2)].join('|'), fee = Math.abs(num(g(K))) || 0, off = L[i + 1] ? x.v - L[i + 1].v - x.a : 0, fx = num(g(O)), oc = g(C).toUpperCase();
-      const text = g(N), m = +g(M), who = text.replace(/^(from|to|від|кому|для)\s*:\s*/i, ''), atm = m === 6010 || m === 6011, own = MYCARD.test(text), card = !atm && !own && who === text && ![4829, 6012, 6536, 6537, 6538, 6540].includes(m);
-      if (fee && Math.abs(Math.abs(off) - fee) < 0.005) x.a = Math.round((x.a + off) * 100) / 100; // комиссия ушла со счёта сверх суммы
-      const t = { d: x.d, a: x.a, n: atm ? (x.a > 0 ? 'Cash deposit' : 'ATM withdrawal') : /^(transfer to card|переказ на картку)$/i.test(text) ? 'Transfer to card' : who || 'Transaction', t: atm ? (x.a > 0 ? 'Vklad hotovosti' : 'Výběr hotovosti') : own ? 'Exchange' : card ? 'Platba kartou' : 'Transfer', x: 'monobank' };
-      if (card && shopCat(m)) t.b = shopCat(m);
-      // оплата в другой валюте: сколько было в ней, а если это кроны, то курс банка известен точно
-      const far = fx && /^[A-Z]{3}$/.test(oc) && oc !== cu, s = [atm && text, far && `${Math.abs(fx).toFixed(2)} ${oc}`].filter(Boolean).join(', '); if (s) t.s = s.slice(0, 120);
-      if (far && oc === 'CZK') t.r = Math.abs(fx / x.a); if (far && atm && has(oc)) t.w = [oc, -fx];
-      seen[key] = (seen[key] || 0) + 1; tx[hash(key + '|' + seen[key])] = abroad(t, cu);
-    }
     const z = L.at(-1), ok = L.length && isFinite(L[0].v);
-    return { bank: 'monobank', tx, bals: ok ? { ['mb' + (cu === 'CZK' ? '' : ':' + cu)]: { d: L[0].d, v: L[0].v } } : {}, skip: 0, ...(cu === 'UAH' && { pick: ['mk', 'mw'], open: ok && { d: z.d, v: Math.round((z.v - z.a) * 100) / 100 } }) };
+    return { bank: 'monobank', ...monoTx(L, 'monobank', cu, has), bals: ok ? { ['mb' + (cu === 'CZK' ? '' : ':' + cu)]: { d: L[0].d, v: L[0].v } } : {}, skip: 0, ...(cu === 'UAH' && { pick: ['mk', 'mw'], open: ok && { d: z.d, v: Math.round((z.v - z.a) * 100) / 100 } }) };
+  }
+  // ---------- monobank по ключу (api.monobank.ua). Валюты там цифрами, суммы в копейках
+  const ISO = Object.fromEntries('980UAH 840USD 978EUR 203CZK 985PLN 826GBP 756CHF 348HUF 949TRY 946RON 941RSD 752SEK 578NOK 208DKK 981GEL 498MDL 376ILS 784AED 818EGP 764THB 156CNY 124CAD 36AUD 398KZT 360IDR 356INR 977BAM 8ALL 807MKD'.split(' ').map(s => [s.slice(0, -3), s.slice(-3)]));
+  // Счета из ответа банка: [{ acc, id, v — свои деньги, без кредитного лимита }]. В гривнах — чёрная и белая карта, в каждой другой валюте — один счёт
+  function monoAccs(info, has) {
+    const out = {}, TYPE = { black: 'mk', platinum: 'mk', iron: 'mk', white: 'mw' }, L = (info?.accounts || []).filter(a => a?.id && TYPE[a.type] && isFinite(a.balance)).sort((a, b) => (b.type === 'black') - (a.type === 'black'));
+    for (const a of L) { const cu = ISO[a.currencyCode]; if (!cu || !has(cu)) continue; const acc = cu === 'UAH' ? TYPE[a.type] + ':UAH' : 'mb' + (cu === 'CZK' ? '' : ':' + cu); out[acc] ||= { acc, id: String(a.id), v: Math.round(a.balance - (a.creditLimit || 0)) / 100 }; }
+    return Object.values(out);
+  }
+  function monoApi(list, x, cu, has) {
+    const p = n => String(n).padStart(2, 0), L = list.filter(z => z?.id && z.time && z.amount && isFinite(z.balance)).sort((a, b) => b.time - a.time);
+    return monoTx(L.map(z => {
+      const t = new Date(z.time * 1e3), at = t.toISOString(), oc = ISO[z.currencyCode] || '';
+      // в выписке время местное, а по ключу — мировое: перебираем пояса Чехии и Украины, летние и зимние
+      const was = [0, 1, 2, 3].map(h => new Date(z.time * 1e3 + h * 36e5).toISOString()).map(s => `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)} ${s.slice(11, 19)}`);
+      return { id: z.id, at, was, d: `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`, tm: at.slice(14, 19), a: z.amount / 100, v: z.balance / 100, fee: Math.abs(z.commissionRate || 0) / 100, fx: (z.operationAmount || 0) / 100, oc, text: sp(z.description), m: +z.mcc, note: sp(z.comment), hold: !!z.hold };
+    }), x, cu, has);
   }
   function parse(buf, has = c => c === 'CZK') {
     const text = decode(buf).replace(/^\uFEFF/, '');
@@ -273,7 +298,7 @@ globalThis.Core = (() => {
   function sort(id, t, R, e, shops, names) {
     R = { ...R, rules: [...(R.rules || []), ...KNOWN] };
     const own = t.x === 'cash', hay = low(`${t.n} ${t.s || ''}`), find = (L, f) => (L || []).find(r => r[f] && hay.includes(low(r.k)));
-    const mine = !own && R.me?.length > 1 && R.me.every(w => low(t.n).includes(w)); // перевод самому себе
+    const mine = !own && (R.me || []).some(L => L.length > 1 && L.every(w => low(t.n).includes(w))); // перевод самому себе
     const me = (R.people || []).some(p => hay.includes(low(p)));
     let k = t.k, c = t.c || '', by = own ? '' : 'auto';
     if (!k) {
@@ -353,5 +378,5 @@ globalThis.Core = (() => {
     }
     return r;
   }
-  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, fromRows, revolut, letter, pair, tidy, sort, quick, median, month };
+  return { CATS, GREENS, REST, KINDS, shopKey, hash, num, day, parse, monoAccs, monoApi, monoAccs, monoApi, fromRows, revolut, letter, pair, tidy, sort, quick, median, month };
 })();
