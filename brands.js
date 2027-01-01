@@ -191,6 +191,8 @@ globalThis.Brands = (() => {
     playstation: ['PlayStation', '#2f80e0', 'playstation,sony playstation'],
     paypal: ['PayPal', '#2f63d0', 'paypal'],
     revolut: ['Revolut', '#9aa0a6', 'revolut'],
+    monobank: ['monobank', '#8a919c', 'monobank'],
+    monobankw: ['monobank White', '#d3d7dd', 'monobank white'],
     wise: ['Wise', '#8fdc62', 'wise'],
     amazon: ['Amazon', '#ff9900', 'amazon,amzn'],
     aliexpress: ['AliExpress', '#ff4747', 'aliexpress'],

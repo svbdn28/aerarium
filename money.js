@@ -4,8 +4,10 @@ globalThis.Money = (() => {
   const CUR = { CZK: ['Kč', '#d19a3c'], EUR: ['€', '#7c74e0'], USD: ['$', '#4fa36a'], GBP: ['£', '#b0609e'], PLN: ['zł', '#d8556b'], UAH: ['₴', '#d9bb33'], CHF: ['Fr.', '#de5a3f'], HUF: ['Ft', '#3fa79d'] }, TONES = ['#c98a3e', '#6f86dd', '#4f9f8f', '#c0647f', '#8f6fd0', '#7f9f45', '#4b97c4', '#cf6f4d'];
   // остальные валюты мира: код и знак, если он ни с чем не спутается
   'TRY₺ SEK NOK DKK JPY¥ CNY RON CADC$ AED THB฿ AFN ALL AMD֏ AOA ARS AUDA$ AWG AZN₼ BAM BBD BDT৳ BHD BIF BMD BND BOB BRLR$ BSD BTN BWP BYN BZD CDF CLP COP CRC₡ CUP CVE DJF DOP DZD EGP ERN ETB FJD FKP GEL₾ GHS₵ GIP GMD GNF GTQ GYD HKDHK$ HNL HTG IDR ILS₪ INR₹ IQD IRR ISK JMD JOD KES KGS KHR៛ KMF KPW KRW₩ KWD KYD KZT₸ LAK₭ LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT₮ MOP MRU MUR MVR MWK MXNMX$ MYR MZN NAD NGN₦ NIO NPR NZDNZ$ OMR PAB PEN PGK PHP₱ PKR PYG₲ QAR RSD RUB₽ RWF SAR SBD SCR SDG SGDS$ SHP SLE SOS SRD SSP STN SYP SZL TJS TMT TND TOP TTD TWDNT$ TZS UGX UYU UZS VES VND₫ VUV WST XAF XCD XCG XOF XPF YER ZAR ZMW'.split(' ').forEach((s, i) => CUR[s.slice(0, 3)] = [s.slice(3) || s, TONES[i % TONES.length]]);
-  // Счета в банках: [метка в операции (x), название, есть ли остаток в выписке]
-  const BANKS = { cs: ['ČS', 'Česká spořitelna', 0, 'csas'], ob: ['ČSOB', 'ČSOB', 1, 'csob'], uc: ['UniCredit', 'UniCredit Bank', 1, 'unicredit'], rv: ['Revolut', 'Revolut', 1, 'revolut'] };
+  // Счета в банках: [метка в операции (x), название, есть ли остаток в выписке, логотип, чья это карта]
+  // У monobank чёрная и белая карта — два счёта в одной валюте, поэтому у каждой свой код; карты в других валютах — mb:USD, mb:EUR
+  const BANKS = { cs: ['ČS', 'Česká spořitelna', 0, 'csas'], ob: ['ČSOB', 'ČSOB', 1, 'csob'], uc: ['UniCredit', 'UniCredit Bank', 1, 'unicredit'], rv: ['Revolut', 'Revolut', 1, 'revolut'],
+    mk: ['monobank Black', 'monobank Black', 1, 'monobank', 'mb'], mw: ['monobank White', 'monobank White', 1, 'monobankw', 'mb'], mb: ['monobank', 'monobank', 1, 'monobank'] };
   const bankOf = x => Object.keys(BANKS).find(k => BANKS[k][0] === x) || '';
   // Счёт: наличные — cash:<валюта>, банк в кронах — просто его код (rv), банк в другой валюте — rv:EUR
   const curOf = acc => acc.startsWith('cash:') ? acc.slice(5) : acc.split(':')[1] || 'CZK', bankId = acc => acc.split(':')[0];
@@ -19,11 +21,12 @@ globalThis.Money = (() => {
   const key = s => String(s).toLowerCase();
 
   // Какие счета и на сколько меняет операция. Взнос и снятие в банке двигают и кошелёк, перевод между своими счетами — нет
+  // w — что выдал банкомат, если не в валюте счёта: [валюта, сколько]
   // split — моя доля в счёте, который оплатил друг: это трата, но ни один счёт не меняется
   function legs(o) {
     if (o.x === 'split') return [];
     const c = o.cu || 'CZK';
-    if (bankOf(o.x)) return o.k === 'move' && o.atm ? [[accOf(o), amt(o)], ['cash:' + c, -amt(o)]] : [[accOf(o), amt(o)]];
+    if (bankOf(o.x)) return o.k === 'move' && o.atm ? [[accOf(o), amt(o)], o.w ? ['cash:' + o.w[0], o.w[1]] : ['cash:' + c, -amt(o)]] : [[accOf(o), amt(o)]];
     if (o.ex) return [['cash:' + o.ex.fc, -o.ex.fa], ['cash:' + o.ex.tc, o.ex.ta]];
     return o.k === 'move' ? [] : [['cash:' + c, amt(o)]];
   }

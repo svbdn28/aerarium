@@ -137,9 +137,42 @@ globalThis.Core = (() => {
     }
     return { bank: 'Revolut', tx, bals: Object.fromEntries(Object.entries(last).map(([k, x]) => [k, { d: x.d, v: x.v }])), skip };
   }
+  // Категория по коду продавца (MCC): monobank пишет его вместо своей категории
+  const MCC = Object.entries({
+    Groceries: '5300 5411 5422 5441 5451 5462 5499 5921', Restaurants: '5811-5814', Health: '5122 5912 5975-5977 7230 7297 7298 7941 7997 8011-8099',
+    Transport: '3000-3441 4011 4111-4131 4511 4784 4789 5172 5541 5542 5552 7511-7549', 'E-Shop': '5262 5732 5734 5964-5969', Clothes: '5137 5139 5611-5699 5948',
+    Furniture: '5200-5261 5712-5722', Entertainment: '5733 5735 5815-5818 5945-5947 7829-7841 7911-7933 7991-7996 7998 7999', Communication: '4812-4816 4821 4899', Education: '5192 5942 5943 8211-8299',
+  }).flatMap(([c, l]) => l.split(' ').map(x => [c, ...x.split('-').map(Number)]));
+  const shopCat = m => MCC.find(([, a, b = a]) => m >= a && m <= b)?.[0] || '';
+  // Переводы между своими картами monobank: «З білої картки», «To black card»
+  const MYCARD = /^(?:from|to|з|зі|із|на)\s+(?:black|white|dollar|euro|usd|eur|чорн\S+|біл\S+|долар\S+|євро\S*|гривнев\S+)\s+(?:card|account|картк|рахун)/i;
+  // Выписка monobank (CSV с запятыми, заголовки английские или украинские). Валюта счёта — в скобках у суммы.
+  // Какая это карта в гривнах, чёрная или белая, в файле не сказано: pick — между чем выбирать, open — остаток перед первой операцией, по нему карту можно узнать
+  function mono(rows, has) {
+    const h = rows.findIndex(r => r.some(c => sp(c) === 'MCC')), head = (rows[h] || []).map(c => low(sp(c))), at = re => head.findIndex(c => re.test(c));
+    const D = at(/^(date and time|дата)/), N = at(/^(description|деталі)/), A = at(/^(card currency amount|сума в валюті картки)/), V = at(/^(balance|залишок)/), M = head.indexOf('mcc');
+    const O = at(/^(operation amount|сума в валюті операції)/), C = at(/^(operation currency|валюта)/), K = at(/^(commission|сума комісі)/), cu = (head[A]?.match(/\(([a-z]{3})\)/)?.[1] || '').toUpperCase();
+    if (D < 0 || N < 0 || !cu || !has(cu)) return null;
+    const L = rows.slice(h + 1).map(r => ({ r, at: sp(r[D]), d: day(r[D]), a: num(r[A]), v: num(r[V]) })).filter(x => x.d && isFinite(x.a) && x.a), when = x => x.d + x.at.slice(10), tx = {}, seen = {};
+    if (L.length > 1 && when(L[0]) < when(L.at(-1))) L.reverse(); // от новых к старым
+    for (const [i, x] of L.entries()) {
+      // ключ одинаков в английском и украинском файле: название в него не входит
+      const g = k => k < 0 ? '' : sp(x.r[k]), key = ['mono', cu, x.at, x.a.toFixed(2), x.v.toFixed(2)].join('|'), fee = Math.abs(num(g(K))) || 0, off = L[i + 1] ? x.v - L[i + 1].v - x.a : 0, fx = num(g(O)), oc = g(C).toUpperCase();
+      const text = g(N), m = +g(M), who = text.replace(/^(from|to|від|кому|для)\s*:\s*/i, ''), atm = m === 6010 || m === 6011, own = MYCARD.test(text), card = !atm && !own && who === text && ![4829, 6012, 6536, 6537, 6538, 6540].includes(m);
+      if (fee && Math.abs(Math.abs(off) - fee) < 0.005) x.a = Math.round((x.a + off) * 100) / 100; // комиссия ушла со счёта сверх суммы
+      const t = { d: x.d, a: x.a, n: atm ? (x.a > 0 ? 'Cash deposit' : 'ATM withdrawal') : /^(transfer to card|переказ на картку)$/i.test(text) ? 'Transfer to card' : who || 'Transaction', t: atm ? (x.a > 0 ? 'Vklad hotovosti' : 'Výběr hotovosti') : own ? 'Exchange' : card ? 'Platba kartou' : 'Transfer', x: 'monobank' };
+      if (card && shopCat(m)) t.b = shopCat(m);
+      // оплата в другой валюте: сколько было в ней, а если это кроны, то курс банка известен точно
+      const far = fx && /^[A-Z]{3}$/.test(oc) && oc !== cu, s = [atm && text, far && `${Math.abs(fx).toFixed(2)} ${oc}`].filter(Boolean).join(', '); if (s) t.s = s.slice(0, 120);
+      if (far && oc === 'CZK') t.r = Math.abs(fx / x.a); if (far && atm && has(oc)) t.w = [oc, -fx];
+      seen[key] = (seen[key] || 0) + 1; tx[hash(key + '|' + seen[key])] = abroad(t, cu);
+    }
+    const z = L.at(-1), ok = L.length && isFinite(L[0].v);
+    return { bank: 'monobank', tx, bals: ok ? { ['mb' + (cu === 'CZK' ? '' : ':' + cu)]: { d: L[0].d, v: L[0].v } } : {}, skip: 0, ...(cu === 'UAH' && { pick: ['mk', 'mw'], open: ok && { d: z.d, v: Math.round((z.v - z.a) * 100) / 100 } }) };
+  }
   function parse(buf, has = c => c === 'CZK') {
     const text = decode(buf).replace(/^\uFEFF/, '');
-    for (const s of [';', ',', '\t']) { const rows = csv(text, s), r = fromRows(rows, has) || revolut(rows, has); if (r && Object.keys(r.tx).length) return r; }
+    for (const s of [';', ',', '\t']) { const rows = csv(text, s), r = fromRows(rows, has) || revolut(rows, has) || mono(rows, has); if (r && Object.keys(r.tx).length) return r; }
     return null;
   }
   // ---------- письма банков
@@ -240,20 +273,21 @@ globalThis.Core = (() => {
   function sort(id, t, R, e, shops, names) {
     R = { ...R, rules: [...(R.rules || []), ...KNOWN] };
     const own = t.x === 'cash', hay = low(`${t.n} ${t.s || ''}`), find = (L, f) => (L || []).find(r => r[f] && hay.includes(low(r.k)));
+    const mine = !own && R.me?.length > 1 && R.me.every(w => low(t.n).includes(w)); // перевод самому себе
     const me = (R.people || []).some(p => hay.includes(low(p)));
     let k = t.k, c = t.c || '', by = own ? '' : 'auto';
     if (!k) {
-      if (ATM.test(t.t) || t.t === 'Exchange') k = 'move'; // обмен между своими валютами — не трата и не доход
+      if (ATM.test(t.t) || t.t === 'Exchange' || mine) k = 'move'; // обмен между своими валютами — не трата и не доход
       else if (t.a > 0) k = find(R.inc, 's') ? 'inc' : /kartou|refund/i.test(t.t) ? 'exp' : me || (sp(t.n).split(' ').length === 2 && !firm.test(t.n)) ? 'debt' : find(R.rules, 'c') ? 'exp' : 'inc'; // деньги от продавца — это возврат
       else k = me ? 'debt' : 'exp';
     }
-    if (k === 'exp' && !c) c = find(R.rules, 'c')?.c || BANK[low(t.b)] || 'Other';
+    if (k === 'exp' && !c) c = find(R.rules, 'c')?.c || BANK[low(t.b)] || (CATS[t.b] ? t.b : 'Other');
     if (k === 'inc' && (!c || c === 'Прочее')) c = t.i || find(R.inc, 's')?.s || REST;
     const rk = low(sp(t.n)), hit = !own && (R.rules || []).find(r => r.m && rk.includes(low(r.k)));
     const bn = own ? (t.n || t.s || 'Untitled') : hit ? hit.m : tidy(t.n), one = names?.raw.get(rk), nm0 = one || names?.base.get(low(bn)) || bn;
     // правило по сумме: один продавец, разные подписки (Apple 499 — Claude, Apple 99 — Apple Music)
     const cu = t.cu || 'CZK', v = Math.abs(cu === 'CZK' ? t.a : t.f), ar = t.a < 0 && (names?.amt || []).find(x => x?.n && (x.cu || 'CZK') === cu && (low(x.n) === low(nm0) || low(x.n) === low(bn)) && v >= x.lo - 0.005 && v <= x.hi + 0.005), name = ar?.t || nm0;
-    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu, f: t.f, r: t.r, ex: t.ex, p: t.p, rl: t.rl, ml: t.ml, atm: !own && (!t.t || ATM.test(t.t)) };
+    const o = { id, d: t.d, a: t.a, n: name, bn, via: ar?.t ? 'amt' : one ? 'raw' : name !== bn ? 'base' : '', raw: sp(t.n) || t.s || '', s: t.s || '', x: t.x, k, c, by, man: !!t.man, hide: false, at: t.at || '', cu, f: t.f, r: t.r, ex: t.ex, w: t.w, p: t.p, rl: t.rl, ml: t.ml, atm: !own && (!t.t || ATM.test(t.t)) };
     const auto = { k, c }, put = (v, w) => { o.k = v.k; o.c = v.k === 'exp' ? v.c || 'Other' : v.k === 'inc' ? v.c || REST : ''; o.by = w; };
     const r = !t.fix && shops?.get(side(t.a) + low(name)); if (r) put(r, 'shop');
     o.base = r ? { k: o.k, c: o.c } : auto;
