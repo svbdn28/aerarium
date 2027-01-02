@@ -806,7 +806,7 @@ function draw() {
   if (!ready) return;
   build(); filters();
   const now = today().slice(0, 7), ms = Object.keys(byM).sort(); FULL = ms.filter(x => x !== now && full(x)); money(); drawMail();
-  if (!st.m) st.m = byM[now] && full(now) ? now : [...ms].reverse().find(m => byM[m].some(o => o.k === 'exp')) || now;
+  if (!st.m) st.m = now; // открываем всегда текущий месяц, даже пока он пустой
   const m = st.m, L = byM[m] || [], T = Core.month(L), open = m === now, left = T.inc - T.exp;
   const others = ms.filter(x => x !== m && x !== now && full(x)).map(x => Core.month(byM[x])), usual = Core.median(others.map(x => x.exp)), usualIn = Core.median(others.map(x => x.inc));
   $('h').innerHTML = mbtn(m, 'b');
@@ -1003,7 +1003,7 @@ function list() {
     const c = cat(o), w = o.k === 'exp' || o.k === 'inc';
     h += `<button type="button" class="op" data-id="${esc(o.id)}">${pic(o.n, o)}${o.sp ? `<span class="shn"><i>${esc(o.n)}</i>${SHARED()}</span>` : `<span>${esc(o.n)}</span>`}<span class="c" style="--cc:${w ? c.c : 'var(--soft)'}">${esc(c.n)}</span><span class="s">${esc(acct(o, o.cu !== BASE))}${extra(o)}${o.s && o.s !== o.n ? ' · ' + esc(o.s) : ''}</span><strong class="${!w || o.e === 0 && o.a < 0 ? 'off' : o.a > 0 ? 'inc' : 'exp'}">${o.ex ? '' : o.e === 0 && o.a < 0 ? `<s>${exact(o.a)}</s>` : exact(o.a)}</strong></button>`;
   }
-  $('list').innerHTML = h + (n > 300 ? `<p class="note" style="margin-top:12px">${tr('Showing the latest 300. Narrow the search to see more.')}</p>` : '') || `<p class="note" style="margin-top:12px">${f ? `${tr('Nothing found with the filter “{0}”.', esc(fDesc()))} <button type="button" class="btn txt" id="nof">${tr('Clear filter')}</button>` : tr('Nothing found.')}</p>`;
+  $('list').innerHTML = h + (n > 300 ? `<p class="note" style="margin-top:12px">${tr('Showing the latest 300. Narrow the search to see more.')}</p>` : '') || `<p class="note" style="margin-top:12px">${f ? `${tr('Nothing found with the filter “{0}”.', esc(fDesc()))} <button type="button" class="btn txt" id="nof">${tr('Clear filter')}</button>` : tr(q || st.day ? 'Nothing found.' : 'No transactions this month yet.')}</p>`;
 }
 const op = (v, n, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(n)}</option>`;
 function filters() {
@@ -1919,7 +1919,7 @@ let sx = null;
 for (const id of ['pn-home', 'pn-ops']) {
   $(id).addEventListener('touchstart', e => { const t = e.touches[0]; sx = e.touches.length === 1 && e.target.closest('#sum,#ch,#calf,#mid,#ops') && !e.target.closest('input,select,#flow') ? [t.clientX, t.clientY] : null; }, { passive: true });
   $(id).addEventListener('touchend', e => { if (!sx) return; const t = e.changedTouches[0], dx = t.clientX - sx[0], dy = t.clientY - sx[1]; sx = null; if (st.s || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
-    const ms = Object.keys(byM).sort(), j = ms.indexOf(st.m) + (dx < 0 ? 1 : -1); if (j < 0 || j >= ms.length) return; st.m = ms[j]; st.day = ''; keep(); draw(); }, { passive: true });
+    const ms = [...new Set([...Object.keys(byM), today().slice(0, 7)])].sort(), j = ms.indexOf(st.m) + (dx < 0 ? 1 : -1); if (j < 0 || j >= ms.length) return; st.m = ms[j]; st.day = ''; keep(); draw(); }, { passive: true });
 }
 const short = v => v >= 1e4 ? Math.round(v / 1e3) + 'k' : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(Math.round(v));
 const sign = v => (v < 0 ? '−' : '+') + kc(Math.abs(v));
