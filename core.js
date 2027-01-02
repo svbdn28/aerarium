@@ -370,9 +370,9 @@ globalThis.Core = (() => {
   }
   const median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
   function month(list) {
-    const r = { exp: 0, inc: 0, dIn: 0, dOut: 0, cats: {}, shops: {}, src: {} };
+    const r = { exp: 0, inc: 0, dIn: 0, dOut: 0, cats: {}, cats0: {}, shops: {}, src: {} }; // cats0 — вместе с убранными категориями
     for (const o of list) {
-      if (o.k === 'exp') { const v = -(o.e ?? o.a); r.exp += v; r.cats[o.c] = (r.cats[o.c] || 0) + v; if (o.nm) continue; const s = r.shops[o.n] ||= { v: 0, q: 0, c: o.c }; s.v += v; if (o.a < 0) s.q++; }
+      if (o.k === 'exp') { const v = -(o.e ?? o.a); r.exp += v; r.cats[o.c] = (r.cats[o.c] || 0) + v; const c0 = o.c0 || o.c; r.cats0[c0] = (r.cats0[c0] || 0) + v; if (o.nm) continue; const s = r.shops[o.n] ||= { v: 0, q: 0, c: o.c }; s.v += v; if (o.a < 0) s.q++; }
       else if (o.k === 'inc') { r.inc += o.a; r.src[o.c] = (r.src[o.c] || 0) + o.a; }
       else if (o.k === 'debt') o.a > 0 ? r.dIn += o.a : r.dOut -= o.a;
     }

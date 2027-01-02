@@ -61,7 +61,7 @@ globalThis.Money = (() => {
 
   // Раз в месяц, одна и та же сумма или близкая. Еда и кафе не в счёт
   function recurring(ops, today, cover) {
-    const G = {}, out = []; for (const o of [...ops].sort((a, b) => a.d < b.d ? -1 : 1)) if (o.k === 'exp' && o.a < 0 && o.x !== 'cash' && o.x !== 'split' && !['Groceries', 'Restaurants'].includes(o.c)) (G[o.n + '|' + (o.cu || 'CZK')] ||= []).push(o);
+    const G = {}, out = []; for (const o of [...ops].sort((a, b) => a.d < b.d ? -1 : 1)) if (o.k === 'exp' && o.a < 0 && o.x !== 'cash' && o.x !== 'split' && !['Groceries', 'Restaurants'].includes(o.c0 || o.c)) (G[o.n + '|' + (o.cu || 'CZK')] ||= []).push(o);
     for (const L of Object.values(G)) {
       const S = [], n = L[0].n, cu = L[0].cu || 'CZK', far = (a, b) => Math.max(a / b, b / a), val = o => -amt(o);
       for (const o of L) { const v = val(o), s = S.filter(s => far(v, val(s.at(-1))) <= 1.45 && gapDays(s.at(-1).d, o.d) >= 10).sort((p, q) => far(v, val(p.at(-1))) - far(v, val(q.at(-1))))[0]; s ? s.push(o) : S.push([o]); }
@@ -74,7 +74,7 @@ globalThis.Money = (() => {
         let i = s.length - 1; while (i >= 0 && far(val(s[i]), val(last)) <= 1.03) i--;
         const chg = i >= 0 && gapDays(s[i + 1].d, today) < 130 ? { from: val(s[i]) * (-last.a / val(last)), since: s[i + 1].d } : null;
         const seen = cover[accOf(last)] || last.d;
-        out.push({ key: key(n) + '|' + Math.round(val(s[0])) + (cu === 'CZK' ? '' : ' ' + cu), n, c: last.c, v: -last.a, last: last.d, next, chg, off: gapDays(next, seen) > 10, hist: s.map(o => ({ d: o.d, v: -o.a, rf: !!o.rf })) });
+        out.push({ key: key(n) + '|' + Math.round(val(s[0])) + (cu === 'CZK' ? '' : ' ' + cu), n, c: last.c0 || last.c, v: -last.a, last: last.d, next, chg, off: gapDays(next, seen) > 10, hist: s.map(o => ({ d: o.d, v: -o.a, rf: !!o.rf })) });
       }
     }
     return out.sort((a, b) => a.off - b.off || (a.off ? b.last.localeCompare(a.last) : a.next.localeCompare(b.next)));
@@ -100,7 +100,7 @@ globalThis.Money = (() => {
   // old — прежняя сумма: по ней считаются месяцы до old.m включительно, чтобы оплаченный месяц не стал неоплаченным после правки
   function bill(b, ops, today) {
     if (b.on) return yearly(b, ops, today);
-    const ym = today.slice(0, 7), day = b.day || 1, at = m => b.old && m <= b.old.m ? b.old.a : b.a, is = (o, a) => b.c !== 'Other' ? o.c === b.c : key(o.n).includes(key(b.n)) || o.c === 'Other' && Math.abs(o.a + a) <= a * 0.1;
+    const ym = today.slice(0, 7), day = b.day || 1, at = m => b.old && m <= b.old.m ? b.old.a : b.a, is = (o, a) => b.c !== 'Other' ? (o.c0 || o.c) === b.c : key(o.n).includes(key(b.n)) || (o.c0 || o.c) === 'Other' && Math.abs(o.a + a) <= a * 0.1;
     const mine = m => ops.filter(o => o.k === 'exp' && o.a < 0 && o.d.slice(0, 7) === m && is(o, at(m)));
     const paid = m => mine(m).reduce((s, o) => s - (o.e ?? o.a), 0) >= at(m) * 0.9 - 0.5, d0 = inMonth(ym, day), ok = paid(ym);
     return { paid: ok ? mine(ym).map(o => o.d).sort().at(-1) : null, late: !ok && d0 < today, due: ok ? inMonth(addMonth(ym, 1), day) : d0 };
@@ -110,7 +110,7 @@ globalThis.Money = (() => {
   const onYear = (d, n) => inMonth(`${+d.slice(0, 4) + n}-${d.slice(5, 7)}`, +d.slice(8)), perMonth = x => x.on ? x.v / 12 : x.v;
   function yearly(b, ops, today) {
     const nm = key(b.n), same = n => n.includes(nm) || n.length > 3 && nm.includes(n);
-    const is = (o, g) => { const v = -(o.e ?? o.a); return g <= 60 && v >= b.a / 2 && same(key(o.n)) || g <= 7 && !['Groceries', 'Restaurants'].includes(o.c) && Math.abs(v - b.a) < .5; };
+    const is = (o, g) => { const v = -(o.e ?? o.a); return g <= 60 && v >= b.a / 2 && same(key(o.n)) || g <= 7 && !['Groceries', 'Restaurants'].includes(o.c0 || o.c) && Math.abs(v - b.a) < .5; };
     const L = ops.filter(o => o.k === 'exp' && o.a < 0 && o.d <= today), near = d => L.filter(o => is(o, Math.abs(gapDays(o.d, d)))).sort((p, q) => p.d < q.d ? 1 : -1);
     let k = Math.max(0, +today.slice(0, 4) - +b.on.slice(0, 4) - 1); while (shift(onYear(b.on, k), 60) < today) k++;
     const d = onYear(b.on, k), hit = near(d)[0], H = new Map(); for (let i = k; i > k - 6; i--) for (const o of near(onYear(b.on, i))) H.set(o.id, o);
